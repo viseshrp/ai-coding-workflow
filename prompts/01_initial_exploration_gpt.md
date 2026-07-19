@@ -388,7 +388,9 @@ Success criteria:
 - only the planned changes are implemented,
 - the smallest correct changes are made,
 - required documentation updates are completed,
-- focused verification is run and reported with fresh evidence.
+- focused verification is run and reported with fresh evidence,
+- workflow-generated Markdown artifacts are not staged or committed unless I explicitly ask for that,
+- the final execution flow stages changes, commits them, pushes the branch, and creates a pull request only if the current branch does not already have one.
 
 Context to read before acting:
 
@@ -441,6 +443,14 @@ Execution rules:
 - if a command fails, paste the exact error/log back. Never paraphrase logs.
 - update related documentation as described in the plan,
 - do not write the changelog,
+- after verification, stage the intended files with `git add`,
+- do not stage or commit workflow-generated Markdown artifacts by default, including `DRAFT_PLAN.md`, `INITIAL_OPUS_PLANNING_PROMPT.md`, `FEATURE_SPEC_AND_PLAN.md`, `GPT_EXECUTION_PROMPT.md`, `PLAN_CRITIQUE.md`, `OPUS_PLAN_REVISION_REQUEST.md`, `PLAN_REVISION_SUMMARY.md`, `PLAN_REVISION_VERIFICATION.md`, `REVIEW.md`, `WALKTHROUGH.md`, `GPT_REVIEW_FIX_PROMPT.md`, `REVIEW_FIX_VERIFICATION.md`, and `FOLLOWUP.md`, unless I explicitly ask for them to be committed,
+- create focused commit(s) with detailed messages,
+- push the current branch after committing,
+- check whether a pull request already exists for the current branch before creating one,
+- create a pull request if and only if the current branch does not already have one,
+- if you do not know how to check whether a pull request already exists for the current branch, use GitHub CLI (`gh`) to determine that,
+- do not create a duplicate pull request for the same branch,
 - keep interim narration minimal and save the full report for the final response unless blocked.
 
 Required final response:
@@ -461,6 +471,10 @@ The generated `GPT_EXECUTION_PROMPT.md` must require this exact response structu
 ## Documentation Updated
 
 ## Commits Created
+
+## Push Status
+
+## Pull Request
 
 ## Not Done / Blocked
 

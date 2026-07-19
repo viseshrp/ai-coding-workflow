@@ -397,7 +397,9 @@ Success criteria:
 - all valid findings in `Blocking Issues` and `Non-Blocking Issues` are fixed, including minor non-blocking issues,
 - scope stays within the original implementation and review contract,
 - backwards compatibility is preserved,
-- verification evidence is reported clearly.
+- verification evidence is reported clearly,
+- workflow-generated Markdown artifacts are not staged or committed unless I explicitly ask for that,
+- the fix pass stages changes, commits them, pushes the branch, and creates a pull request only if the current branch does not already have one.
 
 Context to read before acting:
 
@@ -441,6 +443,14 @@ Per-review-item process:
 Focused verification:
 
 - run focused verification relevant to the fixes,
+- after verification, stage the intended files with `git add`,
+- do not stage or commit workflow-generated Markdown artifacts by default, including `DRAFT_PLAN.md`, `INITIAL_OPUS_PLANNING_PROMPT.md`, `FEATURE_SPEC_AND_PLAN.md`, `GPT_EXECUTION_PROMPT.md`, `PLAN_CRITIQUE.md`, `OPUS_PLAN_REVISION_REQUEST.md`, `PLAN_REVISION_SUMMARY.md`, `PLAN_REVISION_VERIFICATION.md`, `REVIEW.md`, `WALKTHROUGH.md`, `GPT_REVIEW_FIX_PROMPT.md`, `REVIEW_FIX_VERIFICATION.md`, and `FOLLOWUP.md`, unless I explicitly ask for them to be committed,
+- create focused commit(s) with detailed messages,
+- push the current branch after committing,
+- check whether a pull request already exists for the current branch before creating one,
+- create a pull request if and only if the current branch does not already have one,
+- if you do not know how to check whether a pull request already exists for the current branch, use GitHub CLI (`gh`) to determine that,
+- do not create a duplicate pull request for the same branch,
 - if a command fails, paste the exact error/log back. Never paraphrase logs.
 
 Required final response:
@@ -461,6 +471,10 @@ The generated `GPT_REVIEW_FIX_PROMPT.md` must require this exact response struct
 ## Documentation Updated
 
 ## Commits Created
+
+## Push Status
+
+## Pull Request
 
 ## Remaining Questions / Blockers
 ```

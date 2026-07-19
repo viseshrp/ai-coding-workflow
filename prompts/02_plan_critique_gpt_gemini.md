@@ -361,6 +361,8 @@ Success criteria:
 - every critique item is explicitly addressed, rejected with reasoning, or escalated for a user decision,
 - the revised plan stays within original scope,
 - the revised GPT prompt remains strict enough to prevent divergence during execution,
+- the revised GPT prompt preserves explicit instructions to stage changes, commit, push, and create a pull request only if the current branch does not already have one,
+- the revised GPT prompt preserves explicit instructions not to stage or commit workflow-generated Markdown artifacts unless I explicitly ask for that,
 - no detail from the current plan artifacts, critique, or draft-plan lineage is silently dropped.
 
 Constraints:
@@ -390,6 +392,9 @@ And also:
 - ask if a critique item requires a design decision from me,
 - do not silently drop any critique item,
 - ground plan detail in the code and context you actually inspected,
+- preserve or strengthen the `GPT_EXECUTION_PROMPT.md` instructions to stage intended files with `git add`, create focused commits, push the current branch, check whether a pull request already exists for the current branch, and create a pull request only if none exists,
+- preserve or strengthen the `GPT_EXECUTION_PROMPT.md` instructions not to stage or commit workflow-generated Markdown artifacts such as `FEATURE_SPEC_AND_PLAN.md`, `GPT_EXECUTION_PROMPT.md`, `REVIEW.md`, `WALKTHROUGH.md`, `GPT_REVIEW_FIX_PROMPT.md`, `FOLLOWUP.md`, and the other workflow output Markdown files unless I explicitly ask for that,
+- if the revised `GPT_EXECUTION_PROMPT.md` needs a fallback instruction for checking whether a pull request already exists for the current branch, use GitHub CLI (`gh`) for that fallback and do not invent a duplicate-prone alternative,
 - preserve explicit success criteria, stop rules, and verification expectations in the revised artifacts.
 
 Required outputs:
@@ -429,6 +434,8 @@ Final checks:
 - verify that the GPT prompt still includes strict no-divergence/no-creativity/no-architecture-change rules,
 - verify that no test-writing is introduced unless explicitly asked,
 - verify that all skill links relevant to the generated GPT prompt remain present,
+- verify that the GPT prompt still requires `git add`, commit, push, and create-PR-only-if-missing behavior,
+- verify that the GPT prompt still forbids committing workflow-generated Markdown artifacts by default,
 - verify that the Engineering Contract remains intact or stricter.
 
 Do not ask Opus to implement code.
