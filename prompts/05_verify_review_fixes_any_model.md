@@ -42,7 +42,7 @@ Resolve these known conflicts as follows:
 - Treat a skill's size and count thresholds, such as changed-line counts, file or function length, or nesting depth, as reasons to look closer. Record a new issue only with evidence of a defect or contract mismatch, and do not ask to split the branch or pull request.
 - Backwards compatibility is top priority. Do not report a compatibility path as a dead-code artifact without caller and contract evidence that nothing depends on it.
 - The Engineering Contract's comment rules decide comment issues. Do not flag an explanatory comment the contract requires because a skill treats it as noise, and do not require source-citation comments in code unless the repository already uses that convention. Report usage marked unverified as an issue.
-- A skill's expectation that tests arrive with a change does not make missing tests a `Review fix` issue. Record a supported test-only gap with destination `09`.
+- A skill's expectation that tests arrive with a change does not make missing tests a `Review fix` issue. Record a supported test-only gap with destination `Tests`.
 - This prompt's fresh-session rule is the independence requirement. `code-review-and-quality`'s multi-model review pattern adds no requirement for a different model.
 - Under `verification-before-completion`, read "the full command" as the complete focused command that proves the claim. Do not run the entire suite.
 
@@ -211,7 +211,7 @@ The following typing coverage is a hard requirement:
 - Do not create, modify, or delete tests in this review-fix verification phase.
 - Run only focused existing tests or checks needed to verify the fixes; do not manually run the entire suite.
 - Verify test-related fixes against the accepted `REVIEW.md` finding and focused evidence; do not introduce a new test policy here.
-- Defer new test authoring and the detailed test contract to the dedicated model-agnostic `09_write_focused_tests_any_model.md` phase.
+- Record missing test work as a `Deferred to tests` finding; do not author it.
 
 ## UI work only
 
@@ -243,7 +243,7 @@ For ineligible UI work, skip this skill's download and procedures and record `Fr
 ### UI skill limits
 
 - Preserve the approved scope, existing design system, component conventions, platform support, and dependency-approval rules. These skills do not authorize new UI features, animations, dependencies, framework changes, or redesigns.
-- Ignore skill greeting and pause routines. Do not invoke unlisted skills or create prototype pages, development toggles, separate plans or reports, or retained fixtures through `break-ui`. Test-local fixtures may be authored only in phase `09` under its test contract. All other writes remain subject to this phase's permissions and named outputs.
+- Ignore skill greeting and pause routines. Do not invoke unlisted skills or create prototype pages, development toggles, separate plans or reports, or retained fixtures through `break-ui`. Do not author test-local fixtures in this phase. All other writes remain subject to this phase's permissions and named outputs.
 - Treat recipe values and aesthetic preferences as defaults, not automatic defects. Existing tokens and approved behavior take precedence. Verify version-sensitive APIs and performance claims against the target stack's documentation and evidence. Resolve material conflicts before changing behavior; do not enforce blanket duration, easing, pure-fade, or keyboard-animation bans from a skill.
 - The UI skills disagree with each other on points such as hover and looping motion, scroll reveals, stagger, reduced-motion behavior, durations and easing, and library choice. Approved UI decisions and existing tokens and components decide. Where they are silent, do not add or remove motion or add a dependency because one skill says so: in planning phases, record the choice as a decision for me; in implementation phases, stop and ask; in every other phase, treat a disagreement between skills as a suggestion at most. A skill's own gate or make-the-call rule does not cancel approved behavior or replace stop-and-ask, and a skill's report table, severity words, or `Block` or `Approve` verdict does not replace this phase's output format.
 - Distinguish observed UI behavior, conclusions inferred from code, and checks awaiting a browser or real device. Use available running UI and existing tooling within the phase's permissions; do not claim visual or device verification from static inspection. Record an unavailable required check as pending or blocked in the existing artifact or chat handoff, not as passed. Do not add a new artifact or override `no-ai-slop` and its evaluator.
@@ -264,8 +264,8 @@ Role:
 
 Task:
 
-- verify every finding approved for review fixes, check each fix against its approved fix scope, and confirm that test-only findings remain explicitly deferred to `09` and that findings marked `Declined by human` or `Deferred to human` stay out of the fix loop,
-- verify that every material changed behavior still has a completed documentation checkpoint,
+- verify every finding approved for review fixes, check each fix against its approved fix scope, and confirm that test-only findings remain explicitly `Deferred to tests` and that findings marked `Declined by human` or `Deferred to human` stay out of the fix loop,
+- verify that every material changed behavior still has a completed documentation checkpoint, or that a finding marked `Declined by human` or `Deferred to human` records its documentation gap,
 - decide whether the code is ready for final review-artifact refresh or needs another fix pass.
 
 Artifact location rule:
@@ -275,7 +275,7 @@ Artifact location rule:
 - all workflow-generated Markdown artifacts must include `Created by`, `Created at`, and `Updated at` metadata, preserving creation fields and refreshing `Updated at` on edits,
 - treat any artifact-path drift as a workflow failure to call out explicitly.
 
-Treat every finding approved for review fixes under the phase-`04` findings approval gate, whether blocking or non-blocking, as required for this pass. A finding marked `Declined by human` or `Deferred to human` is out of the fix loop and waits for my decision after it: carry it forward unchanged, do not add to its `Fix Attempts`, and do not return the workflow to `04` for it. A `Deferred to 09` finding must require only test work; production defects, failed acceptance behavior, and missing required runtime checks cannot be deferred this way.
+Treat every finding approved for review fixes under the findings approval gate recorded in `REVIEW.md`, whether blocking or non-blocking, as required for this pass. A finding marked `Declined by human` or `Deferred to human` is out of the fix loop and waits for my decision after it: carry it forward unchanged, do not add to its `Fix Attempts`, and do not return the workflow to `04` for it. A `Deferred to tests` finding must require only test work; production defects, failed acceptance behavior, and missing required runtime checks cannot be deferred this way.
 
 Context to review:
 
@@ -307,23 +307,23 @@ For each prior review finding:
 
 - identify the original finding by its existing identifier; reference earlier evidence and statuses rather than reposting the finding,
 - inspect the actual changed code and affected occurrences relevant to its status; retain prior verified evidence for unchanged behavior,
-- classify as exactly one of `Open`, `Partially Resolved`, `Resolved`, `Invalid Finding`, `Deferred to 09`, `Declined by human`, or `Deferred to human`, with the meanings `REVIEW.md` uses: `Open` is confirmed and not yet fixed, `Partially Resolved` is fixed for some but not all confirmed occurrences or acceptance checks, `Resolved` is fixed and verified with fresh evidence, `Invalid Finding` is disproved by recorded evidence, `Deferred to 09` is test-only work assigned to phase `09`, `Declined by human` is a valid finding that I left out of the review-fix loop, with my reason recorded in `REVIEW.md`, and `Deferred to human` is a non-blocking finding whose correction needs more than its approved fix scope,
-- classify an approved non-blocking finding as `Deferred to human` when the fix pass left it unfixed because its correction needs more than its approved fix scope, and record what the correction would need. An approved blocking finding left unfixed for that reason stays `Open`, and phase `04` asks me about it,
-- check that the fix changed only what the finding's approved fix scope in `REVIEW.md` allows, or a wider scope that I approved and the pull-request description records. Record a change outside that scope as a new issue with destination `Review fix`, citing the approved scope as the affected contract, with the correction of undoing that change. Phase `04` includes it in the next fix pass without asking me,
+- classify as exactly one of `Open`, `Partially Resolved`, `Resolved`, `Invalid Finding`, `Deferred to tests`, `Declined by human`, or `Deferred to human`, with the meanings `REVIEW.md` uses: `Open` is confirmed and not yet fixed, `Partially Resolved` is fixed for some but not all confirmed occurrences or acceptance checks, `Resolved` is fixed and verified with fresh evidence, `Invalid Finding` is disproved by recorded evidence, `Deferred to tests` is a valid finding that needs only test changes or coverage proof, which the review-fix pass does not address, `Declined by human` is a valid finding that I left out of the review-fix loop, with my reason recorded in `REVIEW.md` or the pull-request description, and `Deferred to human` is a non-blocking finding whose correction needs more than its approved fix scope,
+- classify an approved non-blocking finding as `Deferred to human` when the fix pass left it unfixed because its correction needs more than its approved fix scope, and record what the correction would need. An approved blocking finding left unfixed for that reason stays `Open`, unless the pull-request description records my decline of it with an attempt number equal to the `Fix Attempts` count you record for it; classify that finding as `Declined by human`, citing the recorded reason. Do not ask me about either here,
+- check that the fix changed only what the finding's approved fix scope in `REVIEW.md` allows, or a wider scope that I approved and the pull-request description records. Record a change outside that scope as a new issue with destination `Review fix`, citing the approved scope as the affected contract, with the correction of undoing that change. Undoing a change that `REVIEW_FIX_VERIFICATION.md` already records as outside a scope counts as inside it,
 - cite fresh verification evidence or reference the unchanged prior evidence,
-- when the pull-request description, or the fix pass's final response if it is supplied, reports an existing test that fails because of an intended behavior change, verify, citing the finding or approved requirement that requires the changed behavior, that the failure comes only from that change, and record it as a new issue with status `Deferred to 09` and destination `09`; otherwise record it as an `Open` regression assigned to `Review fix`,
-- identify distinct new issues introduced by the fix. Record new occurrences of an existing defect category against its original identifier in the remaining-issues sections rather than creating a duplicate finding.
+- when the pull-request description, or the fix pass's final response if it is supplied, reports an existing test that fails because of an intended behavior change, verify, citing the finding or approved requirement that requires the changed behavior, that the failure comes only from that change, and record it as a new issue with status `Deferred to tests` and destination `Tests`; otherwise record it as an `Open` regression assigned to `Review fix`,
+- identify distinct new issues introduced by the fix. Record new occurrences of an existing defect category against its original identifier in the remaining-issues sections rather than creating a duplicate finding, except a new occurrence that the fix introduced of a defect whose finding is `Declined by human` or `Deferred to human`. Record that occurrence as a new issue under `New Issues Introduced`, citing that finding's identifier; that finding's status covers only the occurrences it already records.
 
 Record each distinct new issue under `New Issues Introduced` with the same fields `REVIEW.md` findings use:
 
 - a stable identifier that continues the identifier sequence in `REVIEW.md` and does not reuse an identifier already assigned in `REVIEW_FIX_VERIFICATION.md`,
-- status `Open`, or `Deferred to 09` for test-only work, destination (`Review fix` or `09`), severity, and a concise description of the defect category or root cause,
+- status `Open`, or `Deferred to tests` for test-only work, destination (`Review fix` or `Tests`), severity, and a concise description of the defect category or root cause,
 - the exact inspected file path and a narrow line range,
 - the affected requirement or existing contract and the concrete impact,
 - minimal reproduction steps with prerequisites, inputs, expected behavior, and the observed failure or failure shown by the code; label unexecuted scenarios `Not run`,
 - the smallest justified correction or the acceptance check needed to demonstrate resolution.
 
-Give a new issue that requires only test changes the destination `09`. Production defects, failed acceptance behavior, missing required runtime verification, and documentation gaps take the destination `Review fix`. Phase `04` adopts these entries into `REVIEW.md` under the same identifiers on its next pass; do not edit `REVIEW.md` here.
+Give a new issue that requires only test changes the destination `Tests`. Production defects, failed acceptance behavior, missing required runtime verification, and documentation gaps take the destination `Review fix`. Do not edit `REVIEW.md` here.
 
 Focused verification:
 
@@ -334,7 +334,7 @@ Focused verification:
 
 - When `REVIEW.md` `## Review Basis` records a repository-owned review checklist, read it at the base revision on `main` and apply only the items whose trigger matches the changes since the baseline. Record each matched item and its result in `## Independent Behavior and Diagnostic Evidence`. Record a failed item as a new issue only with the evidence the new-issue fields require.
 
-For each material changed behavior, verify that its documentation checkpoint is complete. Treat missing, inaccurate, or unvalidated required durable documentation as unresolved.
+For each material changed behavior, verify that its documentation checkpoint is complete. Treat missing, inaccurate, or unvalidated required durable documentation as unresolved. A documentation gap that a finding marked `Declined by human` or `Deferred to human` records, in `REVIEW.md` or in this artifact, is out of the fix loop: record it under `## Documentation Checkpoint Verification` with that finding's identifier, and do not count it as an unresolved or incomplete documentation checkpoint in `## Verdict` or when you choose the next step below.
 
 ## Required output: `REVIEW_FIX_VERIFICATION.md`
 
@@ -348,7 +348,7 @@ Use this structure:
 ## Verdict
 - All valid blocking and non-blocking review findings resolved: Yes/No
 - All findings approved for review fixes resolved: Yes/No
-- Test-only findings deferred to 09: IDs/None
+- Findings deferred to tests: IDs/None
 - Findings declined by human: IDs/None
 - Findings deferred to human: IDs/None
 - Documentation checkpoints complete: Yes/No
@@ -374,7 +374,7 @@ Use this structure:
 ## Required Next Action
 ```
 
-The all-findings verdict must be `No` while any valid finding is unresolved, including a finding marked `Deferred to 09`, `Declined by human`, or `Deferred to human`. Deferral schedules work; it does not resolve or waive it. A finding marked `Declined by human` or `Deferred to human` is not resolved, but it does not block readiness. The separate readiness verdict concerns only the current review-fix handoff, and may be `Yes` with explicitly recorded test-only deferrals only under the conditions below. Final completion still requires the test-writing and independent-audit gates.
+The all-findings verdict must be `No` while any valid finding is unresolved, including a finding marked `Deferred to tests`, `Declined by human`, or `Deferred to human`. Deferral schedules work; it does not resolve or waive it. A finding marked `Declined by human` or `Deferred to human` is not resolved, but it does not block readiness. The separate readiness verdict concerns only the current review-fix handoff, and may be `Yes` with explicitly recorded test-only deferrals only under the conditions below.
 
 In `Fix Attempts`, record how many review-fix passes have attempted the finding, counting the pass under verification. A pass counts when its `REVIEW_FIX_PROMPT.md` assigned the finding to it. Establish the count from `REVIEW.md`, earlier `REVIEW_FIX_VERIFICATION.md` evidence, and the commit history; when it cannot be established, record the passes you can identify and state the limit. Write `-` for a finding that no pass attempted.
 
@@ -385,11 +385,10 @@ If a finding assigned to `Review fix` is still `Open` or `Partially Resolved` af
 - report to me, in `Required Next Action` and in chat, the finding identifier, what each attempt changed, and the evidence that the finding still fails,
 - stop and ask me how to proceed. This stop takes precedence over the return to `04` described below. Return to `04` for another pass on that finding only with my direction.
 
-If a finding approved for review fixes and not marked `Deferred to human`, a new issue assigned to `Review fix`, or a documentation checkpoint remains unresolved, or a required current-phase check failed (other than an existing-test failure recorded as `Deferred to 09` because of an intended behavior change) or needs a code, documentation, or fix-prompt change:
+If a finding approved for review fixes and not marked `Declined by human` or `Deferred to human`, a new issue assigned to `Review fix`, or a documentation checkpoint remains unresolved, or a required current-phase check failed (other than an existing-test failure recorded as `Deferred to tests` because of an intended behavior change) or needs a code, documentation, or fix-prompt change:
 
 - do not create `REVIEW_FIX_PROMPT.md` in this phase,
 - state explicitly that the workflow must return to `04_review_branch_any_model.md`,
-- state that `04` is the only phase that should author `REVIEW_FIX_PROMPT.md`,
 - if `REVIEW_FIX_PROMPT.md` was missing, weak, or failed to retain needed fix instructions, report the upstream review/request failure; do not compensate here.
 
 If the only unresolved items are required current-phase checks that cannot run because an environment, credential, or access precondition is unavailable:
@@ -399,4 +398,4 @@ If the only unresolved items are required current-phase checks that cannot run b
 - report to me, in `Required Next Action` and in chat, the exact missing precondition and the check it blocks,
 - stop. Rerun this phase when the precondition is available.
 
-If every finding approved for review fixes is resolved or marked `Deferred to human`, required current-phase verification and documentation checkpoints are complete, and no new issue requiring review fixes remains, say the code is ready for final artifact refresh in phase `06`. Carry `Deferred to 09` identifiers forward without treating them as resolved, and carry `Declined by human` and `Deferred to human` identifiers forward for my decision after the loop; final test completion still requires phases `09` and `10`.
+If every finding approved for review fixes is resolved or marked `Declined by human` or `Deferred to human`, required current-phase verification and documentation checkpoints are complete, and no new issue requiring review fixes remains, say the code is ready for final artifact refresh in phase `06`. Carry `Deferred to tests` identifiers forward without treating them as resolved, and carry `Declined by human` and `Deferred to human` identifiers forward for my decision after the loop.

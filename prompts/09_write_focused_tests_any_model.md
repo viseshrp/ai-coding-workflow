@@ -87,12 +87,11 @@ Do not use a skill to expand scope, change production architecture, add unrelate
 - Use planning and follow-up artifacts as requirement context, not as substitutes for inspecting actual code, callers, and observable contracts. Treat code and observed behavior as implementation evidence to verify against the acceptance baseline; stop on an unresolved conflict rather than choosing whichever makes a test pass.
 - Do not change production code, public APIs, documentation, dependency files, build files, test configuration, or coverage configuration.
 - Do not create or update a test plan, review, walkthrough, summary file, generated prompt, or any other workflow artifact. Coverage tools may create temporary output while running, but do not retain, stage, or commit that output.
-- Do not generate a downstream prompt or define another workflow phase. Phase `10` uses its checked-in prompt for an independent test audit.
+- Do not generate a downstream prompt or define another workflow phase.
 - Do not add or upgrade a dependency, plugin, or test framework.
 - Preserve backwards compatibility.
 - Stop and ask when expected behavior, scope, or repository reality conflicts with the task artifacts or user instructions.
 - Do not make assumptions to force a test to pass.
-- The resulting test diff will be audited in phase `10` by any capable repository-aware agent, then reviewed by a human after the audit passes.
 
 ### Simplicity and reuse
 
@@ -116,7 +115,7 @@ Apply this procedure to backend and UI work within this phase's existing permiss
 - Before test work, verify that every material changed behavior already has a documentation-checkpoint result from an earlier phase: exact durable documentation updated and validated, or an evidence-based `Not applicable` decision.
 - Inspect the changed behavior and the relevant durable documentation closely enough to validate that result; do not treat code comments, commit messages, or workflow artifacts as substitutes.
 - This phase may not edit documentation. If a required durable documentation update is missing, inaccurate, unvalidated, or lacks an evidence-based `Not applicable` decision, stop and ask for it to be resolved in an authorized implementation or follow-up stage before continuing.
-- Exception: when the `## Declined Audit Findings` section of `FOLLOWUP.md` records my explicit decline of the `TEST_AUDIT.md` finding that identifies that documentation gap, do not stop for it. Report the gap and the declined finding identifier in the handoff.
+- Exception: when `REVIEW.md` records that documentation gap under a finding marked `Declined by human` or `Deferred to human` and no `FOLLOWUP.md` item addresses that gap, or when the `## Declined Audit Findings` section of `FOLLOWUP.md` records my explicit decline of the `TEST_AUDIT.md` finding that identifies that documentation gap, do not stop for it. Report the gap and that finding's identifier in the handoff.
 - State the documentation-checkpoint status in the final human-review handoff.
 
 ### Minimum test set
@@ -197,7 +196,7 @@ Apply this procedure to backend and UI work within this phase's existing permiss
 
 ### Coverage and verification
 
-Keep automated tests deterministic. They do not replace verification against the running application and relevant real APIs for changed runtime behavior. Check the available runtime evidence and its source revision, including the evidence phase `08` recorded under completed `FOLLOWUP.md` items; treat that evidence as fresh only when its revision matches the current production code and the relevant contracts, dependencies, configuration, and environment are unchanged, and record that comparison. If required proof is absent or stale, report the exact gap and route it to authorized implementation or review before claiming completion. Do not add tests that depend on live external services. Do not add production instrumentation or a new workflow artifact to supply that proof. Inspect relevant incident diagnostics and repeated-defect occurrences, but production fixes remain outside this phase. A test-only commit does not invalidate earlier runtime evidence when the relevant production behavior, contracts, dependencies, configuration, and environment are unchanged; explicitly record that comparison and why reuse is valid.
+Keep automated tests deterministic. They do not replace verification against the running application and relevant real APIs for changed runtime behavior. Check the available runtime evidence and its source revision, including the evidence recorded under completed `FOLLOWUP.md` items; treat that evidence as fresh only when its revision matches the current production code and the relevant contracts, dependencies, configuration, and environment are unchanged, and record that comparison. If required proof is absent or stale, report the exact gap and route it to authorized implementation or review before claiming completion. Do not add tests that depend on live external services. Do not add production instrumentation or a new workflow artifact to supply that proof. Inspect relevant incident diagnostics and repeated-defect occurrences, but production fixes remain outside this phase. A test-only commit does not invalidate earlier runtime evidence when the relevant production behavior, contracts, dependencies, configuration, and environment are unchanged; explicitly record that comparison and why reuse is valid.
 
 When tests pass but a real API check fails, investigate the disagreement against the independent acceptance criteria. Do not change expected results to match the implementation or dismiss the API failure because tests pass. Correct test-only gaps here; route production or environment changes to an authorized earlier phase and keep completion pending until required verification passes.
 
@@ -239,7 +238,7 @@ Fetch and completely read only the applicable skills and companions explicitly l
 ### UI skill limits
 
 - Preserve the approved scope, existing design system, component conventions, platform support, and dependency-approval rules. These skills do not authorize new UI features, animations, dependencies, framework changes, or redesigns.
-- Ignore skill greeting and pause routines. Do not invoke unlisted skills or create prototype pages, development toggles, separate plans or reports, or retained fixtures through `break-ui`. Test-local fixtures may be authored only in phase `09` under its test contract. All other writes remain subject to this phase's permissions and named outputs.
+- Ignore skill greeting and pause routines. Do not invoke unlisted skills or create prototype pages, development toggles, separate plans or reports, or retained fixtures through `break-ui`. Author test-local fixtures only under this phase's test contract. All other writes remain subject to this phase's permissions and named outputs.
 - Treat recipe values and aesthetic preferences as defaults, not automatic defects. Existing tokens and approved behavior take precedence. Verify version-sensitive APIs and performance claims against the target stack's documentation and evidence. Resolve material conflicts before changing behavior; do not enforce blanket duration, easing, pure-fade, or keyboard-animation bans from a skill.
 - The UI skills disagree with each other on points such as hover and looping motion, scroll reveals, stagger, reduced-motion behavior, durations and easing, and library choice. Approved UI decisions and existing tokens and components decide. Where they are silent, do not add or remove motion or add a dependency because one skill says so: in planning phases, record the choice as a decision for me; in implementation phases, stop and ask; in every other phase, treat a disagreement between skills as a suggestion at most. A skill's own gate or make-the-call rule does not cancel approved behavior or replace stop-and-ask, and a skill's report table, severity words, or `Block` or `Approve` verdict does not replace this phase's output format.
 - Distinguish observed UI behavior, conclusions inferred from code, and checks awaiting a browser or real device. Use available running UI and existing tooling within the phase's permissions; do not claim visual or device verification from static inspection. Record an unavailable required check as pending or blocked in the existing artifact or chat handoff, not as passed. Do not add a new artifact or override `no-ai-slop` and its evaluator.
@@ -254,7 +253,7 @@ Fetch and completely read only the applicable skills and companions explicitly l
 
 Role:
 
-- You are a capable repository-aware coding model performing the focused test-writing phase before an independent test audit.
+- You are a capable repository-aware coding model performing the focused test-writing phase.
 - Reason from repository evidence before editing.
 - Optimize for confidence per test, not test count or raw coverage.
 
@@ -272,9 +271,9 @@ Context to read before acting:
 - changed production code and its callers,
 - existing relevant tests, fixtures, helpers, test-runner and framework configuration, coverage configuration, and installed test extensions,
 - `FEATURE_SPEC_AND_PLAN.md`, if present,
-- `FOLLOWUP.md`, if present: treat each unchecked test-authoring item as required test work and validate it against requirements under the minimum-test rules; read the evidence phase `08` recorded under completed items and the `## Declined Audit Findings` section; treat an existing test that phase `08` recorded as failing because of an intended behavior change as required test work; do not edit the artifact,
-- `REVIEW.md` and `REVIEW_FIX_VERIFICATION.md`, if present, for test-only findings marked `Deferred to 09`; validate them against current requirements and code rather than blindly adopting their suggested tests,
-- `TEST_AUDIT.md`, if present from an earlier phase-`10` pass; treat its supported `Open` findings with destination `09` as correction input without editing or staging the artifact,
+- `FOLLOWUP.md`, if present: treat each unchecked test-authoring item as required test work and validate it against requirements under the minimum-test rules; read the evidence recorded under completed items and the `## Declined Audit Findings` section; treat an existing test that a completed item's evidence records as failing because of an intended behavior change as required test work; do not edit the artifact,
+- `REVIEW.md` and `REVIEW_FIX_VERIFICATION.md`, if present, for test-only findings marked `Deferred to tests`; validate them against current requirements and code rather than blindly adopting their suggested tests. Also read `REVIEW.md` for documentation gaps recorded under findings marked `Declined by human` or `Deferred to human`,
+- `TEST_AUDIT.md`, if present; treat its supported `Open` findings with destination `09` as correction input without editing or staging the artifact,
 - durable documentation affected by the changed behavior and any applicable documentation build, link-check, or rendering configuration,
 - relevant public documentation or source for test-runner, framework, coverage-tool, or extension APIs when their use is uncertain.
 
@@ -286,10 +285,10 @@ Success criteria:
 - existing test-framework native APIs or installed extensions replace hand-rolled test infrastructure where available,
 - fresh evidence shows the focused tests pass,
 - fresh evidence shows at least 85% coverage for new or changed lines,
-- every material changed behavior has a verified prior documentation-checkpoint result, or a documentation gap whose audit finding I declined in `FOLLOWUP.md` and that the handoff reports,
-- every supported test-only finding deferred to `09` has an evidence-backed disposition: corrected and verified, already proved by sufficient existing coverage, or invalidated by current approved requirements with a concrete explanation. An unresolved supported test-only finding prevents the ready-for-audit completion claim,
+- every material changed behavior has a verified prior documentation-checkpoint result, or a documentation gap that the handoff reports, provided that `REVIEW.md` records it under a finding marked `Declined by human` or `Deferred to human` and no `FOLLOWUP.md` item addresses it, or that I declined its audit finding in `FOLLOWUP.md`,
+- every supported `Deferred to tests` finding has an evidence-backed disposition: corrected and verified, already proved by sufficient existing coverage, or invalidated by current approved requirements with a concrete explanation. An unresolved supported test-only finding prevents the ready-for-audit completion claim,
 - every unchecked `FOLLOWUP.md` test-authoring item has an evidence-backed disposition: covered by a new or changed test that passes, or already proved by sufficient existing coverage. An item without such a disposition prevents the ready-for-audit completion claim,
-- every existing test that phase `08` recorded as failing because of an intended behavior change is updated and passes; otherwise it prevents the ready-for-audit completion claim,
+- every existing test that `FOLLOWUP.md` evidence records as failing because of an intended behavior change is updated and passes; otherwise it prevents the ready-for-audit completion claim,
 - no production or configuration files are changed,
 - no prompt, plan, review, walkthrough, summary, or workflow artifact is created or updated, and no generated coverage output remains in the repository,
 - any intended test changes are committed and pushed, and a pull request is created only if missing,
@@ -316,7 +315,7 @@ Working method:
 Stop rules:
 
 - Stop and ask if expected behavior is ambiguous or conflicts with code, plans, or follow-up decisions.
-- Stop and ask if any material changed behavior lacks a complete documentation checkpoint, unless the `## Declined Audit Findings` section of `FOLLOWUP.md` records my explicit decline of the audit finding for that gap; report a declined gap in the handoff. Do not edit documentation in this test-only phase or silently waive the requirement.
+- Stop and ask if any material changed behavior lacks a complete documentation checkpoint, unless `REVIEW.md` records that gap under a finding marked `Declined by human` or `Deferred to human` and no `FOLLOWUP.md` item addresses it, or the `## Declined Audit Findings` section of `FOLLOWUP.md` records my explicit decline of the audit finding for that gap; report such a gap in the handoff. Do not edit documentation in this test-only phase or silently waive the requirement.
 - Stop and ask if meaningful testing requires a production-code, dependency, plugin, build, or configuration change.
 - Stop and ask if the repository has no established test runner or framework that can exercise the changed behavior without adding dependencies.
 - Stop and ask if unrelated baseline failures prevent reliable focused verification.
@@ -334,9 +333,9 @@ Do not write the handoff to a file. In the final chat response, state concisely:
 - the exact focused test and coverage commands with their results,
 - each existing test whose expected result this phase changed, with the requirement, finding, or `FOLLOWUP.md` item that replaces the asserted behavior, and any differential-test oracle that was unavailable,
 - the commit, push, and pull-request status,
-- the documentation-checkpoint status for the changed behavior, including any reason work was escalated rather than edited here and any gap whose audit finding I declined, with that finding identifier,
-- the disposition and evidence for each deferred finding identifier, each `TEST_AUDIT.md` finding identifier routed to `09`, each unchecked `FOLLOWUP.md` test-authoring item, and each existing test that phase `08` recorded as failing because of an intended behavior change, plus any blocker or existing-test concern left unchanged. Report this in chat; do not update the review artifacts.
+- the documentation-checkpoint status for the changed behavior, including any reason work was escalated rather than edited here and any gap that `REVIEW.md` records under a finding marked `Declined by human` or `Deferred to human` or whose audit finding I declined, with that finding identifier,
+- the disposition and evidence for each deferred finding identifier, each `TEST_AUDIT.md` finding identifier routed to `09`, each unchecked `FOLLOWUP.md` test-authoring item, and each existing test that `FOLLOWUP.md` evidence records as failing because of an intended behavior change, plus any blocker or existing-test concern left unchanged. Report this in chat; do not update the review artifacts.
 
 End with `Tests are ready for agent audit.` only when all success criteria are met. If blocked, end with the blocker and what is needed to continue.
 
-Do not generate another prompt. Phase `10` uses the checked-in `10_test_audit_any_model.md` prompt. Do not claim changed-line coverage when only broader file/package coverage was measured.
+Do not generate another prompt. The next step is `10_test_audit_any_model.md`. Do not claim changed-line coverage when only broader file/package coverage was measured.

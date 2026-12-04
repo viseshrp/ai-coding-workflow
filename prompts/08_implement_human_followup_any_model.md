@@ -42,7 +42,7 @@ Resolve these known conflicts as follows:
 - Under `verification-before-completion`, read "the full command" as the complete focused command that proves the claim, and skip its write-and-revert regression-test pattern because this phase authors no tests.
 - Put documentation sources in the final response; add a source-citation comment only where the repository already uses that convention, and keep every comment within the Engineering Contract's comment rules.
 - Do not ship usage that `source-driven-development` would label `UNVERIFIED`: read the library source for the installed version as the Engineering Contract describes, and stop and ask if the usage still cannot be grounded.
-- Apply `definition-of-done.md` as a completion check inside the Engineering Contract; where they differ the contract governs: tests wait for phase `09`, the contract's comment rules replace the checklist's "no comments needed" item, and architecture decision records, feature flags, rollback work, and observability beyond the contract's logging rules enter only when an approved `FOLLOWUP.md` item requires them.
+- Apply `definition-of-done.md` as a completion check inside the Engineering Contract; where they differ the contract governs: test authoring is out of scope, the contract's comment rules replace the checklist's "no comments needed" item, and architecture decision records, feature flags, rollback work, and observability beyond the contract's logging rules enter only when an approved `FOLLOWUP.md` item requires them.
 - `FOLLOWUP.md` items are my approved decisions. Use `receiving-code-review` to check each item against the code before implementing it, and stop and ask under this prompt's stop rules when an item is wrong, stale, or unclear. Do not reply in GitHub review threads, and do not remove code under the skill's unused-feature check unless an item requires it.
 
 Do not use any skill to expand scope, add architecture changes, add tests, add unrelated refactors, or override my explicit instructions.
@@ -209,8 +209,7 @@ The following typing coverage is a hard requirement:
 
 - Do not create, modify, or delete tests in this follow-up implementation phase.
 - Run only focused existing tests or checks needed to verify approved production changes; do not manually run the entire suite.
-- If `FOLLOWUP.md` contains test-authoring work, leave that item unchecked for the dedicated model-agnostic `09_write_focused_tests_any_model.md` phase and state the deferral in the handoff.
-- Phase `09` exclusively owns the detailed test-authoring contract.
+- If `FOLLOWUP.md` contains test-authoring work, leave that item unchecked and state the deferral in the handoff.
 
 ## UI work only
 
@@ -245,7 +244,7 @@ For ineligible UI work, skip this skill's download and procedures and record `Fr
 ### UI skill limits
 
 - Preserve the approved scope, existing design system, component conventions, platform support, and dependency-approval rules. These skills do not authorize new UI features, animations, dependencies, framework changes, or redesigns.
-- Ignore skill greeting and pause routines. Do not invoke unlisted skills or create prototype pages, development toggles, separate plans or reports, or retained fixtures through `break-ui`. Test-local fixtures may be authored only in phase `09` under its test contract. All other writes remain subject to this phase's permissions and named outputs.
+- Ignore skill greeting and pause routines. Do not invoke unlisted skills or create prototype pages, development toggles, separate plans or reports, or retained fixtures through `break-ui`. Do not author test-local fixtures in this phase. All other writes remain subject to this phase's permissions and named outputs.
 - Treat recipe values and aesthetic preferences as defaults, not automatic defects. Existing tokens and approved behavior take precedence. Verify version-sensitive APIs and performance claims against the target stack's documentation and evidence. Resolve material conflicts before changing behavior; do not enforce blanket duration, easing, pure-fade, or keyboard-animation bans from a skill.
 - The UI skills disagree with each other on points such as hover and looping motion, scroll reveals, stagger, reduced-motion behavior, durations and easing, and library choice. Approved UI decisions and existing tokens and components decide. Where they are silent, do not add or remove motion or add a dependency because one skill says so: in planning phases, record the choice as a decision for me; in implementation phases, stop and ask; in every other phase, treat a disagreement between skills as a suggestion at most. A skill's own gate or make-the-call rule does not cancel approved behavior or replace stop-and-ask, and a skill's report table, severity words, or `Block` or `Approve` verdict does not replace this phase's output format.
 - Do not run `modern-web-guidance`'s `npx` or `pnpx` commands (`search`, `retrieve`, `list`, `legacy-scan`), install its package, or request permissions for it. Instead, list the linked archived `guides` directory, select the guides whose file names match a web platform capability or UI pattern in scope, and read each selected guide completely, together with its directory's general guide when one exists, such as `css/css.md` or `forms/forms.md`. The complete-read rule covers the selected guides, not the whole directory. When no guide matches, continue without one. A guide is skill material, not documentation of the target stack: the repository's supported browsers, existing components, tokens, and conventions decide whether a guide's pattern applies. Where the supported browsers are not established and a pattern depends on them, record the question as a decision for me in planning phases, stop and ask in implementation phases, and treat the pattern as a suggestion at most in every other phase. A guide cannot authorize a polyfill or other dependency, an `as any` cast, or the modernization of code outside the approved scope; the skill's codebase-modernization flow stays off. Omit the skill's `### Modern Web Guidance` response section and its suggestion to record a browser-support policy in repository instruction files.
@@ -258,7 +257,7 @@ For ineligible UI work, skip this skill's download and procedures and record `Fr
 - Implement only the approved UI behavior using existing components and tokens. Complete applicable loading, error, and empty states, keyboard, focus, and touch behavior, and realistic data handling from the plan or accepted finding.
 - For approved motion, implement its purpose and frequency decision, interruption and exit behavior, reduced-motion alternative, and hover capability gating where relevant. Use the simplest compatible existing tool; no library is required merely for a fade.
 - Verify the changed UI with applicable realistic data, container widths, zoom, supported locale/direction, keyboard/touch interaction, and rapid interruption. Verify mobile viewport, safe-area, scrolling, and input behavior when in scope. Use existing preview/data facilities; do not create tests or a dev toggle. Report observed results and any required device checks still pending in the existing handoff, alongside the documentation checkpoint.
-- `FOLLOWUP.md` remains the sole authorization for changes. Do not use UI checks to add unapproved work; report new concerns and preserve the existing test-authoring deferral to `09`.
+- `FOLLOWUP.md` remains the sole authorization for changes. Do not use UI checks to add unapproved work; report new concerns and preserve the existing test-authoring deferral.
 
 ## Prompt
 
@@ -281,7 +280,7 @@ Success criteria:
 - if committing is allowed, each commit strictly corresponds to one approved `FOLLOWUP.md` item and does not mix work from multiple follow-up items,
 - if committing is allowed, commits are small, focused, and split into sensible parts rather than one broad commit,
 - when this pass completes at least one item, the final execution flow stages changes, commits them, pushes the branch, and creates a pull request only if the current branch does not already have one,
-- no AI review loop is restarted after this phase; the workflow proceeds to the final focused test-writing phase.
+- no AI review is run or restarted in this phase.
 
 Context to read before acting:
 
@@ -308,7 +307,7 @@ Constraints:
 - workflow-generated Markdown artifacts must include `Created by`, `Created at`, and `Updated at` metadata, preserving the creation fields after first write and updating `Updated at` on every edit,
 - implement every unchecked implementation item in `FOLLOWUP.md` and check each one off after its change and verification are done,
 - leave checked items and the `## Declined Audit Findings` section unchanged; declined entries are not implementation work. Do not re-implement or re-commit finished work,
-- leave unchecked test-authoring items unchecked and report them as deferred to `09`,
+- leave unchecked test-authoring items unchecked and report them as deferred,
 - if no unchecked implementation item remains, report that and make no commit,
 - only implement items that are explicitly present in `FOLLOWUP.md`,
 - before checking off an item, complete the documentation checkpoint specified by that item; if it is missing or ambiguous, stop and ask instead of silently treating documentation as `Not applicable`,
@@ -349,8 +348,8 @@ Execution rules:
 - split large commits into sensible smaller focused parts,
 - use detailed commit messages and descriptions,
 - do not make unrelated refactors,
-- do not create, modify, or delete tests in this phase; leave test-authoring items in `FOLLOWUP.md` unchecked for `09_write_focused_tests_any_model.md` and report the deferral in the handoff,
-- if an approved follow-up change makes an existing test fail only because the test asserts behavior that the cited approved `FOLLOWUP.md` item explicitly replaces, do not modify the test. Keep the change, record the test name, exact failure output, and cause in that item's evidence in `FOLLOWUP.md` and in the handoff as test-only work for phase `09`, and do not claim the suite passes. If the failure shows a regression or an incorrect change, correct the change instead,
+- do not create, modify, or delete tests in this phase; leave test-authoring items in `FOLLOWUP.md` unchecked and report the deferral in the handoff,
+- if an approved follow-up change makes an existing test fail only because the test asserts behavior that the cited approved `FOLLOWUP.md` item explicitly replaces, do not modify the test. Keep the change, record the test name, exact failure output, and cause in that item's evidence in `FOLLOWUP.md` and in the handoff as test-only work, and do not claim the suite passes. If the failure shows a regression or an incorrect change, correct the change instead,
 - run focused verification relevant to the approved follow-up items, using scenarios and expected results from each item's acceptance criteria. For changed runtime behavior, exercise the running application and relevant real APIs with existing tools in an authorized environment; remote requests remain read-only unless their side effects are authorized,
 - record the approved item, requirement or claim, scenario, exact command or interaction, revision, environment, expected and observed behavior, and required pending checks. Author-written tests alone do not establish completion; explain `Not applicable` for changes without runnable behavior,
 - for each item you complete, record directly under that item in `FOLLOWUP.md`: the commit SHA, the verified revision, the environment, the exact command or interaction, expected and observed results, pending checks, and the `TEST_AUDIT.md` finding identifier when the item cites one,
@@ -374,7 +373,7 @@ Execution rules:
 - do not run another AI review in this phase,
 - keep interim narration minimal and save the full report for the final response unless blocked.
 
-After this phase, I will run `09_write_focused_tests_any_model.md` with any capable repository-aware model. That phase may change test files only and must not create another prompt or workflow artifact. I will then run `10_test_audit_any_model.md` with any capable repository-aware agent before I review the audited test diff myself.
+When no blocker remains, end the final response by stating that the next step is `09_write_focused_tests_any_model.md`.
 
 ## Required final response
 

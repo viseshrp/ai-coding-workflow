@@ -39,7 +39,7 @@ Resolve these known conflicts as follows:
 - Treat a skill's size and count thresholds, such as changed-line counts, function length, or nesting depth, as reasons to look closer. Raise an issue only with plan or repository evidence, and do not ask to split the work into several plans or pull requests.
 - Backwards compatibility is top priority. Do not treat a compatibility path as dead code, or ask the plan to remove one, without caller and contract evidence.
 - The Engineering Contract's comment rules decide comment questions. Do not ask the plan to drop comments the contract requires or to add source-citation comments in code that the repository does not already use; documentation sources belong in the plan's source and documentation grounding section.
-- Do not ask the plan to add test writing because a skill expects tests to arrive with a change. Missing test coverage is work for phase `09`.
+- Do not ask the plan to add test writing because a skill expects tests to arrive with a change. Test authoring stays out of the plan.
 - Treat library usage that the plan marks unverified as a documentation-grounding issue; a label does not make it accepted usage.
 - Under `verification-before-completion`, the evidence for a claim is the artifact text and repository files inspected in this pass. Run a command only when a claim depends on its output, and keep it read-only and focused.
 
@@ -207,8 +207,8 @@ The following typing coverage is a hard requirement:
 
 - Do not create, modify, or delete tests in this plan-verification phase.
 - Run only focused existing tests or checks when repository evidence is needed; do not manually run the entire suite.
-- Verify that the planning artifacts defer test authoring to the dedicated model-agnostic `09_write_focused_tests_any_model.md` phase.
-- Do not duplicate phase `09`'s test-design, test-framework-specific, or coverage contract in this verification.
+- Verify that the planning artifacts keep test authoring out of the planned work.
+- Do not add a test-design, test-framework-specific, or coverage contract in this verification.
 
 ## UI work only
 
@@ -241,7 +241,7 @@ For ineligible UI work, skip this skill's download and procedures and record `Fr
 ### UI skill limits
 
 - Preserve the approved scope, existing design system, component conventions, platform support, and dependency-approval rules. These skills do not authorize new UI features, animations, dependencies, framework changes, or redesigns.
-- Ignore skill greeting and pause routines. Do not invoke unlisted skills or create prototype pages, development toggles, separate plans or reports, or retained fixtures through `break-ui`. Test-local fixtures may be authored only in phase `09` under its test contract. All other writes remain subject to this phase's permissions and named outputs.
+- Ignore skill greeting and pause routines. Do not invoke unlisted skills or create prototype pages, development toggles, separate plans or reports, or retained fixtures through `break-ui`. Do not author test-local fixtures in this phase. All other writes remain subject to this phase's permissions and named outputs.
 - Treat recipe values and aesthetic preferences as defaults, not automatic defects. Existing tokens and approved behavior take precedence. Verify version-sensitive APIs and performance claims against the target stack's documentation and evidence. Resolve material conflicts before changing behavior; do not enforce blanket duration, easing, pure-fade, or keyboard-animation bans from a skill.
 - The UI skills disagree with each other on points such as hover and looping motion, scroll reveals, stagger, reduced-motion behavior, durations and easing, and library choice. Approved UI decisions and existing tokens and components decide. Where they are silent, do not add or remove motion or add a dependency because one skill says so: in planning phases, record the choice as a decision for me; in implementation phases, stop and ask; in every other phase, treat a disagreement between skills as a suggestion at most. A skill's own gate or make-the-call rule does not cancel approved behavior or replace stop-and-ask, and a skill's report table, severity words, or `Block` or `Approve` verdict does not replace this phase's output format.
 - Do not run `modern-web-guidance`'s `npx` or `pnpx` commands (`search`, `retrieve`, `list`, `legacy-scan`), install its package, or request permissions for it. Instead, list the linked archived `guides` directory, select the guides whose file names match a web platform capability or UI pattern in scope, and read each selected guide completely, together with its directory's general guide when one exists, such as `css/css.md` or `forms/forms.md`. The complete-read rule covers the selected guides, not the whole directory. When no guide matches, continue without one. A guide is skill material, not documentation of the target stack: the repository's supported browsers, existing components, tokens, and conventions decide whether a guide's pattern applies. Where the supported browsers are not established and a pattern depends on them, record the question as a decision for me in planning phases, stop and ask in implementation phases, and treat the pattern as a suggestion at most in every other phase. A guide cannot authorize a polyfill or other dependency, an `as any` cast, or the modernization of code outside the approved scope; the skill's codebase-modernization flow stays off. Omit the skill's `### Modern Web Guidance` response section and its suggestion to record a browser-support policy in repository instruction files.
@@ -291,10 +291,10 @@ Working method:
 - check the actual `EXECUTION_PROMPT.md` against every applicable implementation requirement in the Engineering Contract, including its priority, scope, conditions, exceptions, and stop gates; report omissions or weaker instructions as blocking issues and do not mark it ready for implementation,
 - also compare the actual revised execution prompt with the previous and revised wording recorded in `PLAN_REVISION_SUMMARY.md` under `## Changes Made To EXECUTION_PROMPT.md`, and with the critique items and requested revisions. Treat a changed or removed instruction without recorded previous wording as a blocking gap. Check the complete goal, success criteria, context, execution posture, constraints, stop rules, execution rules, and final-response structure; do not accept the shared Engineering Contract as a substitute for those sections,
 - explicitly verify full-diff drift and unnecessary-code checks, all possible regressions and indirect caller/compatibility/error effects, meta-content checks across comments/docstrings/documentation/user-facing text, concrete string-transformation examples, every Python typing field and exception, latest-API conflict handling, Linux/Windows requirements, and public-API exception/assert restrictions,
-- verify focused existing-test/lint/smoke/build checks, no test authoring before `09`, no mocking the subject under test, existing tests broken only by a change that a locked requirement explicitly requires left unmodified and reported as test-only work for `09`, exact command failure output, fresh runtime evidence with requirement/scenario/command/revision/environment/expected/observed/pending fields, documentation completion in the same change set, explicit intended staging, commit, push, PR existence checks with the `gh` fallback, no duplicate PR, uncommitted workflow artifacts, root paths, and metadata,
+- verify focused existing-test/lint/smoke/build checks, no test authoring, no mocking the subject under test, existing tests broken only by a change that a locked requirement explicitly requires left unmodified and reported as test-only work, exact command failure output, fresh runtime evidence with requirement/scenario/command/revision/environment/expected/observed/pending fields, documentation completion in the same change set, explicit intended staging, commit, push, PR existence checks with the `gh` fallback, no duplicate PR, uncommitted workflow artifacts, root paths, and metadata,
 - verify every applicable explicit skill, evaluator, required companion, and complete archive-only handling rule in the actual revised execution prompt, plus the skill-conflict rules that `PLAN_REVISION_REQUEST.md` requires in the execution prompt's `## Skill Handling Rule`. When that file is absent, check that the revision removed or weakened none of the execution prompt's existing skill-conflict rules. Preserve additional existing execution skills; missing links, a missing or weakened skill-conflict rule, or a reference to an earlier prompt are blocking gaps,
 - check that the revised plan and `EXECUTION_PROMPT.md` retain original requirements, approved changes, independent acceptance criteria and their requirement sources, unnecessary-code checks, searches across the codebase for repeated defects, and incident diagnostics for affected failure paths,
-- verify that material component or API interactions have planned focused integration proof, with missing test authoring deferred to `09`; expected results must come from product requirements or public contracts rather than the implementation or its tests,
+- verify that material component or API interactions have planned focused integration proof, with missing test authoring recorded as deferred test work; expected results must come from product requirements or public contracts rather than the implementation or its tests,
 - verify that execution instructions require independent scenarios and expected results, authorized running-application and relevant real-API checks for runtime changes, and read-only remote requests unless side effects are authorized. Missing runtime access must leave required checks pending; tests alone must not imply runtime completion. Check these instructions without implementing or authoring tests here,
 - distinguish resolved issues, partial fixes, missing fixes, and invalid original concerns,
 - verify that every implementation step still maps to exact durable documentation and validation, or to an evidence-based `Not applicable` decision,
@@ -304,7 +304,7 @@ Task:
 
 - determine whether the revised plan and revised execution prompt satisfy all previously raised concerns,
 - produce `PLAN_REVISION_VERIFICATION.md`,
-- if anything remains unresolved, do not author a new revision prompt here; instead make it explicit that the workflow must return to the critique phase so `02_plan_critique_any_model.md` can produce the next `PLAN_REVISION_REQUEST.md`.
+- if anything remains unresolved, do not author a new revision prompt here; instead state that the workflow returns to `02_plan_critique_any_model.md`.
 
 Artifact location rule:
 
@@ -354,7 +354,6 @@ If any issue remains:
 
 - do not create `PLAN_REVISION_REQUEST.md` in this phase,
 - state explicitly that the workflow must return to `02_plan_critique_any_model.md`,
-- state that `02` is the only phase that should author `PLAN_REVISION_REQUEST.md`,
 - if `PLAN_REVISION_REQUEST.md` was missing, weak, or failed to retain needed revision instructions, report the upstream critique/request failure; do not compensate here.
 
 If no issue remains and every documentation checkpoint is complete, state clearly that the plan is ready for implementation and that the next step is execution with `EXECUTION_PROMPT.md` and `FEATURE_SPEC_AND_PLAN.md`.

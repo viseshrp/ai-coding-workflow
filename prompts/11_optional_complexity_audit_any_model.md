@@ -1,6 +1,6 @@
 # 11 - Optional Repository Complexity Audit - Any Model
 
-Run this independent phase only when I explicitly request a repository complexity audit. Its number identifies the prompt; it is not a step after phase `10` and is not a prerequisite for the main workflow. Audit backend and UI repositories alike. Remain read-only and report findings in chat.
+Run this independent phase only when I explicitly request a repository complexity audit. Its number identifies the prompt, not a step in a sequence, and no other phase requires it. Audit backend and UI repositories alike. Remain read-only and report findings in chat.
 
 ## Skills
 
@@ -83,7 +83,7 @@ Find supported opportunities to reduce maintenance cost in the requested reposit
 2. Inspect relevant entry points, dependency manifests, configuration, and module boundaries. Trace candidate duplication or unnecessary layers through their actual consumers before drawing conclusions.
 3. Evaluate each candidate against the finding bar. Rank supported findings by maintenance benefit, confidence, and risk; keep uncertain candidates separate.
 4. Complete the documentation checkpoint and verify that repository files and Git state remain unchanged by this phase.
-5. Present the report in chat and stop. If I select findings for implementation, carry the exact selected findings into phase `01` as user-supplied context. For an active human walkthrough, each follow-up still requires `AGREE` and the final go-ahead before phase `08`.
+5. Present the report in chat and stop. If I select findings for implementation, carry the exact selected findings into phase `01` as user-supplied context.
 
 ## Required final response
 

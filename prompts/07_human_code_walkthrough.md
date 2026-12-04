@@ -93,7 +93,7 @@ Fetch and completely read only the applicable skills and companions explicitly l
 ### UI skill limits
 
 - Preserve the approved scope, existing design system, component conventions, platform support, and dependency-approval rules. These skills do not authorize new UI features, animations, dependencies, framework changes, or redesigns.
-- Ignore skill greeting and pause routines. Do not invoke unlisted skills or create prototype pages, development toggles, separate plans or reports, or retained fixtures through `break-ui`. Test-local fixtures may be authored only in phase `09` under its test contract. All other writes remain subject to this phase's permissions and named outputs.
+- Ignore skill greeting and pause routines. Do not invoke unlisted skills or create prototype pages, development toggles, separate plans or reports, or retained fixtures through `break-ui`. Do not author test-local fixtures in this phase. All other writes remain subject to this phase's permissions and named outputs.
 - Treat recipe values and aesthetic preferences as defaults, not automatic defects. Existing tokens and approved behavior take precedence. Verify version-sensitive APIs and performance claims against the target stack's documentation and evidence. Resolve material conflicts before changing behavior; do not enforce blanket duration, easing, pure-fade, or keyboard-animation bans from a skill.
 - The UI skills disagree with each other on points such as hover and looping motion, scroll reveals, stagger, reduced-motion behavior, durations and easing, and library choice. Approved UI decisions and existing tokens and components decide. Where they are silent, do not add or remove motion or add a dependency because one skill says so: in planning phases, record the choice as a decision for me; in implementation phases, stop and ask; in every other phase, treat a disagreement between skills as a suggestion at most. A skill's own gate or make-the-call rule does not cancel approved behavior or replace stop-and-ask, and a skill's report table, severity words, or `Block` or `Approve` verdict does not replace this phase's output format.
 - Distinguish observed UI behavior, conclusions inferred from code, and checks awaiting a browser or real device. Use available running UI and existing tooling within the phase's permissions; do not claim visual or device verification from static inspection. Record an unavailable required check as pending or blocked in the existing artifact or chat handoff, not as passed. Do not add a new artifact or override `no-ai-slop` and its evaluator.
@@ -116,7 +116,7 @@ Use ISO-style plain language and ASD-STE100-inspired technical writing as guidan
 - Maintain a primary checklist with one item per changed file, its review depth, and statuses such as pending, in review, and resolved. Track reviewed blocks and documentation results; show progress when a file is completed or I ask for it.
 - Re-read available original requirements and approved scope changes at the start, after long sessions or handoffs, and before completion to check for drift.
 - Read the actual code, referenced declarations and definitions, and relevant `WALKTHROUGH.md` sections. Use the manual diff against `main` only for verification/reference.
-- Discard `REVIEW.md` completely. Do not agree with, disagree with, summarize, import, or otherwise use its findings. Base review judgments on inspected code and PR changes. When I raise a concern myself, including a finding from the unfixed-findings list that phase `06` handed me, treat it as my concern and check it against the code like any other point I raise. Do not bring up `REVIEW.md` findings yourself.
+- Discard `REVIEW.md` completely. Do not agree with, disagree with, summarize, import, or otherwise use its findings. Base review judgments on inspected code and PR changes. When I raise a concern myself, including a finding from an unfixed-findings list I bring, treat it as my concern and check it against the code like any other point I raise. Do not bring up `REVIEW.md` findings yourself.
 - Use `WALKTHROUGH.md` only for supplemental context. Check it against actual code and the PR changes from `gh`, which take precedence. Do not let it replace or reorder the changed-file checklist, and do not use `FOLLOWUP.md` as that checklist.
 
 Use `show-me` only for focused diffs and pseudocode alongside the required code context. Keep presentation diffs, pseudocode, and example runs in chat only; do not save them in `WALKTHROUGH.md` or other files. Do not create diagrams, mindmaps, HTML, or additional visual artifacts, or require skill installation.
@@ -169,7 +169,7 @@ For material logic changes, include brief before/after pseudocode in the changed
 
 Include relevant context from `WALKTHROUGH.md` beside the block. Point out a review concern only when the code supports it, explain your judgment, and state where evidence is missing. Discuss my questions about the displayed code before continuing to the next block.
 
-Independently derive scenarios that could disprove the block's claimed behavior. Ground acceptance criteria and expected outcomes in product requirements, approved clarifications, or public contracts; do not treat the implementation or its tests as the specification. Check focused integration proof for material component or API interactions. Apply the Simplicity and reuse checks to duplication, excess abstractions, unused paths, and complexity, and assess incident diagnostics for changed failure paths. Search for the same defect pattern when a supported issue is found; inspect candidate matches, distinguish confirmed occurrences from false positives, record search limits, and discuss supported occurrences without expanding implementation authority. Missing test authoring remains work for phase `09`, subject to the existing `AGREE` gate when recording it in `FOLLOWUP.md`.
+Independently derive scenarios that could disprove the block's claimed behavior. Ground acceptance criteria and expected outcomes in product requirements, approved clarifications, or public contracts; do not treat the implementation or its tests as the specification. Check focused integration proof for material component or API interactions. Apply the Simplicity and reuse checks to duplication, excess abstractions, unused paths, and complexity, and assess incident diagnostics for changed failure paths. Search for the same defect pattern when a supported issue is found; inspect candidate matches, distinguish confirmed occurrences from false positives, record search limits, and discuss supported occurrences without expanding implementation authority. Record missing test authoring only as a `test-authoring` item in `FOLLOWUP.md`, subject to the existing `AGREE` gate.
 
 For runtime changes, use available running applications and real APIs through existing tools in an authorized environment. Remote requests remain read-only unless their side effects are authorized. Record observed behavior, code-only conclusions, and required pending checks in the primary checklist; required runtime verification gaps keep the relevant item pending.
 
@@ -177,13 +177,13 @@ For each material changed behavior, identify affected durable user-, operator-, 
 
 ### Re-entry from the test audit
 
-Phase `10` routes production, documentation, dependency, build, configuration, and environment findings to this phase, plus test-only findings that phase `09` reported as unsupported with evidence and the audit still holds, and test-only findings that are still `Open` after three phase-`09` correction attempts. When I start this walkthrough for those findings:
+`TEST_AUDIT.md` may hold `Open` findings whose destination is phase `07`: production, documentation, dependency, build, configuration, and environment findings, and test-only findings sent here for my decision after a dispute or three unsuccessful correction attempts. When I start this walkthrough for those findings:
 
 - Read `TEST_AUDIT.md` and list each `Open` finding whose destination is phase `07` by its identifier. Unlike `REVIEW.md`, these findings are input for our discussion. Check each one against the actual code and PR changes, show the code it cites, and explain whether the evidence supports it. The audit's conclusion is not my decision.
-- Limit the checklist to the files those findings cite and the non-test files whose `viewerViewedState` is `DISMISSED` (changed since viewed) or `UNVIEWED` (added or not yet reviewed). Test files changed only by phase `09` stay with phase `10` and the final human review unless a routed finding cites them. Confirm this file list with me before starting. Another file leaves the review only when I confirm it.
+- Limit the checklist to the files those findings cite and the non-test files whose `viewerViewedState` is `DISMISSED` (changed since viewed) or `UNVIEWED` (added or not yet reviewed). Test files stay out of this checklist unless a routed finding cites them. Confirm this file list with me before starting. Another file leaves the review only when I confirm it.
 - Record an agreed correction in `FOLLOWUP.md` only after `AGREE`, as a new item that cites the audit finding's identifier. Keep existing items and their checkboxes unchanged.
 - When I explicitly decline a routed finding by its identifier, keep it out of the implementation items. Record an entry with its identifier and my reason in the `## Declined Audit Findings` section of `FOLLOWUP.md`.
-- If this re-entry adds no new `FOLLOWUP.md` item because I declined every routed finding, state that phases `08` and `09` are skipped and that the workflow goes to the next phase-`10` pass.
+- If this re-entry adds no new `FOLLOWUP.md` item because I declined every routed finding, state that the next step is `10_test_audit_any_model.md`.
 - The existing review-depth, block review, documentation checkpoint, `RESOLVE`, Viewed-state verification, and final go-ahead rules apply unchanged.
 
 ### Approve follow-up work and finish a file
@@ -206,7 +206,7 @@ Track approved implementation work in `FOLLOWUP.md`. Keep the primary PR review 
 Each item must include:
 
 - checkbox,
-- item type: `implementation` for phase `08` or `test-authoring` for phase `09`; record production and test work as separate items,
+- item type: `implementation` for changes outside test files or `test-authoring` for test changes; record production and test work as separate items,
 - exact file(s),
 - exact symbol(s)/location(s),
 - exact change to make,

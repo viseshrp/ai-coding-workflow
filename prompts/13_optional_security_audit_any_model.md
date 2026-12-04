@@ -1,6 +1,6 @@
 # 13 - Optional Repository Security Audit - Any Model
 
-Run this independent phase only when I explicitly request a security audit or penetration-style review of a repository. Its number identifies the prompt; it is not a step after phase `10` and is not a prerequisite for the main workflow. Audit backend and UI repositories alike. Write the audit files only under `.security-audit/` in the target repository root and change nothing else in the repository.
+Run this independent phase only when I explicitly request a security audit or penetration-style review of a repository. Its number identifies the prompt, not a step in a sequence, and no other phase requires it. Audit backend and UI repositories alike. Write the audit files only under `.security-audit/` in the target repository root and change nothing else in the repository.
 
 ## Skills
 
@@ -51,7 +51,7 @@ The skill's `Skill directory` is a local path, and this prompt forbids an instal
 
 The skill defaults to an output directory under the home directory and permits one inside the target only when I select it and version control ignores it. This prompt selects `.security-audit/run-<N>/` in the target repository root; the `~/security-audit-skill/` default stays off. Check whether version control ignores `.security-audit/`, but do not add or edit an ignore rule and do not stop when it is not ignored. Say in the final response whether the directory is ignored and that it must not be committed. The skill's rule never to stop mid-phase does not override this prompt's stop-and-ask rules. When a stop interrupts a run that has started, first record `run_status: "incomplete"` with the exact reason in `run-metadata.json`.
 
-The skill's harnesses, fixtures, and disposable source copies exist only in an agent's `scratch/` directory. They are local checks, not test authoring, and nothing from them enters the target repository. Its `remediation`, `code_changes`, and regression cases describe a fix for a later authorized phase; do not edit target source or write tests. Its `critical`, `high`, `medium`, `low`, and `informational` severities and its `confirmed`, `needs_validation`, and `rejected` verdicts are this phase's output. They are not phase `04`'s finding statuses or blocking levels, and no verdict or severity authorizes a fix. Where the skill's `Obvious things` class asks about known vulnerabilities in dependencies, use only advisory data already available locally or published documentation you can read without sending repository contents anywhere; otherwise record the question as `needs_validation`.
+The skill's harnesses, fixtures, and disposable source copies exist only in an agent's `scratch/` directory. They are local checks, not test authoring, and nothing from them enters the target repository. Its `remediation`, `code_changes`, and regression cases describe a fix for a later authorized phase; do not edit target source or write tests. Its `critical`, `high`, `medium`, `low`, and `informational` severities and its `confirmed`, `needs_validation`, and `rejected` verdicts are this phase's output. They are not review finding statuses or blocking levels, and no verdict or severity authorizes a fix. Where the skill's `Obvious things` class asks about known vulnerabilities in dependencies, use only advisory data already available locally or published documentation you can read without sending repository contents anywhere; otherwise record the question as `needs_validation`.
 
 ## Engineering Contract
 
@@ -118,7 +118,7 @@ Find vulnerabilities in the requested repository that violate a real trust bound
 5. Give every candidate to a fresh verifier, write and validate `findings.json`, and run the independent record verification.
 6. Derive `REPORT.md`, `FINDINGS-DETAIL.md`, and `NEEDS-VALIDATION.md` from the final records. Run both validators a final time and set `run_status`.
 7. Complete the documentation checkpoint. Verify that this phase changed nothing in the target repository outside `.security-audit/` and left its Git state unchanged.
-8. Present the final response and stop. If I select findings for implementation, carry the exact selected findings, cited by fingerprint, into phase `01` as user-supplied context together with the paths to `findings.json` and `FINDINGS-DETAIL.md`. For an active human walkthrough, each follow-up still requires `AGREE` and the final go-ahead before phase `08`.
+8. Present the final response and stop. If I select findings for implementation, carry the exact selected findings, cited by fingerprint, into phase `01` as user-supplied context together with the paths to `findings.json` and `FINDINGS-DETAIL.md`.
 
 ## Required output: the audit directory
 
