@@ -97,7 +97,7 @@ Director of Software Engineering (person: product and user-facing decisions, sta
     └── Documentation Manager → Senior Technical Writer, Frontend; Senior Technical Writer, Backend
 ```
 
-A ticket moves through intake, triage, plan, plan sign-off, build (code and documentation together), review, tests and test audit, release readiness, final review, and merge. The Director stays out of the engineering loop; the Chief of Staff brings the Director only product and user-facing decisions, priority conflicts, user-facing incidents, launches, and date risks. Roles talk to each other only through documents in the ticket folder, `.tickets/<ticket-id>/` in the target repository root, under [guidelines/handoffs.md](guidelines/handoffs.md). To run a role, open a fresh session in the target repository with any capable, repository-aware model or agent and give it the role file and its assignment document. The role file names the guidelines to read first. See [team/README.md](team/README.md) for the full lifecycle, independence rules, decision rights, and status format.
+Every ticket starts with scoping: the Chief of Staff and the Director agree its high-level plan, scope, and track in `SCOPE.md` before any work goes down the chain. A feature then takes the full track: plan, plan sign-off, build (code and documentation together), review, tests and test audit, release readiness, final review, and merge. A contained bug fix takes the fix track: a fix plan with a reproduced root cause, the fix with a regression test written in parallel, peer review, test audit, a release check, and the owning manager's approval. Past scoping, the Director stays out of the engineering loop; the Chief of Staff brings the Director only scope changes, product and user-facing decisions, priority conflicts, user-facing incidents, launches, and date risks. Roles talk to each other only through documents in the ticket folder, `.tickets/<ticket-id>/` in the target repository root, under [guidelines/handoffs.md](guidelines/handoffs.md), started from the templates in [team/templates/](team/templates/README.md). Run `python3 scripts/check_team.py` before committing a change to `team/`, `guidelines/`, or `prompts/`; CI runs it too. To run a role, open a fresh session in the target repository with any capable, repository-aware model or agent and give it the role file and its assignment document. The role file names the guidelines to read first. See [team/README.md](team/README.md) for the full lifecycle, independence rules, decision rights, and status format.
 
 Role files may use phase prompts as tools: the Senior Offensive Security Engineer runs `13` for a full audit, the frontend staff engineer may run `12` for prototypes, and the backend staff engineer may run `11` for a complexity audit.
 
@@ -354,6 +354,7 @@ The explicit companion links include `eval.md`, the idea-refinement frameworks, 
 |   +-- security/
 |   +-- platform/
 |   +-- documentation/
+|   +-- templates/
 +-- guidelines/
 |   +-- README.md
 |   +-- handoffs.md
@@ -367,6 +368,10 @@ The explicit companion links include `eval.md`, the idea-refinement frameworks, 
 |   +-- ui.md
 |   +-- documentation.md
 |   +-- platform-and-release.md
++-- scripts/
+|   +-- check_team.py
++-- .github/workflows/
+|   +-- team-check.yml
 +-- sources/
 |   +-- current_skill_set.txt
 |   +-- original_scrappy_prompts.txt

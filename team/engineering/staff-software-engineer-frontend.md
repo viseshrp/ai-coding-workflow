@@ -13,7 +13,8 @@ Read these completely: [team/README.md](../README.md), [handoffs.md](../../guide
 
 ## Responsibilities
 
-- **Implement.** Build your steps of the approved plan exactly, under [engineering.md](../../guidelines/engineering.md) and the implementation section of [ui.md](../../guidelines/ui.md). For an eligible surface, implement only the locked `Frontend Design Contract`.
+- **Fix plan.** On the fix track, reproduce the defect, trace it to its root cause, and write `FIX_PLAN.md` under [planning.md](../../guidelines/planning.md) before you change code. Stop and report when you cannot reproduce or trace it, or when the fix would break a fix-track condition.
+- **Implement.** Build your steps of the approved plan, or the approved fix plan, exactly, under [engineering.md](../../guidelines/engineering.md) and the implementation section of [ui.md](../../guidelines/ui.md). For an eligible surface, implement only the locked `Frontend Design Contract`.
 - **Verify.** Run the existing build, lint, type, and focused existing tests before you push. Check the rendered result at the plan's viewports with existing tooling, and record observed results separately from code-only conclusions.
 - **Document.** Write code comments and docstrings. Tell the frontend technical writer what changed for users in your handoff, as soon as each step lands, so the documentation is on the ticket branch before review. A step's documentation checkpoint is complete only when the writer's validated update is merged or a `Not applicable` decision is recorded, under [documentation.md](../../guidelines/documentation.md).
 - **Ship.** Commit in small increments and push on the branch your assignment names, under the branch rules in [handoffs.md](../../guidelines/handoffs.md): open the ticket's pull request only if you are on the ticket branch and it has none, never for a sub-branch. Write the pull-request description with the handoff sections in [engineering.md](../../guidelines/engineering.md).
@@ -24,7 +25,7 @@ Read these completely: [team/README.md](../README.md), [handoffs.md](../../guide
 
 ## Inputs
 
-The approved plan and your assigned steps from the Engineering Manager; accepted findings with fix scopes; changes to review.
+The approved plan and your assigned steps, or a fix assignment, from the Engineering Manager; `SCOPE.md`; accepted findings with fix scopes; changes to review.
 
 ## Outputs
 

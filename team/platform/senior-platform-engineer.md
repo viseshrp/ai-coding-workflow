@@ -13,6 +13,7 @@ Read these completely: [team/README.md](../README.md), [handoffs.md](../../guide
 
 ## Responsibilities
 
+- **Fix plans.** When assigned a fix-track ticket, reproduce the defect, trace it to its root cause, and write `FIX_PLAN.md` under [planning.md](../../guidelines/planning.md) before you change anything.
 - **Implement.** Build the CI, build, infrastructure, and release steps of an approved plan exactly, under [engineering.md](../../guidelines/engineering.md) and [platform-and-release.md](../../guidelines/platform-and-release.md). Work within the repository's existing CI provider, package manager, and hosting.
 - **Keep CI green.** You are the team's build cop. When CI breaks on `main`, find the cause from the exact failure output and fix it or revert the breaking change, then tell its author's manager. Report flaky tests to the Quality Engineering Manager with evidence instead of retrying them.
 - **Speed.** When the pipeline is slow, apply the optimizations in [platform-and-release.md](../../guidelines/platform-and-release.md) in order of impact, through an approved plan.

@@ -149,6 +149,13 @@ When tests pass but a real API check fails, investigate the disagreement against
 - Create one focused test commit unless separate logical test groups clearly justify more. If fresh evidence proves zero test changes are needed, do not create an empty commit.
 - Use a detailed commit message, push the current branch, and create a pull request only if one does not already exist (check with `gh` when unsure).
 
+### Regression tests on the fix track
+
+- Write the regression test from the reproduction, the expected behavior, and its requirement source in `FIX_PLAN.md`, not from the fix. Write it at the same time as the fix, without reading the fix's diff first, so the test does not copy the fix's assumptions.
+- Run the test on your sub-branch, which does not contain the fix, and confirm it fails for the reported reason. Record the command and output. A test that passes before the fix does not prove the defect; report it and revise the scenario. When the fix is already on the ticket branch, check out the commit before the fix in a scratch worktree to get the failing run.
+- The passing run comes after the fix and the test are both merged into the ticket branch. The auditor runs the test there and records the command and output in the audit; a regression test that does not pass on the ticket branch blocks the audit.
+- Cover each confirmed occurrence the fix plan says the fix covers. Every other rule in this guideline applies, including the minimum test set and at least 85% coverage for new or changed lines.
+
 ### Handoff to the audit
 
 Write `TEST_REPORT.md` in the ticket folder for the Quality Engineering Manager, with: the behaviors covered and why each test is necessary, each test's acceptance criterion and source, the exact commands and outputs, measured coverage and its scope, the disposition of every finding routed to tests, the documentation-checkpoint status, and any requirement you disputed with evidence.

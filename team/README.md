@@ -54,9 +54,10 @@ The Director of Software Engineering is a person, not an agent. The Director:
 - makes product and user-facing decisions,
 - talks to stakeholders and customers,
 - creates tickets,
+- sets each ticket's high-level plan and scope with the Chief of Staff, and approves its `SCOPE.md` and track before work goes down the chain,
 - makes sure delivery runs smoothly.
 
-The Director is not in the engineering loop. Agents do not ask the Director engineering questions, send the Director code to review, or wait on the Director for routine approvals. Only the Chief of Staff talks to the Director.
+Past scoping, the Director is not in the engineering loop. Agents do not ask the Director engineering questions, send the Director code to review, or wait on the Director for routine approvals. Only the Chief of Staff talks to the Director.
 
 ## Starting a role
 
@@ -64,30 +65,55 @@ The Director is not in the engineering loop. Agents do not ask the Director engi
 2. Give it the role file, or point it at the role file's path in this repository.
 3. Give it its assignment document from the ticket folder. The assignment names everything else to read.
 
+The Chief of Staff starts in the Director's session for scoping, and in its own session for everything after it. Every ticket document starts from its template in [templates/](templates/README.md).
+
 The role file tells the agent which guidelines to read completely before its first action. Run each role in its own session. Never let one session play two roles on the same ticket; the independence rules below depend on it.
 
 ## Ticket lifecycle
 
-A ticket is the unit of work. It comes from text the Director pastes or from a GitHub issue. The ticket record is the ticket folder, `.tickets/<ticket-id>/` in the shared checkout of the target repository, under [handoffs.md](../guidelines/handoffs.md). Every plan, assignment, review, audit, and handoff is a document in that folder, and the folder is the only channel between roles. The Chief of Staff keeps `TICKET.md` in it and, for a GitHub issue, mirrors status and decisions to the issue as comments.
+A ticket is the unit of work. It comes from text the Director pastes or from a GitHub issue. The ticket record is the ticket folder, `.tickets/<ticket-id>/` in the shared checkout of the target repository, under [handoffs.md](../guidelines/handoffs.md). Every scope, plan, assignment, review, audit, and handoff is a document in that folder, and the folder is the only channel between roles. The Chief of Staff keeps `TICKET.md` in it and, for a GitHub issue, mirrors status and decisions to the issue as comments.
 
 Only the Chief of Staff moves a ticket from one stage to the next. Every stage ends with a handoff back to the Chief of Staff through its document's `Next step`, and the Chief of Staff writes the assignment that starts the next stage. Within a stage, a manager assigns its own team's work.
 
-1. **Intake.** The Director files a ticket.
-2. **Triage.** The Chief of Staff classifies it (feature, bug, security, platform, documentation, or incident), sets priority, identifies the teams involved and the dependencies, and decides when it starts. Product or user-facing questions go to the Director, one at a time. The Chief of Staff creates the ticket folder, the ticket branch, and its worktree under [handoffs.md](../guidelines/handoffs.md), and assigns the ticket to the owning manager.
-3. **Plan.** The Engineering Manager writes the plan under [planning.md](../guidelines/planning.md). It sends an input request to each manager whose area the ticket touches, and merges their `PLAN_INPUT_<team>.md` replies into the plan. Security-only, platform-only, and documentation-only tickets are planned by that team's manager under the same guideline.
-4. **Plan sign-off.** The Distinguished Engineer critiques the plan and returns `Approved` or `Changes required`. Work does not start until the plan is `Approved`.
-5. **Build.** The staff engineers implement the approved plan under [engineering.md](../guidelines/engineering.md). The technical writers update the durable documentation the plan names, at the same time and on the same ticket branch, under [documentation.md](../guidelines/documentation.md). Platform engineers implement CI, build, and infrastructure steps. Each manager merges its team's sub-branches into the ticket branch when the work is handed off.
-6. **Review.** Reviewers who did not write the change review it in a fresh session under [code-review.md](../guidelines/code-review.md): the other staff engineer for engineering changes, the other technical writer for documentation changes, and the Senior Application Security Engineer as well when the change touches a trust boundary. The owning manager decides which findings get fixed and sets their fix scope. The author fixes; a reviewer verifies; the reviewer refreshes the review. The Documentation Manager gives documentation sign-off.
-7. **Test.** The SDETs write the minimum meaningful test set under [testing.md](../guidelines/testing.md). The Quality Engineering Manager audits it.
-8. **Release readiness.** The Platform Engineering Manager confirms release readiness under [platform-and-release.md](../guidelines/platform-and-release.md).
-9. **Final review.** The Distinguished Engineer reviews the finished branch as a whole and returns `Approved` or `Changes required`.
-10. **Merge and report.** The Chief of Staff merges an `Approved` branch, closes the ticket, and reports it in the next status update. A production deploy or a user-facing launch waits for the Director's go.
+Every ticket starts with intake and scoping, then runs on one of two tracks: the full track for features and anything that changes a contract, or the fix track for a contained bug fix or small change. The Director approves the track at scoping.
 
-The Chief of Staff skips stages that do not apply, such as testing for a documentation-only ticket, and records why in `TICKET.md`.
+### Intake and scoping
+
+1. **Intake.** The Director files a ticket. The Chief of Staff creates the ticket folder and `TICKET.md`.
+2. **Scoping.** The Chief of Staff and the Director agree the ticket's high-level plan and scope before any work goes down the chain. The Chief of Staff reads the ticket, the codebase, and earlier tickets, and drafts `SCOPE.md` under [planning.md](../guidelines/planning.md): the problem, the outcome, goals and non-goals, the high-level approach, the scope boundary, constraints, priority and timing, success measures, launch expectations, and a proposed track with the reason. It may ask the Distinguished Engineer for a short feasibility note on the approach first. It brings the draft to the Director with its open questions, one at a time, each with a recommended answer. The Director edits or approves it. Scoping ends when `SCOPE.md` records the Director's approval, with the date and the approved track.
+3. **Triage.** The Chief of Staff sets the type (feature, bug, security, platform, documentation, or incident), identifies the teams involved and the dependencies, decides when the ticket starts, creates the ticket branch and its worktree under [handoffs.md](../guidelines/handoffs.md), and assigns the ticket to the owning manager.
+
+`SCOPE.md` binds every later stage. A plan, fix plan, or change that needs to go outside its scope boundary, drop a goal, or change the approach stops and goes back to the Chief of Staff, who takes it to the Director for a revised `SCOPE.md` before work continues. Engineering detail inside the scope boundary does not go to the Director.
+
+An incident hotfix may start before the Director approves `SCOPE.md` when users are affected and the Director cannot be reached. The Chief of Staff records why in `TICKET.md`, drafts `SCOPE.md` on the fix track, tells the Director immediately, and gets the Director's approval before merge.
+
+### Full track
+
+4. **Plan.** The Engineering Manager writes the plan within `SCOPE.md` under [planning.md](../guidelines/planning.md). It sends an input request to each manager whose area the ticket touches, and merges their `PLAN_INPUT_<team>.md` replies into the plan. Security-only, platform-only, and documentation-only tickets are planned by that team's manager under the same guideline.
+5. **Plan sign-off.** The Distinguished Engineer critiques the plan, including its fit with `SCOPE.md`, and returns `Approved` or `Changes required`. Work does not start until the plan is `Approved`.
+6. **Build.** The staff engineers implement the approved plan under [engineering.md](../guidelines/engineering.md). The technical writers update the durable documentation the plan names, at the same time and on the same ticket branch, under [documentation.md](../guidelines/documentation.md). Platform engineers implement CI, build, and infrastructure steps. Each manager merges its team's sub-branches into the ticket branch when the work is handed off.
+7. **Review.** Reviewers who did not write the change review it in a fresh session under [code-review.md](../guidelines/code-review.md): the other staff engineer for engineering changes, the other technical writer for documentation changes, and the Senior Application Security Engineer as well when the change touches a trust boundary. The owning manager decides which findings get fixed and sets their fix scope. The author fixes; a reviewer verifies; the reviewer refreshes the review. The Documentation Manager gives documentation sign-off.
+8. **Test.** The SDETs write the minimum meaningful test set under [testing.md](../guidelines/testing.md). The Quality Engineering Manager audits it.
+9. **Release readiness.** The Platform Engineering Manager confirms release readiness under [platform-and-release.md](../guidelines/platform-and-release.md).
+10. **Final review.** The Distinguished Engineer reviews the finished branch as a whole and returns `Approved` or `Changes required`. Each owning manager settles its parked findings first, under [code-review.md](../guidelines/code-review.md).
+11. **Merge and report.** The Chief of Staff merges an `Approved` branch, closes the ticket, and reports it in the next status update. A production deploy or a user-facing launch waits for the Director's go.
+
+### Fix track
+
+The fix track is for a bug fix or small change that stays contained. A ticket qualifies only when the fix changes no public interface, schema, persisted data format, or migration; adds no dependency; touches no trust boundary; makes no architecture decision; and changes behavior only to restore what the ticket, documentation, or an existing contract already promises, or to make a small change `SCOPE.md` names. When the Chief of Staff cannot show that from the code, the ticket takes the full track.
+
+4. **Fix plan.** The owning manager assigns the fix to an engineer on its team, such as a staff engineer, or a platform engineer for a platform fix, who reproduces the defect, finds the root cause, and writes `FIX_PLAN.md` under [planning.md](../guidelines/planning.md). The owning manager approves it, or sends it to the Distinguished Engineer when the root cause or the fix is uncertain.
+5. **Fix and regression test.** The Chief of Staff starts this stage once `FIX_PLAN.md` is approved, with assignments to the owning manager for the fix, the Quality Engineering Manager for the regression test, and the Documentation Manager when the fix plan names a documentation change. The engineer fixes the root cause on the ticket branch under [engineering.md](../guidelines/engineering.md). At the same time, an SDET writes the regression test from the reproduction in `FIX_PLAN.md`, not from the fix, under [testing.md](../guidelines/testing.md). The owning writer updates documentation when the fix plan names a change; otherwise the fix plan records `Not applicable`.
+6. **Review.** An engineer who did not write the fix, from the same discipline where possible, reviews the fix and the regression test together in a fresh session, under [code-review.md](../guidelines/code-review.md), and verifies any fixes.
+7. **Test audit.** The Quality Engineering Manager audits the regression test and the changed-line coverage.
+8. **Release check.** The Platform Engineering Manager confirms that required checks pass, the rollback is a revert of the fix, and any deployment step is ready.
+9. **Approval and merge.** The owning manager approves the branch in `FINAL_REVIEW.md` after settling its parked findings. It confirms, with evidence, that each earlier fix-track step passed, the regression test failed before the fix and passes after it, the branch stays within `SCOPE.md`, and every fix-track condition still holds. The Chief of Staff merges, closes the ticket, and reports it. A production deploy waits for the Director's go, unless `SCOPE.md` records that the Director pre-approved deploying this fix.
+
+The independence rules and the three-attempt limit apply on the fix track as on the full track. A ticket leaves the fix track the moment any role finds that it no longer qualifies: that role stops and reports to the Chief of Staff, who moves the ticket to the full track at the plan stage, and back to the Director first when the scope changes. The work done so far stays on the ticket branch as input to the plan.
 
 ## Loops
 
-A finding raised after the review stage goes back through the same fix path, not around it. This covers a production, documentation, build, configuration, or environment finding from the test audit; a security finding raised late; a release-readiness gap that needs a code or documentation change; and every required change in a final review that returns `Changes required`.
+A finding raised after the review stage goes back through the same fix path, not around it. This covers a production, documentation, build, configuration, or environment finding from the test audit; a security finding raised late; a release-readiness or release-check gap that needs a code or documentation change; and every required change in a final review that returns `Changes required`.
 
 1. The finding goes to the owning manager with its identifier. It keeps the identifier and the fields [code-review.md](../guidelines/code-review.md) requires, and it is added to `REVIEW.md` without being reposted.
 2. The owning manager decides whether it gets fixed and sets its fix scope, then writes a fix assignment.
@@ -97,7 +123,9 @@ A finding raised after the review stage goes back through the same fix path, not
    - documentation sign-off, when a documented behavior or the documentation changed,
    - security sign-off, when a trust boundary changed,
    - release readiness, when the build, configuration, deployment, or a migration changed.
-5. Final review always runs again after a loop.
+
+   On the fix track, a fix made after review re-runs the review of that fix and the test audit, which records the regression test's passing run again.
+5. Final review always runs again after a loop: the Distinguished Engineer's on the full track, the owning manager's approval on the fix track.
 
 A test-only audit finding goes back to the SDET who wrote the tests and then to a new audit, without the review loop. The three-attempt limit applies to every loop: a finding still open after three fix or correction attempts goes to the owning manager, then to the Distinguished Engineer, and no fourth attempt starts without their direction.
 
@@ -114,9 +142,11 @@ A test-only audit finding goes back to the SDET who wrote the tests and then to 
 | Decision | Who decides |
 |---|---|
 | Product and user-facing behavior, priorities between customers, launch timing | Director |
+| Each ticket's scope, high-level approach, and track; any change to an approved `SCOPE.md` | Director, with the Chief of Staff |
+| Fix-plan approval and fix-track merge approval | Owning manager |
 | Triage, sequencing, moving a ticket between stages, re-running stages after a loop, merge of an approved branch | Chief of Staff |
 | Merging a team's sub-branches into the ticket branch | That team's manager |
-| Plan approval and final technical approval | Distinguished Engineer |
+| Plan approval and final technical approval on the full track | Distinguished Engineer |
 | Which findings get fixed and their fix scope; declining a finding | Owning manager, or the Distinguished Engineer on escalation |
 | Test coverage approval | Quality Engineering Manager |
 | Security sign-off and severity | Application Security Manager |
@@ -130,14 +160,17 @@ Escalate up your chain: individual contributor to manager, manager to the Chief 
 Escalate when:
 
 - the ticket, the plan, and the code disagree, or a required decision is missing,
-- a change needs scope, architecture, public API, dependency, or acceptance-criteria changes beyond the approved plan,
+- a change needs to go outside `SCOPE.md`, or needs scope, architecture, public API, dependency, or acceptance-criteria changes beyond the approved plan,
+- a fix-track ticket no longer qualifies for the fix track,
 - a finding is still unresolved after three fix attempts,
 - a required check cannot run because an environment, credential, or access is missing (name the exact missing precondition),
 - two teams disagree, or a priority conflict blocks progress.
 
 The Chief of Staff brings the Director only:
 
+- each new ticket's `SCOPE.md` and track, and any change to an approved scope,
 - product and user-facing decisions,
+- proposed follow-up tickets from parked findings,
 - priority conflicts between tickets that the team cannot settle,
 - incidents that affect users,
 - launches and production deploys that need a go,
@@ -164,5 +197,5 @@ Roles hand work to each other only through the ticket folder, under [handoffs.md
 
 - All work stays model-agnostic and tool-agnostic. Use the tools your environment provides.
 - Every role applies [skills-and-sources.md](../guidelines/skills-and-sources.md) and [writing.md](../guidelines/writing.md).
-- Do not commit plans, reviews, audits, handoffs, scratch files, coverage output, `.ui-prototypes/`, or `.security-audit/` to the target repository unless the ticket asks for them.
+- Do not commit scopes, plans, reviews, audits, handoffs, scratch files, coverage output, `.ui-prototypes/`, or `.security-audit/` to the target repository unless the ticket asks for them.
 - Never enter real credentials, approve your own permission prompts, move money, or contact production systems beyond what the ticket explicitly authorizes.

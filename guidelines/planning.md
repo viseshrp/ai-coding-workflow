@@ -1,6 +1,6 @@
 # Planning
 
-These rules cover clarifying a ticket, writing the plan, critiquing it, and signing it off. The Chief of Staff uses the clarification rules. The Engineering Manager writes plans. The Distinguished Engineer critiques and signs them off. Every other manager contributes the part of the plan their team owns.
+These rules cover scoping a ticket with the Director, clarifying it, writing the plan or fix plan, critiquing the plan, and signing it off. The Chief of Staff uses the scoping and clarification rules. The Engineering Manager writes plans, and the engineer assigned a fix writes its fix plan on the fix track. The Distinguished Engineer critiques and signs off plans; the owning manager approves fix plans. Every other manager contributes the part of the plan their team owns.
 
 ## Skills
 
@@ -17,9 +17,36 @@ These rules cover clarifying a ticket, writing the plan, critiquing it, and sign
 
 Read [skills-and-sources.md](skills-and-sources.md) for how to fetch these skills and resolve their known conflicts.
 
+## Scoping with the Director
+
+The Chief of Staff and the Director set each ticket's high-level plan and scope before any work goes down the chain. The Chief of Staff drafts `SCOPE.md`; the Director approves it.
+
+- Read the ticket, the relevant code, and earlier tickets first. Answer from them what you can; do not ask the Director what the code already shows.
+- Ask the Director only product, user-facing, and scope questions, one at a time, each with your recommended answer, the trade-offs, and what depends on the answer. Follow the question rules under Clarifying a ticket.
+- Keep `SCOPE.md` at the level of outcomes and boundaries. It names the high-level approach, not files, functions, or implementation steps; those belong to the plan.
+- When the approach is uncertain, ask the Distinguished Engineer for a short feasibility note before you propose it, and cite it.
+- Propose the track with the evidence for it. Propose the fix track only when the code shows the ticket meets every fix-track condition in [team/README.md](../team/README.md); otherwise propose the full track.
+
+`SCOPE.md` contains:
+
+1. Problem: what is wrong or missing, and who it affects.
+2. Outcome: what is true when the ticket is done, in user-facing terms.
+3. Goals and non-goals.
+4. High-level approach: the direction chosen, and the alternatives the Director rejected, with the reason.
+5. Scope boundary: what is in, what is out, and the user-visible behavior that must not change.
+6. Constraints: compatibility, platforms, dates, dependencies on other tickets, and anything the Director has ruled out.
+7. Priority and timing.
+8. Success measures: how the Director will judge the result.
+9. Launch and deploy expectations: whether the change needs a launch, a staged rollout, or customer communication, and whether the Director pre-approves deploying a fix-track change.
+10. Track: `Full` or `Fix`, with the evidence.
+11. Open questions deferred to planning, each with who answers it.
+12. Approval: `Approved by the Director on <date>`, or `Pending`. Record each later change with its date and the Director's approval.
+
+Every later plan, fix plan, and review treats `SCOPE.md` as the boundary. A need to go outside it, drop a goal, or change the approach is a scope change: stop and report it to the Chief of Staff.
+
 ## Clarifying a ticket
 
-The Chief of Staff clarifies product and user-facing questions with the Director. The Engineering Manager, or the manager planning a team-only ticket, clarifies everything else before writing the plan.
+The Chief of Staff clarifies product, user-facing, and scope questions with the Director during scoping. The Engineering Manager, or the manager planning a team-only ticket, clarifies everything else within the approved `SCOPE.md` before writing the plan.
 
 Goal:
 
@@ -104,13 +131,13 @@ Task:
 - Critique the brief, ask any remaining design questions in one batch, then produce the plan after the answers.
 - Expand the brief into a more detailed implementation plan.
 
-Context to read: the ticket, the brief and clarification notes, the UI prototype record and selected files when the brief names them, and relevant repository context.
+Context to read: the ticket, the approved `SCOPE.md`, the brief and clarification notes, the UI prototype record and selected files when the brief names them, and relevant repository context.
 
 Success criteria:
 
 - The plan is concrete enough for a staff engineer to execute without inventing missing detail.
 - The plan leaves the implementer no ambiguity about scope, stop rules, or verification, and every rule in [engineering.md](engineering.md) still applies to its execution.
-- No important detail from the brief is dropped.
+- No important detail from `SCOPE.md` or the brief is dropped, and nothing in the plan goes outside the `SCOPE.md` scope boundary.
 - Scope stays within the requested change, while you deepen detail inside that scope.
 
 Constraints:
@@ -178,6 +205,30 @@ Required planning depth: files, classes, functions, methods, variables, constant
    - UI: the decisions [ui.md](ui.md) requires, including a `Frontend Design Contract` for an eligible surface.
 8. Deliberate simplifications: for each one with a material limit, why it meets current requirements, its known limit, and the evidence that would trigger revisiting it.
 
+## Writing a fix plan
+
+On the fix track, the engineer assigned the fix writes `FIX_PLAN.md` in place of a full plan. Keep it short, and keep every field.
+
+- Reproduce the defect before you plan the fix. Use the running application or the smallest existing check that shows it, in an authorized environment. If you cannot reproduce it, say so, record what you tried, and stop and report to the owning manager; do not plan a fix for a defect you have not seen or traced.
+- Trace callers, data flow, and error flow to the root cause. Prefer a repair that removes or simplifies the faulty path when it preserves behavior and contracts. Search for the same failure pattern elsewhere, under the repeated-defect rules in [code-review.md](code-review.md).
+- Check every fix-track condition in [team/README.md](../team/README.md) against the code. If the fix needs anything those conditions rule out, stop and report to the Chief of Staff; the ticket moves to the full track.
+
+`FIX_PLAN.md` contains:
+
+1. Defect: the expected behavior and its source (ticket, documentation, or existing contract), and the observed behavior.
+2. Reproduction: exact steps, inputs, environment, and observed output, or the exact reason it could not be run.
+3. Root cause: the file, symbol, and line range, and why it fails.
+4. Fix: the exact files and symbols to change and the change to make, the smallest change that fixes the root cause.
+5. Other occurrences: the repeated-defect search, its scope, confirmed occurrences, and which of them this fix covers; occurrences outside `SCOPE.md` are reported, not fixed.
+6. Regression risk: callers and behavior the fix could affect, and how each is checked.
+7. Regression test: the scenario the SDET should test, taken from the reproduction and the expected behavior, with its requirement source.
+8. Verification: the focused build, lint, static, and existing-test commands, and the runtime check that proves the fix.
+9. Documentation checkpoint: the durable documentation to update and its owning writer, or an evidence-based `Not applicable`.
+10. Fix-track check: each condition and the evidence that the ticket still meets it.
+11. Approval: the owning manager's `Approved` or `Changes required`, with the date.
+
+The owning manager reviews `FIX_PLAN.md` against the code and `SCOPE.md`, and sends it to the Distinguished Engineer when the root cause or the fix is uncertain. Approve it only when the reproduction or trace shows the defect, the root cause is grounded in code, and every fix-track condition holds.
+
 ## Critiquing a plan
 
 The Distinguished Engineer critiques every plan before work starts, in a fresh session, read-only.
@@ -197,14 +248,14 @@ Constraints:
 - Critique the plan, not alternative future architectures. A simpler design that meets the same current requirements is part of critiquing the plan; record it under `Simplification Opportunities`.
 - If evidence is missing, say so explicitly instead of guessing.
 
-Context to review: the plan, the ticket, the brief and clarification notes if available, relevant repository context if needed, and on a later pass the earlier critique, the plan author's revision summary, and decisions still pending.
+Context to review: the plan, the ticket, the approved `SCOPE.md`, the brief and clarification notes if available, relevant repository context if needed, and on a later pass the earlier critique, the plan author's revision summary, and decisions still pending.
 
 Review for:
 
 - missing design decisions,
 - unclear requirements,
 - acceptance criteria or expected results that repeat implementation assumptions or test assertions without an independent product requirement or public contract,
-- divergence from the ticket's scope,
+- divergence from the ticket's scope or from the approved `SCOPE.md`: work outside its scope boundary, a dropped goal, or a different approach without the Director's recorded approval,
 - insufficient file/class/method/function/variable detail,
 - missing execution order,
 - missing edge cases,

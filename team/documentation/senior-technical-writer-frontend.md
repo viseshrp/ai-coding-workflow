@@ -13,6 +13,7 @@ Read these completely: [team/README.md](../README.md), [handoffs.md](../../guide
 
 ## Responsibilities
 
+- **Fix plans.** When assigned a fix-track documentation ticket, show the error against the code at the current revision and write `FIX_PLAN.md` under [planning.md](../../guidelines/planning.md) before you change the documentation.
 - Work during the build, alongside the engineers, on the branch your assignment names. Read the ticket, the approved plan's documentation plan, the branch diff, and each frontend engineer handoff as it arrives; document what has landed, not what is planned. Run or inspect the changed UI where tooling allows, so you document observed behavior.
 - Update the exact documents and sections the plan names, in the repository's existing location, format, and terminology. Describe what users see and do, with steps that match the current UI.
 - Write the user-facing changelog entry when the repository keeps a changelog, phrased around user impact.

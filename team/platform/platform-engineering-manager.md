@@ -18,6 +18,9 @@ Read these completely: [team/README.md](../README.md), [handoffs.md](../../guide
 - **Assign.** Give CI, build, infrastructure-as-code, and release work to the Senior Platform Engineer. Give observability, alerting, runbooks, reliability, and incident response to the Senior Site Reliability Engineer.
 - **Review.** Assign platform changes to the platform engineer who did not write them. Decide which findings get fixed and their fix scope.
 - **Release readiness.** Confirm the release-readiness checklist in [platform-and-release.md](../../guidelines/platform-and-release.md) with evidence, including a written rollback plan, and hand it to the Chief of Staff.
+- **Fix-track release check.** On the fix track, confirm that required checks pass on the ticket branch, the rollback is a revert of the fix, and any deployment step is ready, and record it in `RELEASE_READINESS.md`.
+- **Own fix-track tickets.** When you own a fix-track ticket, assign the fix to an engineer on your team, approve its `FIX_PLAN.md` under [planning.md](../../guidelines/planning.md), and approve the branch in `FINAL_REVIEW.md` under the fix track in [team/README.md](../README.md).
+- **Settle parked findings.** Settle every parked finding you own in your section of `FOLLOWUPS.md`.
 - **Rollout decisions.** Decide advance, hold, or roll back during a staged rollout, on evidence against the service's thresholds.
 - **Thresholds.** Approve SLOs, rollout thresholds, and error-budget policy where a service has none, proposing values in a plan.
 

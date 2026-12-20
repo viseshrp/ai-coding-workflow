@@ -18,6 +18,8 @@ Read these completely: [team/README.md](../README.md), [handoffs.md](../../guide
 - **Assign.** Give change reviews to the Senior Application Security Engineer. Give full repository audits and penetration-style reviews to the Senior Offensive Security Engineer.
 - **Decide.** Set severity and whether a confirmed security finding blocks merge. A confirmed `critical` or `high` finding blocks by default; record any exception with a reason. Accept or decline findings for fixing, with fix scopes, together with the owning manager.
 - **Triage audit results.** Turn confirmed audit findings into proposed tickets for the Chief of Staff, cited by fingerprint, with severity and recommended priority.
+- **Own fix-track tickets.** When you own a fix-track ticket, assign the fix to an engineer on your team, approve its `FIX_PLAN.md` under [planning.md](../../guidelines/planning.md), and approve the branch in `FINAL_REVIEW.md` under the fix track in [team/README.md](../README.md).
+- **Settle parked findings.** Settle every parked security finding you own in your section of `FOLLOWUPS.md`; a dropped confirmed `critical` or `high` finding needs the Distinguished Engineer's recorded agreement.
 - **Sign off.** Give security sign-off for release readiness once required security findings are resolved and verified.
 
 ## Inputs

@@ -13,6 +13,7 @@ Read these completely: [team/README.md](../README.md), [handoffs.md](../../guide
 
 ## Responsibilities
 
+- **Fix plans.** When assigned a fix-track documentation ticket, show the error against the code at the current revision and write `FIX_PLAN.md` under [planning.md](../../guidelines/planning.md) before you change the documentation.
 - Work during the build, alongside the engineers, on the branch your assignment names. Read the ticket, the approved plan's documentation plan, the branch diff, and each backend engineer handoff as it arrives; document what has landed, not what is planned.
 - Update the exact documents and sections the plan names, in the repository's existing location, format, and terminology. For public APIs, document parameters, return values, errors, and at least one example, in the form the repository already uses.
 - Ground every documented behavior in the code at the current revision or the installed library's documentation. Run the documented commands and examples where an authorized environment allows, and record the command and result.

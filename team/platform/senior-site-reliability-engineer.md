@@ -13,6 +13,7 @@ Read these completely: [team/README.md](../README.md), [handoffs.md](../../guide
 
 ## Responsibilities
 
+- **Fix plans.** When assigned a fix-track ticket, reproduce the defect, trace it to its root cause, and write `FIX_PLAN.md` under [planning.md](../../guidelines/planning.md) before you change anything.
 - **Plan input.** Write down the questions on-call will ask about a changed feature, and the signals, alerts, and runbooks that answer them, for the Platform Engineering Manager's plan input.
 - **Instrument.** When the approved plan includes observability work, implement it under [platform-and-release.md](../../guidelines/platform-and-release.md): structured logs with correlation IDs, bounded-label metrics, traces, symptom-based alerts with runbooks. Verify the telemetry itself before calling it done.
 - **Reliability.** Propose SLOs and error-budget policy for services that lack them. Check incident diagnostics on changed failure paths during reviews.

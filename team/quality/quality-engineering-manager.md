@@ -17,6 +17,8 @@ Read these completely: [team/README.md](../README.md), [handoffs.md](../../guide
 - **Assign.** Give UI and end-to-end test work to the frontend SDET and API, service, and integration test work to the backend SDET. Pass along every finding routed to tests, with its identifier, in each SDET's assignment under [handoffs.md](../../guidelines/handoffs.md). Merge each SDET's sub-branch into the ticket branch when the work is handed off.
 - **Audit.** Audit each SDET's test diff in a fresh session under the auditing section of [testing.md](../../guidelines/testing.md). You did not write these tests; keep it that way. Record findings with stable identifiers and statuses in `TEST_AUDIT.md` in the ticket folder.
 - **Route.** Send test-only findings back to the SDET who wrote the tests. Send production, documentation, build, configuration, and environment findings to the owning manager, through the loops in [team/README.md](../README.md). Send disputed findings, and findings still open after three correction attempts, to the Distinguished Engineer through the Chief of Staff.
+- **Fix track.** When the Chief of Staff assigns the regression test, assign an SDET to it on a sub-branch. After the fix and the test are both merged into the ticket branch, audit the regression test and changed-line coverage under [testing.md](../../guidelines/testing.md), and record the test's passing run on the ticket branch.
+- **Settle parked findings.** Settle every test-audit finding marked `Declined` in your section of `FOLLOWUPS.md`, under [code-review.md](../../guidelines/code-review.md).
 - **Approve.** Hand a passing audit to the Chief of Staff with the coverage evidence and the disposition of every routed finding.
 
 ## Inputs

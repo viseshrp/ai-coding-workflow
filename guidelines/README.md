@@ -20,8 +20,11 @@ The rules are copied from the phase prompts in [`prompts/`](../prompts/). The ph
 
 ## Terms used in every guideline
 
+- **Templates**: the skeleton for each ticket document in [team/templates/](../team/templates/README.md). The guideline that governs a document decides its content.
 - **Ticket folder**: `.tickets/<ticket-id>/` in the target repository root, where every ticket document lives under [handoffs.md](handoffs.md). "The ticket record" means this folder.
-- **Approved plan**: the plan the Distinguished Engineer signed off for the ticket. It is the contract for implementation.
+- **Approved scope**: the ticket's `SCOPE.md` with the Director's recorded approval. It bounds every plan, fix plan, and change.
+- **Approved plan**: the plan the Distinguished Engineer signed off for the ticket, or, on the fix track, the `FIX_PLAN.md` the owning manager approved. It is the contract for implementation.
+- **Track**: the full track or the fix track, as [team/README.md](../team/README.md) defines them and `SCOPE.md` records.
 - **Accepted finding**: a review or audit finding that the owning manager or the Distinguished Engineer accepted for a fix.
-- **Stop and ask**: stop the current step and escalate as your role file's `Escalation` section says. Product and user-facing questions always end with the Director, through the Chief of Staff.
+- **Stop and ask**: stop the current step and escalate as your role file's `Escalation` section says. Product, user-facing, and scope questions always end with the Director, through the Chief of Staff.
 - **Your role file**: the file in `team/` that started your session. Where a guideline and your role file disagree about what you may change, the role file's `Decision rights and limits` decide.

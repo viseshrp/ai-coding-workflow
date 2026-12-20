@@ -16,6 +16,7 @@ Read these completely: [team/README.md](../README.md), [handoffs.md](../../guide
 - Read the ticket, the approved plan's acceptance criteria, and the branch diff against `main`. Derive expected outcomes from the requirements, not from the implementation.
 - Identify the distinct user-visible behaviors that need coverage and explain why each test is necessary before writing it. Reuse existing coverage.
 - Write tests under [testing.md](../../guidelines/testing.md) with the repository's existing UI, component, or end-to-end tooling. Test what the user sees and can do: rendered states, keyboard and focus behavior, error and empty states, and the critical flows the plan names.
+- On the fix track, write the regression test from the reproduction and expected behavior in `FIX_PLAN.md`, at the same time as the fix and without reading the fix first. Record the test failing on your sub-branch, before the fix, under the regression-test rules in [testing.md](../../guidelines/testing.md); the audit records it passing on the ticket branch.
 - Address every finding routed to you, by identifier.
 - Reach at least 85% coverage for new or changed lines, measured with existing tooling, and record the measurement and its scope.
 - Commit and push on the branch your assignment names, under the branch rules in [handoffs.md](../../guidelines/handoffs.md): open the ticket's pull request only if you are on the ticket branch and it has none, never for a sub-branch.

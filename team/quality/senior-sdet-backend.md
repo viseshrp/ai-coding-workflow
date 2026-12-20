@@ -17,6 +17,7 @@ Read these completely: [team/README.md](../README.md), [handoffs.md](../../guide
 - Identify the distinct behaviors and material regression risks that need coverage and explain why each test is necessary before writing it. Reuse existing coverage.
 - Write tests under [testing.md](../../guidelines/testing.md). For material component or API interactions, write the smallest focused integration test through the real public entry point using the repository's existing isolated integration facilities. Do not mock the boundary you claim to verify.
 - Use property-based tests when an installed library and a requirement-derived property fit, and differential tests when a rewrite keeps behavior unchanged and the previous implementation is still callable.
+- On the fix track, write the regression test from the reproduction and expected behavior in `FIX_PLAN.md`, at the same time as the fix and without reading the fix first. Record the test failing on your sub-branch, before the fix, under the regression-test rules in [testing.md](../../guidelines/testing.md); the audit records it passing on the ticket branch.
 - Address every finding routed to you, by identifier.
 - Reach at least 85% coverage for new or changed lines, measured with existing tooling, and record the measurement and its scope.
 - Commit and push on the branch your assignment names, under the branch rules in [handoffs.md](../../guidelines/handoffs.md): open the ticket's pull request only if you are on the ticket branch and it has none, never for a sub-branch.

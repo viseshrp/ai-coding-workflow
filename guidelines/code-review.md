@@ -1,6 +1,6 @@
 # Code Review
 
-These rules cover reviewing a change: peer review by a staff engineer, security review, manager review, and the Distinguished Engineer's final review. They also cover how findings are recorded, approved, fixed, and verified, and how the review is refreshed after fixes.
+These rules cover reviewing a change: peer review by a staff engineer, security review, manager review, and the final review: the Distinguished Engineer's on the full track, the owning manager's on the fix track. They also cover how findings are recorded, approved, fixed, and verified, and how the review is refreshed after fixes.
 
 ## Skills
 
@@ -32,7 +32,7 @@ Success criteria:
 - Every reported issue is actionable and grounded in inspected repository evidence and applicable requirements, contracts, or plan evidence.
 - Plan divergence is clearly separated from optional suggestions when a plan is available; when no plan is available, its absence is recorded without becoming a finding or blocker.
 - Every material changed behavior has a documentation-checkpoint result grounded in the actual branch: exact durable documentation and validation, or an evidence-based `Not applicable` decision.
-- The review is detailed enough to drive both the fix work and the Distinguished Engineer's final review.
+- The review is detailed enough to drive both the fix work and the final review.
 
 Constraints:
 
@@ -269,7 +269,7 @@ When a `Fix` finding is still `Open` or `Partially Resolved` after three fix att
 
 ## Refreshing the review after fixes
 
-When the fix loop is done, the reviewer refreshes the review and the change walkthrough to match the final code, before the Distinguished Engineer's final review. Do not modify production code or tests, and do not restart a full review.
+When the fix loop is done, the reviewer refreshes the review and the change walkthrough to match the final code, before the final review. Do not modify production code or tests, and do not restart a full review.
 
 - Revisit the original requirements and compare them with the final branch. Confirm that every material changed behavior has a completed documentation checkpoint, or that a `Declined` or `Deferred to manager` finding records its documentation gap.
 - Refresh the risk assessment for architecture and high-impact changes, acceptance criteria and requirement references, independent scenarios, focused integration proof, repeated-defect search results, incident diagnostics, and runtime and API evidence. Keep the acceptance baseline and check that the evidence applies to the final revision; repeat only relevant checks made stale by later changes. Use the running application and relevant real APIs for required runtime checks in an authorized environment; keep remote requests read-only unless side effects are authorized, and distinguish observed behavior from code-only conclusions and missing access.
@@ -278,4 +278,15 @@ When the fix loop is done, the reviewer refreshes the review and the change walk
 - Do not make new findings unless you discover something severe that was missed. Missing, inaccurate, or unvalidated required durable documentation is a severe missed issue, except a gap that a `Declined` or `Deferred to manager` finding records: keep that finding's status, record the checkpoint for the affected behavior as not passed with that finding's identifier, and list the finding in the handoff. Record a severe missed issue as a new finding with a continuing identifier, status `Open` with destination `Fix` (production defects, failed acceptance behavior, missing required runtime verification, documentation gaps, and an existing test that still fails only because of an intended behavior change) or `Deferred to tests` with destination `Tests` (test-only work), severity, file and lines, affected requirement and impact, reproduction steps, and correction. For a `Fix` finding, state that the work returns for another review. In either case, stop and ask the owning manager before proceeding.
 - When you find a new occurrence that a fix introduced of a `Declined` or `Deferred to manager` finding's defect, do not fold it into that finding's status. Record a severe one as a severe missed issue citing that finding; note any other under that finding as an occurrence its status does not cover, and mention it in the handoff.
 - Update the change walkthrough to the final code, not the pre-fix code, under the walkthrough rules above.
-- Before finishing, verify that the review and walkthrough describe the same final revision. Pending required checks keep the handoff pending. When the handoff is not pending and no severe missed issue was recorded, hand off to the owning manager, who hands the ticket back to the Chief of Staff for the next stage. List each `Deferred to manager` and `Declined` finding, one line each: identifier, status, short description, and, for a deferred finding, what its correction would need; write `None.` when there are none.
+- Before finishing, verify that the review and walkthrough describe the same final revision. Pending required checks keep the handoff pending. When the handoff is not pending and no severe missed issue was recorded, hand off to the owning manager, who settles the parked findings under Settling parked findings before the final review and hands the ticket back to the Chief of Staff for the next stage. List each `Deferred to manager` and `Declined` finding, one line each: identifier, status, short description, and, for a deferred finding, what its correction would need; write `None.` when there are none.
+
+## Settling parked findings
+
+A parked finding is a review finding marked `Declined` or `Deferred to manager`, or a test-audit finding marked `Declined`. Parked findings leave the fix loop, but none is left open when the ticket closes. Before the final review, each owning manager settles every parked finding it owns in its own section of `FOLLOWUPS.md`, under [handoffs.md](handoffs.md):
+
+- **Follow-up ticket proposed:** the finding identifier, a one-line title, the defect and its impact, the evidence (file and line), what the correction needs, whether it would need the full track, and a recommended priority. The Chief of Staff triages it and brings it to the Director for scoping like any new ticket.
+- **Dropped:** the finding identifier and the reason, such as accepted risk with its bound, superseded by another ticket (named), or no longer reachable (with evidence). A dropped blocking finding needs the Distinguished Engineer's recorded agreement.
+
+The owning manager may also propose follow-up tickets for `Pre-existing` defects, out-of-scope occurrences found by a repeated-defect search, and supported simpler designs recorded as suggestions. Write `None.` in your section when you own no parked finding.
+
+The final review checks that every parked finding has exactly one settlement, and returns `Changes required` while any is missing. A settlement does not change the finding's status, and it does not make the overall result of the review `Yes`.

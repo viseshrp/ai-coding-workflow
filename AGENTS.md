@@ -58,9 +58,11 @@ If you change wording that changes behavior, you are changing product logic.
 - `archived/agentic_coding_prompt_pack_refactored.md`
   - Historical consolidated/refactored prompt-pack document for reference/audit, not the main editable surface.
 - `team/`
-  - The agent team: `team/README.md` (org chart, Director charter, ticket lifecycle, independence rules, decision rights, escalation, status format) and one role file per agent, grouped by team.
+  - The agent team: `team/README.md` (org chart, Director charter, scoping, the full and fix tracks, loops, independence rules, decision rights, escalation, status format), one role file per agent, grouped by team, and `team/templates/` with a skeleton for each ticket document whose headings no guideline lists in full.
 - `guidelines/`
   - Reusable baseline guidelines that role files tell each agent to read. Each one copies rules from the phase prompts; `guidelines/README.md` indexes them.
+- `scripts/check_team.py` and `.github/workflows/team-check.yml`
+  - The team consistency check, added on explicit request, and the CI workflow that runs it: links, role hierarchy and sections, vendor names, untouched `sources/`, and prompt-to-guideline synchronization.
 - `.agents/` and `.codex/`
   - Not present in the repository. Do not create them unless explicitly asked.
 
@@ -71,6 +73,7 @@ Default to editing only:
 - `prompts/*.md`
 - `team/**/*.md`
 - `guidelines/*.md`
+- `scripts/check_team.py` and `.github/workflows/team-check.yml`, only to keep the check in step with the team and this file
 - `README.md`
 - `AGENTS.md`
 
@@ -474,11 +477,13 @@ The agent team in `team/` runs its own operating model, not the phase sequence. 
 Expectation:
 
 - When you change a prompt rule that a guideline copies, update the guideline in the same patch, and the reverse. Adapt only phase plumbing (artifact names, phase numbers, handoffs) to the team's terms; keep every requirement, condition, exception, and stop rule.
-- The team's deliberate departures from the phase prompts are part of the design: the Director is out of the engineering loop, so `Declined by human` becomes a manager or Distinguished Engineer `Declined` decision and `Deferred to human` becomes `Deferred to manager`, while the review-fix destination is named `Fix`; working documents live in `.tickets/<ticket-id>/` in the target repository root instead of the root, generated prompts become assignment documents, and the human walkthrough of `07` has no team equivalent; technical writers write durable documentation during the build on the ticket branch, so the change set is the ticket's single pull request; and findings raised after review loop back through review fixes, with the Chief of Staff re-running the stages they make stale; the Distinguished Engineer signs off plans and final branches; and the changelog follows the repository's convention, written by a technical writer. Do not copy these back into `prompts/`.
+- The team's deliberate departures from the phase prompts are part of the design: the Director is out of the engineering loop, so `Declined by human` becomes a manager or Distinguished Engineer `Declined` decision and `Deferred to human` becomes `Deferred to manager`, while the review-fix destination is named `Fix`; working documents live in `.tickets/<ticket-id>/` in the target repository root instead of the root, generated prompts become assignment documents, and the human walkthrough of `07` has no team equivalent; technical writers write durable documentation during the build on the ticket branch, so the change set is the ticket's single pull request; and findings raised after review loop back through review fixes, with the Chief of Staff re-running the stages they make stale; the Director and the Chief of Staff agree each ticket's `SCOPE.md` and track before work goes down the chain, and `SCOPE.md` bounds every later plan; a contained bug fix takes a fix track with a `FIX_PLAN.md`, a regression test written in parallel, and the owning manager's approval in place of the Distinguished Engineer's sign-offs; every parked finding is settled in `FOLLOWUPS.md` as a proposed follow-up ticket or a recorded drop; the Distinguished Engineer signs off full-track plans and final branches; and the changelog follows the repository's convention, written by a technical writer. Do not copy these back into `prompts/`.
 - Keep `team/` and `guidelines/` model-agnostic and tool-agnostic: no model, vendor, or agent-tool names, and no vendor-specific agent folders.
 - Every role file has the same sections: title, `Reports to`, `Direct reports`, `Mission`, `Before you start`, `Responsibilities`, `Inputs`, `Outputs`, `Decision rights and limits`, `Escalation`, `Skills`, and optional `Optional tools`. Keep each role's `Reports to` matching its manager's `Direct reports`, and keep `team/README.md`'s org chart and role table in step with the files.
 - Archive-only skill sourcing, the complete-read rule, the `no-ai-slop` rule, and the independence rules apply to the team as they do to the prompts.
 - When a linked skill's archived snapshot changes, re-read it and update the guideline that links it, including its known-conflict entries in `guidelines/skills-and-sources.md`.
+- `PROMPT_GUIDELINES` in `scripts/check_team.py` mirrors the table above; change both together. The check fails a change to a phase prompt that changes none of the guidelines copying from it, unless a commit message carries a `Guidelines-Unaffected: <reason>` line. Use that line only when the prompt change touches no copied rule.
+- Templates in `team/templates/` give headings only. When a guideline changes a document's sections, update its template in the same patch.
 
 ## Directory-Specific Rules
 
@@ -633,7 +638,7 @@ Before finishing a change, verify:
 - no phase or generated prompt names another phase outside its next-step handoff or routing, and none describes another phase's behavior or ownership; each relies only on the artifacts it reads,
 - Markdown remains readable and copy-paste ready,
 - a change to a prompt rule that `guidelines/` copies is mirrored in the guideline, and the reverse,
-- every role in `team/` reports to the manager that lists it, and every relative link between `team/`, `guidelines/`, and `prompts/` resolves,
+- every role in `team/` reports to the manager that lists it, and every relative link between `team/`, `guidelines/`, and `prompts/` resolves; `python3 scripts/check_team.py` passes,
 - `team/` and `guidelines/` name no model, vendor, or agent tool.
 
 ## Suggested Search Targets When Maintaining This Repo
