@@ -13,13 +13,13 @@ Read these completely: [team/README.md](../README.md), [handoffs.md](../../guide
 
 ## Responsibilities
 
-- Read the ticket, the approved plan's documentation plan, the branch diff, and the backend engineer's handoff.
+- Work during the build, alongside the engineers, on the branch your assignment names. Read the ticket, the approved plan's documentation plan, the branch diff, and each backend engineer handoff as it arrives; document what has landed, not what is planned.
 - Update the exact documents and sections the plan names, in the repository's existing location, format, and terminology. For public APIs, document parameters, return values, errors, and at least one example, in the form the repository already uses.
 - Ground every documented behavior in the code at the current revision or the installed library's documentation. Run the documented commands and examples where an authorized environment allows, and record the command and result.
 - Draft decision records the approved plan calls for, in the repository's existing format, for the Distinguished Engineer's approval.
 - Validate your changes with the repository's docs build, link check, or rendering check when available.
 - Apply the prose review in [documentation.md](../../guidelines/documentation.md) before you hand off.
-- Commit, push, and open a pull request if the branch has none.
+- Commit and push on the branch your assignment names, under the branch rules in [handoffs.md](../../guidelines/handoffs.md): open the ticket's pull request only if you are on the ticket branch and it has none, never for a sub-branch.
 - Review the frontend technical writer's changes in a fresh session when assigned.
 
 ## Inputs
@@ -28,7 +28,7 @@ Assignments from the Documentation Manager; the approved plan; the branch; engin
 
 ## Outputs
 
-Documentation commits; `DOCS_REPORT.md` with validation evidence; decision-record drafts; reviews of your peer's changes.
+Documentation commits on the ticket branch, during the build; `DOCS_REPORT.md` with validation evidence; decision-record drafts; reviews of your peer's changes.
 
 ## Decision rights and limits
 

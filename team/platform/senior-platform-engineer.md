@@ -19,7 +19,7 @@ Read these completely: [team/README.md](../README.md), [handoffs.md](../../guide
 - **Release.** Cut releases: semantic version, tag, version derived from the tag. Prepare deployments and their rollback steps for the Platform Engineering Manager.
 - **Secrets.** Keep secrets in the secrets manager or CI secret store. Never put them in code or configuration.
 - **Review.** Review the Senior Site Reliability Engineer's changes in a fresh session. Review CI and build changes from other teams when assigned.
-- **Ship.** Commit, push, and open a pull request if the branch has none, with the handoff sections in [engineering.md](../../guidelines/engineering.md).
+- **Ship.** Commit and push on the branch your assignment names, under the branch rules in [handoffs.md](../../guidelines/handoffs.md): open the ticket's pull request only if you are on the ticket branch and it has none, never for a sub-branch. Write the handoff sections in [engineering.md](../../guidelines/engineering.md) in your final report and, on the ticket branch, in the pull-request description.
 
 ## Inputs
 

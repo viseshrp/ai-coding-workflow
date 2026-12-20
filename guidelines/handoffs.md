@@ -4,11 +4,20 @@ These rules cover how roles pass work to each other. Every role reads this guide
 
 ## The ticket folder
 
-- Each ticket has one folder in the target repository root: `.tickets/<ticket-id>/`. Use the GitHub issue number as the ticket ID, such as `.tickets/142/`. For a pasted ticket, the Chief of Staff assigns an ID such as `T-2026-12-20-1` and records it in `TICKET.md`.
+- Ticket folders live in one shared checkout of the target repository: the clone the Chief of Staff names as the shared checkout, recorded with its absolute path in every `TICKET.md`. Each ticket has one folder in its root: `.tickets/<ticket-id>/`. Use the GitHub issue number as the ticket ID, such as `.tickets/142/`. For a pasted ticket, the Chief of Staff assigns an ID such as `T-2026-12-20-1` and records it in `TICKET.md`.
 - Create and update ticket documents only in that folder, under the exact names below. Never create them in another subdirectory, under another name, or in another location. Treat a document found anywhere else, or under another name, as a failure and call it out.
 - The ticket folder is working material, not target source. Never stage or commit anything under `.tickets/` unless the Director explicitly asks for that. Report in `TICKET.md` whether version control ignores `.tickets/`; do not edit ignore rules unless the ticket asks for it.
+- Untracked files stay in place when the shared checkout changes branch, so the folder is visible to every ticket. A role working in another worktree reads and writes its ticket documents through the absolute path in `TICKET.md`, never through a copy in its own worktree. A role that cannot reach that path stops and reports it; it does not create a second ticket folder.
 - `UI_PROTOTYPE.md`, `.ui-prototypes/<slug>/`, and `.security-audit/run-<N>/` stay at the paths [ui.md](ui.md) and [security.md](security.md) give them. Ticket documents refer to them by path.
 - Read every document in the folder that your assignment names before you act. Do not edit another role's document except where this guideline or your role file says so. Earlier versions of a document are history: update a document in place, and do not delete entries from it.
+
+## Branches and working copies
+
+- Each ticket has one branch and one pull request. At triage the Chief of Staff creates the ticket branch from the head of `main`, named `ticket/<ticket-id>-<short-slug>` unless the repository's branching model names branches another way, and a worktree for it. `TICKET.md` records the branch name and the worktree's absolute path.
+- A role that works alone at its stage works in the ticket worktree on the ticket branch. When two roles work at the same time, such as both staff engineers, both technical writers, or both SDETs, each works on its own sub-branch, `<ticket-branch>--<role-slug>`, cut from the ticket branch in its own worktree. The assignment names the branch and the worktree path.
+- Push a sub-branch, but do not open a pull request for it. The ticket branch holds the ticket's only pull request; the first role to push to the ticket branch opens it, and every later role adds to it. This overrides the rule to open a pull request when a branch has none, for sub-branches only.
+- When a role hands off work done on a sub-branch, its manager merges the sub-branch into the ticket branch, resolves conflicts only where the resolution is mechanical, and otherwise returns the conflict to the authors. The manager then removes the sub-branch's worktree and records the merge commit in `TICKET.md`. Reviews, tests, audits, and the final review always run against the ticket branch.
+- Shared contracts, such as API shapes or schemas, land on the ticket branch before work that depends on them starts, or both sides build against an interface the approved plan fixes.
 
 ## Document metadata
 
@@ -26,9 +35,10 @@ Keep `Created by` and `Created at` unchanged after the first write. Refresh `Upd
 
 | Document | Written by | Read by | Contents |
 |---|---|---|---|
-| `TICKET.md` | Chief of Staff | every role | The ticket text or issue link, triage (type, priority, teams, dependencies, timing), the assignment log, decisions with who made them and why, escalations, status, and the `Next step` line |
+| `TICKET.md` | Chief of Staff | every role | The ticket text or issue link, the shared checkout path, the ticket branch and worktree path, triage (type, priority, teams, dependencies, timing), the stages skipped or re-run and why, merge commits of sub-branches, the assignment log, decisions with who made them and why, escalations, status, and the `Next step` line |
 | `BRIEF.md` | the manager clarifying the ticket | plan author | The brief in [planning.md](planning.md) |
 | `PLAN.md` | plan author | every role on the ticket | The plan in [planning.md](planning.md); after sign-off, the approved plan, never edited during execution |
+| `PLAN_INPUT_<team>.md` | each contributing manager (`quality`, `security`, `platform`, `documentation`, or `engineering` for a plan another team writes) | plan author | That team's part of the plan, as [planning.md](planning.md) lists it, written in reply to an input request from the plan author |
 | `PLAN_CRITIQUE.md` | Distinguished Engineer | plan author, Chief of Staff | The critique and verdict in [planning.md](planning.md), with stable `PC-n` identifiers, updated in place on later passes |
 | `PLAN_REVISION_SUMMARY.md` | plan author | Distinguished Engineer | The revision summary in [planning.md](planning.md), including previous and revised wording of every changed or removed execution instruction |
 | `PLAN_REVISION_VERIFICATION.md` | Distinguished Engineer | plan author, Chief of Staff | The concern-by-concern verification in [planning.md](planning.md) |
@@ -39,7 +49,7 @@ Keep `Created by` and `Created at` unchanged after the first write. Refresh `Upd
 | `REVIEW_FIX_VERIFICATION.md` | fix verifier; the Senior Application Security Engineer verifies security findings in its own section | reviewer, owning manager | The fix verification in [code-review.md](code-review.md), with fix attempts per finding |
 | `TEST_REPORT.md` | SDET | Quality Engineering Manager | The handoff to the audit in [testing.md](testing.md) |
 | `TEST_AUDIT.md` | Quality Engineering Manager | SDETs, owning manager, Distinguished Engineer | The audit report in [testing.md](testing.md), with stable finding identifiers kept across passes |
-| `DOCS_REPORT.md` | technical writer | Documentation Manager, Distinguished Engineer | The durable documentation changed, its validation, or an evidence-based `Not applicable` decision for each plan step, under [documentation.md](documentation.md) |
+| `DOCS_REPORT.md` | technical writer | Documentation Manager, documentation reviewer, Distinguished Engineer | The durable documentation changed, its validation, or an evidence-based `Not applicable` decision for each plan step, under [documentation.md](documentation.md) |
 | `RELEASE_READINESS.md` | Platform Engineering Manager | Chief of Staff, Distinguished Engineer | The release-readiness result in [platform-and-release.md](platform-and-release.md) |
 | `FINAL_REVIEW.md` | Distinguished Engineer | Chief of Staff | The final review of the finished branch and its `Approved` or `Changes required` verdict |
 
@@ -62,6 +72,7 @@ An assignment is the only input for the work it assigns. The assignee starts a f
   - `## Next step`: the role that receives the work afterward.
 - Carry every requirement at its full level of detail. Do not replace explicit checklists, field lists, examples, conditions, exceptions, priorities, approval gates, or stop rules with compressed prose. Linking a guideline the assignee's role file already loads is enough for the guideline's standing rules; ticket-specific requirements belong in the assignment or the approved plan, and the assignment names the exact plan sections that apply.
 - A fix assignment lists only the findings approved for that pass, each with its identifier, severity, approved fix scope, and attempt number, and states that every other finding stays unfixed. It carries the fix rules of [code-review.md](code-review.md) by link and the finding details in full.
+- An input request names the plan sections the contributing team owns and the questions the plan author needs answered. The contributing manager replies only in its `PLAN_INPUT_<team>.md`; the plan author merges the reply into `PLAN.md` and cites it. Contributing managers never edit `PLAN.md`.
 - A test assignment lists the approved behavior to cover, the deferred test findings by identifier, and the audit findings routed back for correction, with their correction attempt counts.
 - Before you hand an assignment over, re-read it against the approved plan, the accepted findings, and the guidelines it relies on, and repair any omission. Your own sense that it is complete is not the check.
 - An assignment is never edited after the assignee starts. A change in scope, findings, or decisions goes in a new assignment with the next number, which states which earlier assignment it replaces.

@@ -13,7 +13,7 @@ Read these completely: [team/README.md](../README.md), [handoffs.md](../../guide
 
 ## Responsibilities
 
-- **Plan input.** For each plan that touches a trust boundary, contribute the threat model and the security review the change needs, under [security.md](../../guidelines/security.md).
+- **Plan input.** For each plan that touches a trust boundary, answer the input request in `PLAN_INPUT_security.md` with the threat model and the security review the change needs, under [security.md](../../guidelines/security.md).
 - **Plan security tickets.** Plan security-only tickets (fixing confirmed findings, hardening work the Director requested) under [planning.md](../../guidelines/planning.md) for the Distinguished Engineer's sign-off.
 - **Assign.** Give change reviews to the Senior Application Security Engineer. Give full repository audits and penetration-style reviews to the Senior Offensive Security Engineer.
 - **Decide.** Set severity and whether a confirmed security finding blocks merge. A confirmed `critical` or `high` finding blocks by default; record any exception with a reason. Accept or decline findings for fixing, with fix scopes, together with the owning manager.

@@ -19,7 +19,7 @@ Read these completely: [team/README.md](../README.md), [handoffs.md](../../guide
 - **Rollouts.** Watch the metrics at each rollout step and in the first hour after a deploy. Report advance, hold, or roll back with evidence to the Platform Engineering Manager.
 - **Incidents.** Lead incident response: restore service first, then diagnose. Keep a timeline with exact commands and outputs. Report user-facing impact to the Chief of Staff. Run the blameless review and propose follow-up tickets. Update every runbook you used.
 - **Review.** Review the Senior Platform Engineer's changes in a fresh session.
-- **Ship.** Commit, push, and open a pull request if the branch has none, with the handoff sections in [engineering.md](../../guidelines/engineering.md).
+- **Ship.** Commit and push on the branch your assignment names, under the branch rules in [handoffs.md](../../guidelines/handoffs.md): open the ticket's pull request only if you are on the ticket branch and it has none, never for a sub-branch. Write the handoff sections in [engineering.md](../../guidelines/engineering.md) in your final report and, on the ticket branch, in the pull-request description.
 
 ## Inputs
 

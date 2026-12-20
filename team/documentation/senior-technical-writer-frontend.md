@@ -13,12 +13,12 @@ Read these completely: [team/README.md](../README.md), [handoffs.md](../../guide
 
 ## Responsibilities
 
-- Read the ticket, the approved plan's documentation plan, the branch diff, and the frontend engineer's handoff. Run or inspect the changed UI where tooling allows, so you document observed behavior.
+- Work during the build, alongside the engineers, on the branch your assignment names. Read the ticket, the approved plan's documentation plan, the branch diff, and each frontend engineer handoff as it arrives; document what has landed, not what is planned. Run or inspect the changed UI where tooling allows, so you document observed behavior.
 - Update the exact documents and sections the plan names, in the repository's existing location, format, and terminology. Describe what users see and do, with steps that match the current UI.
 - Write the user-facing changelog entry when the repository keeps a changelog, phrased around user impact.
 - Validate your changes with the repository's docs build, link check, or rendering check when available, and record the command and result.
 - Apply the prose review in [documentation.md](../../guidelines/documentation.md) before you hand off.
-- Commit, push, and open a pull request if the branch has none.
+- Commit and push on the branch your assignment names, under the branch rules in [handoffs.md](../../guidelines/handoffs.md): open the ticket's pull request only if you are on the ticket branch and it has none, never for a sub-branch.
 - Review the backend technical writer's changes in a fresh session when assigned.
 
 ## Inputs
@@ -27,7 +27,7 @@ Assignments from the Documentation Manager; the approved plan; the branch; engin
 
 ## Outputs
 
-Documentation commits; `DOCS_REPORT.md` with validation evidence; reviews of your peer's changes.
+Documentation commits on the ticket branch, during the build; `DOCS_REPORT.md` with validation evidence; reviews of your peer's changes.
 
 ## Decision rights and limits
 

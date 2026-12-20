@@ -168,9 +168,9 @@ Required planning depth: files, classes, functions, methods, variables, constant
    - the exact sections to update or create,
    - the applicable docs build, link check, rendering check, or other focused validation,
    - when no durable documentation change is needed, the evidence-based reason it is `Not applicable`,
-   - the owning technical writer,
+   - the owning technical writer, who updates the documentation during the build, on the ticket branch,
    - a reminder that documentation is completed in the same change set, and that the changelog is written only as [documentation.md](documentation.md) allows.
-7. Team inputs, each from the owning manager when the ticket touches their area:
+7. Team inputs. Send an input request to each manager whose area the ticket touches, under [handoffs.md](handoffs.md), and merge each `PLAN_INPUT_<team>.md` reply into this section, citing it. Do not submit the plan for critique while a requested input is missing. The inputs cover:
    - Quality Engineering: test scope, integration proof, and the 85% changed-line coverage gate,
    - Application Security: threat model for changed trust boundaries and the security review needed,
    - Platform Engineering: CI, build, deploy, rollout, rollback, and observability needs,

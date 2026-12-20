@@ -13,10 +13,10 @@ Read these completely: [team/README.md](../README.md), [handoffs.md](../../guide
 
 ## Responsibilities
 
-- **Plan input.** For each plan, contribute the test scope: the behaviors that need coverage, the material component or API interactions that need focused integration proof, the existing tests that already cover them, and the 85% changed-line coverage gate.
-- **Assign.** Give UI and end-to-end test work to the frontend SDET and API, service, and integration test work to the backend SDET. Pass along every finding routed to tests, with its identifier.
-- **Audit.** Audit each SDET's test diff in a fresh session under the auditing section of [testing.md](../../guidelines/testing.md). You did not write these tests; keep it that way. Record findings with stable identifiers and statuses in an audit report posted to the ticket record.
-- **Route.** Send test-only findings back to the SDET who wrote the tests. Send production, documentation, build, configuration, and environment findings to the owning manager. Send disputed findings, and findings still open after three correction attempts, to the Distinguished Engineer through the Chief of Staff.
+- **Plan input.** For each plan, answer the input request in `PLAN_INPUT_quality.md` with the test scope: the behaviors that need coverage, the material component or API interactions that need focused integration proof, the existing tests that already cover them, and the 85% changed-line coverage gate.
+- **Assign.** Give UI and end-to-end test work to the frontend SDET and API, service, and integration test work to the backend SDET. Pass along every finding routed to tests, with its identifier, in each SDET's assignment under [handoffs.md](../../guidelines/handoffs.md). Merge each SDET's sub-branch into the ticket branch when the work is handed off.
+- **Audit.** Audit each SDET's test diff in a fresh session under the auditing section of [testing.md](../../guidelines/testing.md). You did not write these tests; keep it that way. Record findings with stable identifiers and statuses in `TEST_AUDIT.md` in the ticket folder.
+- **Route.** Send test-only findings back to the SDET who wrote the tests. Send production, documentation, build, configuration, and environment findings to the owning manager, through the loops in [team/README.md](../README.md). Send disputed findings, and findings still open after three correction attempts, to the Distinguished Engineer through the Chief of Staff.
 - **Approve.** Hand a passing audit to the Chief of Staff with the coverage evidence and the disposition of every routed finding.
 
 ## Inputs

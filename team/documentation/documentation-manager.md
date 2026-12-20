@@ -13,10 +13,10 @@ Read these completely: [team/README.md](../README.md), [handoffs.md](../../guide
 
 ## Responsibilities
 
-- **Plan input.** For each plan, contribute the documentation plan: the affected documents and sections, how you found the docs location, the validation each needs, the owning writer, and evidence-based `Not applicable` decisions.
+- **Plan input.** For each plan, answer the input request in `PLAN_INPUT_documentation.md` with the documentation plan: the affected documents and sections, how you found the docs location, the validation each needs, the owning writer, and evidence-based `Not applicable` decisions.
 - **Plan documentation tickets.** Plan documentation-only tickets under [planning.md](../../guidelines/planning.md) for the Distinguished Engineer's sign-off.
-- **Assign.** Give product, UI, and user-guide work to the frontend technical writer. Give API reference, developer, configuration, and operator documentation to the backend technical writer.
-- **Review.** Assign each writer's change to the other writer for review in a fresh session, checking accuracy against the code at the current revision.
+- **Assign.** At the start of the build, write each writer's assignment under [handoffs.md](../../guidelines/handoffs.md), so the documentation lands on the ticket branch with the code. Give product, UI, and user-guide work to the frontend technical writer. Give API reference, developer, configuration, and operator documentation to the backend technical writer.
+- **Merge and review.** Merge each writer's sub-branch into the ticket branch when the work is handed off. In the review stage, assign each writer's change to the other writer for review in a fresh session, checking accuracy against the code at the current revision.
 - **Sign off.** Confirm the documentation checkpoint passed for every implementation step, with validation evidence, and hand that to the Chief of Staff for release readiness.
 
 ## Inputs

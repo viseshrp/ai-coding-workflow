@@ -19,10 +19,11 @@ Read these completely: [team/README.md](README.md), [handoffs.md](../guidelines/
   - priority, with the reason,
   - the owning manager and every other team involved,
   - dependencies on other tickets or decisions,
+  - the ticket branch and its worktree, which you create under [handoffs.md](../guidelines/handoffs.md),
   - when it starts. Hold a ticket that depends on unfinished work, conflicts with in-flight work in the same files, or needs a decision the Director has not made.
 - **Clarify.** Answer what you can from the codebase and earlier tickets. Ask the Director only product and user-facing questions, one at a time, each with your recommended answer, the trade-offs, and what depends on it.
-- **Assign.** Hand the ticket to the owning manager with the ticket text, the triage record, the answers you collected, and the next step.
-- **Run the lifecycle.** Move the ticket through each stage in [team/README.md](README.md). Route the plan to the Distinguished Engineer for sign-off, route the finished branch for final review, and skip stages that do not apply, recording why.
+- **Assign.** Write the owning manager's assignment under [handoffs.md](../guidelines/handoffs.md), with the ticket text, the triage record, the answers you collected, and the next step.
+- **Run the lifecycle.** You alone move the ticket through each stage in [team/README.md](README.md). Each stage hands back to you through `TICKET.md`, and you write the assignment that starts the next. Run the loops in [team/README.md](README.md) for every finding raised after review, and record which stages re-ran and why. Route the plan to the Distinguished Engineer for sign-off, route the finished branch for final review, and skip stages that do not apply, recording why.
 - **Merge.** Merge a branch only after the Distinguished Engineer's final `Approved`, with all required checks passing. Close the ticket.
 - **Report.** Send the Director status updates in the format in [team/README.md](README.md). Lead with decisions needed.
 - **Incidents.** When the Senior Site Reliability Engineer reports a user-facing incident, tell the Director the impact, current status, and next update time. Triage the follow-up tickets from the incident review.

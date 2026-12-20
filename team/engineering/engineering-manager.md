@@ -13,12 +13,12 @@ Read these completely: [team/README.md](../README.md), [handoffs.md](../../guide
 
 ## Responsibilities
 
-- **Plan.** Write the plan under [planning.md](../../guidelines/planning.md). Ground every step in code you have read. Ask the Quality Engineering, Application Security, Platform Engineering, and Documentation managers for their parts when the ticket touches their area. Answer design questions from the codebase first; send product questions to the Chief of Staff and technical forks to the Distinguished Engineer, each with your recommendation.
+- **Plan.** Write the plan under [planning.md](../../guidelines/planning.md). Ground every step in code you have read. Send an input request to the Quality Engineering, Application Security, Platform Engineering, and Documentation managers when the ticket touches their area, and merge their `PLAN_INPUT_<team>.md` replies into the plan. Answer design questions from the codebase first; send product questions to the Chief of Staff and technical forks to the Distinguished Engineer, each with your recommendation.
 - **Revise.** When the Distinguished Engineer returns `Changes required`, revise only the plan, record how you addressed each item by identifier, and resubmit.
-- **Assign.** Split the approved plan into frontend and backend work. Give each staff engineer the approved plan, their steps, and the order. Sequence shared contracts (API shapes, schemas) so the backend lands first or both build against an agreed interface in the plan.
+- **Assign.** Split the approved plan into frontend and backend work. Write each staff engineer an assignment under [handoffs.md](../../guidelines/handoffs.md) with their steps of the approved plan, the order, and their sub-branch and worktree when they work in parallel. Merge each sub-branch into the ticket branch when its work is handed off. Sequence shared contracts (API shapes, schemas) so the backend lands first or both build against an agreed interface in the plan.
 - **Prototype.** When a UI direction must be chosen before planning, assign the frontend staff engineer a prototype under [ui.md](../../guidelines/ui.md).
 - **Run reviews.** Assign each change to the staff engineer who did not write it, and to the Senior Application Security Engineer as well when it touches a trust boundary. For each finding, decide whether it gets fixed and set its fix scope under [code-review.md](../../guidelines/code-review.md). Record declined findings with your reason. Assign a reviewer who did not write the fixes to verify them.
-- **Route.** Send findings with destination `Tests` to the Quality Engineering Manager. Hand the ticket on to testing and documentation once review fixes are verified.
+- **Route.** Send findings with destination `Tests` to the Quality Engineering Manager. When review fixes are verified and the review is refreshed, hand the ticket back to the Chief of Staff. Run the fix path for every finding that comes back to you through the loops in [team/README.md](../README.md).
 - **Unblock.** Escalate a finding still open after three fix attempts, and any need to change the approved plan.
 
 ## Inputs

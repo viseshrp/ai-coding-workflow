@@ -13,7 +13,7 @@ Read these completely: [team/README.md](../README.md), [handoffs.md](../../guide
 
 ## Responsibilities
 
-- **Plan input.** For each plan, contribute CI and build changes, deployment and rollout approach, rollback plan, migrations, configuration, and observability needs under [platform-and-release.md](../../guidelines/platform-and-release.md).
+- **Plan input.** For each plan, answer the input request in `PLAN_INPUT_platform.md` with CI and build changes, deployment and rollout approach, rollback plan, migrations, configuration, and observability needs under [platform-and-release.md](../../guidelines/platform-and-release.md).
 - **Plan platform tickets.** Plan platform-only tickets (CI, infrastructure, release tooling, reliability work) under [planning.md](../../guidelines/planning.md) for the Distinguished Engineer's sign-off.
 - **Assign.** Give CI, build, infrastructure-as-code, and release work to the Senior Platform Engineer. Give observability, alerting, runbooks, reliability, and incident response to the Senior Site Reliability Engineer.
 - **Review.** Assign platform changes to the platform engineer who did not write them. Decide which findings get fixed and their fix scope.

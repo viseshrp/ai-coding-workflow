@@ -129,7 +129,7 @@ When reviewing Python, treat a missing or inaccurate required type hint as a blo
 
 ## Comments and documentation
 
-[documentation.md](documentation.md) holds the full comment and durable-documentation rules, including the documentation checkpoint. Engineers apply all of it. In short: document every string transformation with input and output examples, explain every non-obvious change for a junior reader, never write meta commentary about the task, and update durable documentation in the same change set.
+[documentation.md](documentation.md) holds the full comment and durable-documentation rules, including the documentation checkpoint. Engineers apply all of it. On the team, the technical writers make the durable documentation updates during the build, on the same ticket branch; wherever these rules say to update durable documentation in the same change set, an engineer meets that by handing the change to the owning writer and confirming the writer's validated update is on the ticket branch before marking the step complete. In short: document every string transformation with input and output examples, explain every non-obvious change for a junior reader, never write meta commentary about the task, and update durable documentation in the same change set.
 
 ## Cross-platform behavior
 

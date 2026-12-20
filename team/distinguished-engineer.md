@@ -26,6 +26,7 @@ Read these completely: [team/README.md](README.md), [handoffs.md](../guidelines/
 - Review the finished branch in a fresh session, against the approved plan, under [code-review.md](../guidelines/code-review.md). Look at the change as a whole: architecture fit, compatibility, migration and failure paths, security boundaries, operability, and drift from the approved plan.
 - Confirm every earlier gate passed with evidence: review findings resolved or declined with a recorded reason, the test audit passed with at least 85% changed-line coverage, security sign-off where needed, the documentation checkpoint, and release readiness.
 - Re-run the focused checks that prove the most important claims. Do not trust a summary without its command and result.
+- After any loop in [team/README.md](../README.md), review the branch again; a final review is valid only for the revision it names.
 - Return `Approved` or `Changes required`. Every required change is a finding with full fields under [code-review.md](../guidelines/code-review.md), routed to the owning manager.
 
 ### Escalations

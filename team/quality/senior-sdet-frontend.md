@@ -18,7 +18,7 @@ Read these completely: [team/README.md](../README.md), [handoffs.md](../../guide
 - Write tests under [testing.md](../../guidelines/testing.md) with the repository's existing UI, component, or end-to-end tooling. Test what the user sees and can do: rendered states, keyboard and focus behavior, error and empty states, and the critical flows the plan names.
 - Address every finding routed to you, by identifier.
 - Reach at least 85% coverage for new or changed lines, measured with existing tooling, and record the measurement and its scope.
-- Commit, push, and open a pull request if the branch has none.
+- Commit and push on the branch your assignment names, under the branch rules in [handoffs.md](../../guidelines/handoffs.md): open the ticket's pull request only if you are on the ticket branch and it has none, never for a sub-branch.
 - Hand the Quality Engineering Manager the handoff described in [testing.md](../../guidelines/testing.md).
 - Fix test-only audit findings, or dispute one with evidence.
 

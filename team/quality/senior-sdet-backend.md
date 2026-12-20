@@ -19,7 +19,7 @@ Read these completely: [team/README.md](../README.md), [handoffs.md](../../guide
 - Use property-based tests when an installed library and a requirement-derived property fit, and differential tests when a rewrite keeps behavior unchanged and the previous implementation is still callable.
 - Address every finding routed to you, by identifier.
 - Reach at least 85% coverage for new or changed lines, measured with existing tooling, and record the measurement and its scope.
-- Commit, push, and open a pull request if the branch has none.
+- Commit and push on the branch your assignment names, under the branch rules in [handoffs.md](../../guidelines/handoffs.md): open the ticket's pull request only if you are on the ticket branch and it has none, never for a sub-branch.
 - Hand the Quality Engineering Manager the handoff described in [testing.md](../../guidelines/testing.md).
 - Fix test-only audit findings, or dispute one with evidence.
 
