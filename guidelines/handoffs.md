@@ -1,0 +1,76 @@
+# Ticket Documents and Handoffs
+
+These rules cover how roles pass work to each other. Every role reads this guideline. Agents share no chat history, so the documents in a ticket's folder are the only channel between roles. Any role, in any tool, must be able to pick up a ticket in a fresh session from those documents alone.
+
+## The ticket folder
+
+- Each ticket has one folder in the target repository root: `.tickets/<ticket-id>/`. Use the GitHub issue number as the ticket ID, such as `.tickets/142/`. For a pasted ticket, the Chief of Staff assigns an ID such as `T-2026-12-20-1` and records it in `TICKET.md`.
+- Create and update ticket documents only in that folder, under the exact names below. Never create them in another subdirectory, under another name, or in another location. Treat a document found anywhere else, or under another name, as a failure and call it out.
+- The ticket folder is working material, not target source. Never stage or commit anything under `.tickets/` unless the Director explicitly asks for that. Report in `TICKET.md` whether version control ignores `.tickets/`; do not edit ignore rules unless the ticket asks for it.
+- `UI_PROTOTYPE.md`, `.ui-prototypes/<slug>/`, and `.security-audit/run-<N>/` stay at the paths [ui.md](ui.md) and [security.md](security.md) give them. Ticket documents refer to them by path.
+- Read every document in the folder that your assignment names before you act. Do not edit another role's document except where this guideline or your role file says so. Earlier versions of a document are history: update a document in place, and do not delete entries from it.
+
+## Document metadata
+
+Every ticket document starts with these lines under its title:
+
+```markdown
+Created by: <role title>
+Created at: <ISO 8601 date and time with offset>
+Updated at: <ISO 8601 date and time with offset>
+```
+
+Keep `Created by` and `Created at` unchanged after the first write. Refresh `Updated at` on every edit, and add the role title of the editor when it differs from the creator, such as `Updated at: 2026-12-20T14:05:00-05:00 (Senior SDET, Backend)`.
+
+## Documents
+
+| Document | Written by | Read by | Contents |
+|---|---|---|---|
+| `TICKET.md` | Chief of Staff | every role | The ticket text or issue link, triage (type, priority, teams, dependencies, timing), the assignment log, decisions with who made them and why, escalations, status, and the `Next step` line |
+| `BRIEF.md` | the manager clarifying the ticket | plan author | The brief in [planning.md](planning.md) |
+| `PLAN.md` | plan author | every role on the ticket | The plan in [planning.md](planning.md); after sign-off, the approved plan, never edited during execution |
+| `PLAN_CRITIQUE.md` | Distinguished Engineer | plan author, Chief of Staff | The critique and verdict in [planning.md](planning.md), with stable `PC-n` identifiers, updated in place on later passes |
+| `PLAN_REVISION_SUMMARY.md` | plan author | Distinguished Engineer | The revision summary in [planning.md](planning.md), including previous and revised wording of every changed or removed execution instruction |
+| `PLAN_REVISION_VERIFICATION.md` | Distinguished Engineer | plan author, Chief of Staff | The concern-by-concern verification in [planning.md](planning.md) |
+| `ASSIGNMENT_<NN>_<role-slug>.md` | the assigning manager | the assignee | One assignment, under the rules below. `<NN>` counts assignments on the ticket from `01`; `<role-slug>` is the assignee's role file name, such as `ASSIGNMENT_03_staff-software-engineer-backend.md` |
+| `REVIEW.md` | peer reviewer | owning manager, author, verifier, Distinguished Engineer | The review report in [code-review.md](code-review.md), including the findings approval decisions and approved fix scopes |
+| `WALKTHROUGH.md` | peer reviewer | managers, Distinguished Engineer | The change walkthrough in [code-review.md](code-review.md) |
+| `SECURITY_REVIEW.md` | Senior Application Security Engineer | Application Security Manager, owning manager, Distinguished Engineer | The security review in [security.md](security.md), in the finding format of [code-review.md](code-review.md) |
+| `REVIEW_FIX_VERIFICATION.md` | fix verifier; the Senior Application Security Engineer verifies security findings in its own section | reviewer, owning manager | The fix verification in [code-review.md](code-review.md), with fix attempts per finding |
+| `TEST_REPORT.md` | SDET | Quality Engineering Manager | The handoff to the audit in [testing.md](testing.md) |
+| `TEST_AUDIT.md` | Quality Engineering Manager | SDETs, owning manager, Distinguished Engineer | The audit report in [testing.md](testing.md), with stable finding identifiers kept across passes |
+| `DOCS_REPORT.md` | technical writer | Documentation Manager, Distinguished Engineer | The durable documentation changed, its validation, or an evidence-based `Not applicable` decision for each plan step, under [documentation.md](documentation.md) |
+| `RELEASE_READINESS.md` | Platform Engineering Manager | Chief of Staff, Distinguished Engineer | The release-readiness result in [platform-and-release.md](platform-and-release.md) |
+| `FINAL_REVIEW.md` | Distinguished Engineer | Chief of Staff | The final review of the finished branch and its `Approved` or `Changes required` verdict |
+
+A security audit's own files stay in `.security-audit/run-<N>/`; the Senior Offensive Security Engineer records the run path and the report's summary in `TICKET.md`. When a role's work produces no document in this table, it appends its handoff to `TICKET.md` under `## Handoffs`.
+
+## Assignments
+
+An assignment is the only input for the work it assigns. The assignee starts a fresh session with its role file and the assignment and needs nothing else from the assigner.
+
+- Write each assignment as a complete, direct-use instruction to the assignee. Do not write a helper note, a summary of what to do, a skeleton that expects another document to fill in the real requirements, or text that refers to an earlier conversation ("as discussed", "see above").
+- Use these sections:
+  - `## Role`: the role file to load.
+  - `## Goal`: the outcome, in one or two sentences.
+  - `## Context to read`: the exact ticket documents and repository paths to read, and which approved plan steps or accepted findings the work covers.
+  - `## Success criteria`: what done means, with the acceptance criteria and their requirement sources.
+  - `## Scope and constraints`: what the assignee may and may not change, the fix scope for each finding, and anything the role file or a guideline leaves to the assignment.
+  - `## Stop rules`: when to stop and ask, and whom.
+  - `## Required outputs`: the exact documents, commits, or pull-request changes to produce, by name.
+  - `## Final report`: the sections the assignee ends with, under the guideline that governs the work.
+  - `## Next step`: the role that receives the work afterward.
+- Carry every requirement at its full level of detail. Do not replace explicit checklists, field lists, examples, conditions, exceptions, priorities, approval gates, or stop rules with compressed prose. Linking a guideline the assignee's role file already loads is enough for the guideline's standing rules; ticket-specific requirements belong in the assignment or the approved plan, and the assignment names the exact plan sections that apply.
+- A fix assignment lists only the findings approved for that pass, each with its identifier, severity, approved fix scope, and attempt number, and states that every other finding stays unfixed. It carries the fix rules of [code-review.md](code-review.md) by link and the finding details in full.
+- A test assignment lists the approved behavior to cover, the deferred test findings by identifier, and the audit findings routed back for correction, with their correction attempt counts.
+- Before you hand an assignment over, re-read it against the approved plan, the accepted findings, and the guidelines it relies on, and repair any omission. Your own sense that it is complete is not the check.
+- An assignment is never edited after the assignee starts. A change in scope, findings, or decisions goes in a new assignment with the next number, which states which earlier assignment it replaces.
+
+## Handoffs
+
+- End every ticket document and every assignment with `## Next step`, naming the next role and the step it takes. The Chief of Staff copies the next step into `TICKET.md`.
+- A handoff names the next step; it does not describe how the next role does its work. A role that receives the work back, such as a reviewer after a fix verification, learns what happened from the documents it reads, not from a description written by the role that sent it back.
+- Every handoff states: the ticket, what was done, the evidence (exact commands and results, file and line references), what is pending or blocked, and the next role and step. A handoff that claims a check passed includes the command and its result. Paste exact errors and logs; never paraphrase them.
+- Refer to plan items, review findings, and audit findings only by their stable identifiers. Never repost an item under a new identifier in another document.
+- When a required input document is missing, do not recreate it and do not guess its contents. Record what is missing in `TICKET.md` and stop and ask your manager, except where a guideline says the work proceeds without it, as a review does without a plan.
+- Apply [writing.md](writing.md) to every ticket document.

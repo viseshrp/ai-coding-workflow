@@ -19,6 +19,7 @@ Future agents should optimize for:
 - A canonical set of phase-specific prompts under `prompts/`.
 - A small source-material archive under `sources/`.
 - A historical/refactored archive document under `archived/`.
+- A model-agnostic agent team under `team/` and the reusable baseline guidelines it works by under `guidelines/`.
 - A repository whose main outputs are Markdown prompt artifacts, not runnable code.
 
 ## What This Repo Is Not
@@ -56,6 +57,10 @@ If you change wording that changes behavior, you are changing product logic.
   - Preserved chat/export context.
 - `archived/agentic_coding_prompt_pack_refactored.md`
   - Historical consolidated/refactored prompt-pack document for reference/audit, not the main editable surface.
+- `team/`
+  - The agent team: `team/README.md` (org chart, Director charter, ticket lifecycle, independence rules, decision rights, escalation, status format) and one role file per agent, grouped by team.
+- `guidelines/`
+  - Reusable baseline guidelines that role files tell each agent to read. Each one copies rules from the phase prompts; `guidelines/README.md` indexes them.
 - `.agents/` and `.codex/`
   - Not present in the repository. Do not create them unless explicitly asked.
 
@@ -64,6 +69,8 @@ If you change wording that changes behavior, you are changing product logic.
 Default to editing only:
 
 - `prompts/*.md`
+- `team/**/*.md`
+- `guidelines/*.md`
 - `README.md`
 - `AGENTS.md`
 
@@ -92,7 +99,7 @@ These are the main design constraints that define this repo:
 
 - No skill router. Each prompt lists its skills with explicit GitHub links, including required skill dependencies. Generated prompts must embed their complete skill links and handling rules. Fetch linked skills and required companions from GitHub; do not depend on local skill repositories, installed slash commands, or earlier prompt text.
 - No conflict of intent. The linked skills come from different authors and were written for other workflows. No phase may leave a skill directive in conflict with the phase contract or with another linked skill. Every `## Skill Handling Rule`, checked-in or generated, states that no linked skill outranks another, how to settle a disagreement, and that phase's known conflicts with their resolutions.
-- Prompts are intentionally self-contained, even when that creates duplication.
+- Prompts are intentionally self-contained, even when that creates duplication. This applies to `prompts/`. Role files under `team/` load the baseline guidelines under `guidelines/` by link on purpose; that indirection is the design of the team and does not extend to phase prompts.
 - Phases are independent. A phase prompt depends on another phase only through an artifact that phase produced and this phase reads, or a chat handoff it is given. It names that artifact and describes its content, not the phase that wrote it or how that phase works. Apart from naming its own next step in its handoff or routing, a phase does not say which later phase owns work it leaves undone, describe what another phase does, or explain how a later phase makes a deferral safe. It states its own boundary instead, such as `Do not author tests`. Status and destination values in review artifacts name the kind of work, not a phase number; a routing destination that names a phase's own next step, such as `TEST_AUDIT.md`'s `09` and `07`, is a handoff. Generated prompts follow the same rule. Removing a description of another phase is not a lost requirement when this phase keeps its own boundary and the owning phase keeps the rule. `README.md` and this file describe the whole workflow and may name every phase.
 - Prompts are language-agnostic by default. Put language-specific guidance in clearly labeled subsections organized by language, and apply it only when the target repository uses that language or framework.
 - Every checked-in phase prompt and every generated downstream prompt must include `no-ai-slop` and its `eval.md`. For every Markdown document a phase creates or revises, make them a hard requirement and the ultimate writing guide. They are the final authority for prose and presentation after the prompt's factual, technical, structural, and output requirements are satisfied. Require the model to apply the skill while drafting, run the evaluator before saving each Markdown artifact, and stop before writing Markdown if either file cannot be read and applied. Let `no-ai-slop` win over conflicting writing-style guidance, but never let it change scope, meaning, required structure, artifact names, constraints, or evidence. Ignore its draft-request, detection-mode, and mandatory `What changed` workflow unless the phase explicitly asks for them.
@@ -446,6 +453,33 @@ If you change the canonical skill set:
 - update `README.md`,
 - do not update the preserved `sources/current_skill_set.txt` snapshot.
 
+### Team and baseline guidelines
+
+The agent team in `team/` runs its own operating model, not the phase sequence. Its rules live in `guidelines/`, which copy requirements out of the phase prompts. The phase prompts stay unchanged and self-contained, so each copied rule exists in two places.
+
+| Guideline | Copies from |
+|---|---|
+| `guidelines/handoffs.md` | the artifact location and `Created by`, `Created at`, and `Updated at` metadata rules, the generated-prompt completeness rules in `01`, `02`, and `04`, and the handoff rules in every phase |
+| `guidelines/skills-and-sources.md` | the shared `## Skill Handling Rule` text and the known conflicts for the skills the team links |
+| `guidelines/writing.md` | the `no-ai-slop` rule in every prompt and the plain-language rule in `04`, `06`, and `07` |
+| `guidelines/engineering.md` | the downstream Engineering Contract in `01` and the implementation skill conflicts in `08` |
+| `guidelines/planning.md` | the exploration method, brief, planning pass, and plan contents in `01`, the critique and generated revision rules in `02`, and the revision verification in `03` |
+| `guidelines/code-review.md` | the Prompt, review dimensions, independent verification, test review, finding rules, report sections, walkthrough rules, findings approval gate, and generated review-fix rules in `04`, the fix verification and attempt limit in `05`, and the refresh in `06` |
+| `guidelines/testing.md` | the Engineering Contract and skill conflicts in `09` and the audit bar, finding classes, and verification in `10` |
+| `guidelines/security.md` | the execution safety, finding bar, simplicity variant, and UI scope in `13`, and the `security-and-hardening` links |
+| `guidelines/ui.md` | the `## UI work only` sections in `01` (execution template) and `04`, and the prototype rules in `12` |
+| `guidelines/documentation.md` | the comment and documentation-checkpoint rules of the Engineering Contract, plus the archived `documentation-and-adrs` skill |
+| `guidelines/platform-and-release.md` | the Git and verification and incident-diagnostics rules of the Engineering Contract, plus the archived `ci-cd-and-automation`, `shipping-and-launch`, `observability-and-instrumentation`, and `git-workflow-and-versioning` skills |
+
+Expectation:
+
+- When you change a prompt rule that a guideline copies, update the guideline in the same patch, and the reverse. Adapt only phase plumbing (artifact names, phase numbers, handoffs) to the team's terms; keep every requirement, condition, exception, and stop rule.
+- The team's deliberate departures from the phase prompts are part of the design: the Director is out of the engineering loop, so `Declined by human` becomes a manager or Distinguished Engineer `Declined` decision and `Deferred to human` becomes `Deferred to manager`, while the review-fix destination is named `Fix`; working documents live in `.tickets/<ticket-id>/` in the target repository root instead of the root, generated prompts become assignment documents, and the human walkthrough of `07` has no team equivalent; the Distinguished Engineer signs off plans and final branches; and the changelog follows the repository's convention, written by a technical writer. Do not copy these back into `prompts/`.
+- Keep `team/` and `guidelines/` model-agnostic and tool-agnostic: no model, vendor, or agent-tool names, and no vendor-specific agent folders.
+- Every role file has the same sections: title, `Reports to`, `Direct reports`, `Mission`, `Before you start`, `Responsibilities`, `Inputs`, `Outputs`, `Decision rights and limits`, `Escalation`, `Skills`, and optional `Optional tools`. Keep each role's `Reports to` matching its manager's `Direct reports`, and keep `team/README.md`'s org chart and role table in step with the files.
+- Archive-only skill sourcing, the complete-read rule, the `no-ai-slop` rule, and the independence rules apply to the team as they do to the prompts.
+- When a linked skill's archived snapshot changes, re-read it and update the guideline that links it, including its known-conflict entries in `guidelines/skills-and-sources.md`.
+
 ## Directory-Specific Rules
 
 ### `prompts/`
@@ -461,6 +495,12 @@ Rules:
 - Preserve explicit artifact filenames.
 - Keep every phase and generated prompt model-agnostic.
 - Avoid style-only rewrites that create diff noise without workflow benefit.
+
+### `team/` and `guidelines/`
+
+- Keep role filenames lowercase and hyphenated, grouped by team folder.
+- Keep role files short and specific to the role; put shared rules in a guideline and link it.
+- Do not add a role, guideline, or team folder without updating `team/README.md`, `guidelines/README.md`, `README.md`, and the synchronization table above.
 
 ### `README.md`
 
@@ -591,7 +631,10 @@ Before finishing a change, verify:
 - any new wording did not accidentally add scope or remove guardrails,
 - every phase has an explicit documentation checkpoint appropriate to its write permissions,
 - no phase or generated prompt names another phase outside its next-step handoff or routing, and none describes another phase's behavior or ownership; each relies only on the artifacts it reads,
-- Markdown remains readable and copy-paste ready.
+- Markdown remains readable and copy-paste ready,
+- a change to a prompt rule that `guidelines/` copies is mirrored in the guideline, and the reverse,
+- every role in `team/` reports to the manager that lists it, and every relative link between `team/`, `guidelines/`, and `prompts/` resolves,
+- `team/` and `guidelines/` name no model, vendor, or agent tool.
 
 ## Suggested Search Targets When Maintaining This Repo
 
@@ -629,6 +672,7 @@ When making non-trivial changes, search for these strings before finalizing:
 - `Summary` depth
 - `correction attempts`
 - references to another phase by number, such as `` phase `09` ``, outside handoff and routing lines
+- `guidelines/` and `team/`, for any rule you changed in a prompt
 
 ## Default Agent Posture In This Repo
 

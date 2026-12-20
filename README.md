@@ -82,6 +82,25 @@ Use `12` when choosing between UI directions before locking a plan. It uses `pro
 
 Use `13` to audit a repository for vulnerabilities that cross a real trust boundary. It runs the archived Cloudflare [security-audit](https://github.com/viseshrp/ai-skills-archive/blob/main/archives/cloudflare__security-audit-skill/snapshot/skills/security-audit/SKILL.md) skill in its full audit mode: reconnaissance, a coverage ledger, hunting waves, independent verification of every candidate, and reports derived from the verified records. The audit writes only to `.security-audit/run-<N>/` in the target repository root and leaves the rest of the repository read-only. It needs fresh-context delegation and a local Node.js runtime for the skill's validators, and it stops before reconnaissance when either is missing. Target code runs only inside the sandbox the skill requires; without one the audit stays source-only and records decisive runtime facts as `needs_validation`. Select findings before taking them to `01`; an active human walkthrough still requires `AGREE` and the final go-ahead for follow-up work.
 
+## Agent Team
+
+[`team/`](team/README.md) defines a team of agents with real engineering titles that runs its own ticket-based operating model. It does not follow the phase sequence. [`guidelines/`](guidelines/README.md) holds the reusable baseline rules each role reads, copied from the phase prompts.
+
+```text
+Director of Software Engineering (person: product and user-facing decisions, stakeholders and customers, tickets, smooth delivery)
+└── Chief of Staff, Engineering (triage, assignment, sequencing, status, merge)
+    ├── Distinguished Engineer (plan sign-off, final review)
+    ├── Engineering Manager → Staff Software Engineer, Frontend; Staff Software Engineer, Backend
+    ├── Quality Engineering Manager → Senior SDET, Frontend; Senior SDET, Backend
+    ├── Application Security Manager → Senior Application Security Engineer; Senior Offensive Security Engineer
+    ├── Platform Engineering Manager → Senior Site Reliability Engineer; Senior Platform Engineer
+    └── Documentation Manager → Senior Technical Writer, Frontend; Senior Technical Writer, Backend
+```
+
+A ticket moves through intake, triage, plan, plan sign-off, build, review, tests and test audit, documentation, release readiness, final review, and merge. The Director stays out of the engineering loop; the Chief of Staff brings the Director only product and user-facing decisions, priority conflicts, user-facing incidents, launches, and date risks. Roles talk to each other only through documents in the ticket folder, `.tickets/<ticket-id>/` in the target repository root, under [guidelines/handoffs.md](guidelines/handoffs.md). To run a role, open a fresh session in the target repository with any capable, repository-aware model or agent and give it the role file and its assignment document. The role file names the guidelines to read first. See [team/README.md](team/README.md) for the full lifecycle, independence rules, decision rights, and status format.
+
+Role files may use phase prompts as tools: the Senior Offensive Security Engineer runs `13` for a full audit, the frontend staff engineer may run `12` for prototypes, and the backend staff engineer may run `11` for a complexity audit.
+
 ## How to Run It
 
 1. Open the target code repository in a repo-aware agent UI. Keep this prompt pack available only as the instruction source.
@@ -326,6 +345,28 @@ The explicit companion links include `eval.md`, the idea-refinement frameworks, 
 |   +-- 11_optional_complexity_audit_any_model.md
 |   +-- 12_optional_ui_prototyping_any_model.md
 |   +-- 13_optional_security_audit_any_model.md
++-- team/
+|   +-- README.md
+|   +-- chief-of-staff.md
+|   +-- distinguished-engineer.md
+|   +-- engineering/
+|   +-- quality/
+|   +-- security/
+|   +-- platform/
+|   +-- documentation/
++-- guidelines/
+|   +-- README.md
+|   +-- handoffs.md
+|   +-- skills-and-sources.md
+|   +-- writing.md
+|   +-- engineering.md
+|   +-- planning.md
+|   +-- code-review.md
+|   +-- testing.md
+|   +-- security.md
+|   +-- ui.md
+|   +-- documentation.md
+|   +-- platform-and-release.md
 +-- sources/
 |   +-- current_skill_set.txt
 |   +-- original_scrappy_prompts.txt
@@ -336,6 +377,7 @@ The explicit companion links include `eval.md`, the idea-refinement frameworks, 
 ```
 
 - `prompts/` is the canonical product surface.
+- `team/` defines the agent team; `guidelines/` holds the baseline rules its roles read, copied from `prompts/`.
 - `sources/` preserves immutable original/reference inputs and rationale. Never edit files there.
 - `archived/` is historical reference, not the default editing surface.
 - `AGENTS.md` defines maintenance and synchronization rules.
@@ -353,6 +395,7 @@ The explicit companion links include `eval.md`, the idea-refinement frameworks, 
 - Run optional 11 only when a repository complexity audit is requested.
 - Run optional 12 only when UI prototypes are requested before planning.
 - Run optional 13 only when a repository security audit is requested.
+- Start with the [Chief of Staff](team/chief-of-staff.md) to run a ticket through the agent team instead of the phase sequence.
 
 ## Maintenance
 

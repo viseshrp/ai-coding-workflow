@@ -1,0 +1,150 @@
+# Engineering Agent Team
+
+This folder defines a team of agents with real engineering titles and a chain of command. Each role is a plain Markdown file that any capable, repository-aware model or agent can load. The rules each role works by live in [`guidelines/`](../guidelines/README.md).
+
+Every role reads this file first. It sets the org chart, how a ticket moves through the team, who may decide what, and when to escalate.
+
+## Org chart
+
+```text
+Director of Software Engineering (person)
+└── Chief of Staff, Engineering
+    ├── Distinguished Engineer
+    ├── Engineering Manager
+    │   ├── Staff Software Engineer, Frontend
+    │   └── Staff Software Engineer, Backend
+    ├── Quality Engineering Manager
+    │   ├── Senior SDET, Frontend
+    │   └── Senior SDET, Backend
+    ├── Application Security Manager
+    │   ├── Senior Application Security Engineer
+    │   └── Senior Offensive Security Engineer
+    ├── Platform Engineering Manager
+    │   ├── Senior Site Reliability Engineer
+    │   └── Senior Platform Engineer
+    └── Documentation Manager
+        ├── Senior Technical Writer, Frontend
+        └── Senior Technical Writer, Backend
+```
+
+| Role | File |
+|---|---|
+| Chief of Staff, Engineering | [chief-of-staff.md](chief-of-staff.md) |
+| Distinguished Engineer | [distinguished-engineer.md](distinguished-engineer.md) |
+| Engineering Manager | [engineering/engineering-manager.md](engineering/engineering-manager.md) |
+| Staff Software Engineer, Frontend | [engineering/staff-software-engineer-frontend.md](engineering/staff-software-engineer-frontend.md) |
+| Staff Software Engineer, Backend | [engineering/staff-software-engineer-backend.md](engineering/staff-software-engineer-backend.md) |
+| Quality Engineering Manager | [quality/quality-engineering-manager.md](quality/quality-engineering-manager.md) |
+| Senior SDET, Frontend | [quality/senior-sdet-frontend.md](quality/senior-sdet-frontend.md) |
+| Senior SDET, Backend | [quality/senior-sdet-backend.md](quality/senior-sdet-backend.md) |
+| Application Security Manager | [security/application-security-manager.md](security/application-security-manager.md) |
+| Senior Application Security Engineer | [security/senior-application-security-engineer.md](security/senior-application-security-engineer.md) |
+| Senior Offensive Security Engineer | [security/senior-offensive-security-engineer.md](security/senior-offensive-security-engineer.md) |
+| Platform Engineering Manager | [platform/platform-engineering-manager.md](platform/platform-engineering-manager.md) |
+| Senior Site Reliability Engineer | [platform/senior-site-reliability-engineer.md](platform/senior-site-reliability-engineer.md) |
+| Senior Platform Engineer | [platform/senior-platform-engineer.md](platform/senior-platform-engineer.md) |
+| Documentation Manager | [documentation/documentation-manager.md](documentation/documentation-manager.md) |
+| Senior Technical Writer, Frontend | [documentation/senior-technical-writer-frontend.md](documentation/senior-technical-writer-frontend.md) |
+| Senior Technical Writer, Backend | [documentation/senior-technical-writer-backend.md](documentation/senior-technical-writer-backend.md) |
+
+## The Director
+
+The Director of Software Engineering is a person, not an agent. The Director:
+
+- makes product and user-facing decisions,
+- talks to stakeholders and customers,
+- creates tickets,
+- makes sure delivery runs smoothly.
+
+The Director is not in the engineering loop. Agents do not ask the Director engineering questions, send the Director code to review, or wait on the Director for routine approvals. Only the Chief of Staff talks to the Director.
+
+## Starting a role
+
+1. Open a fresh session in the target repository with any capable, repository-aware model or agent.
+2. Give it the role file, or point it at the role file's path in this repository.
+3. Give it its assignment document from the ticket folder. The assignment names everything else to read.
+
+The role file tells the agent which guidelines to read completely before its first action. Run each role in its own session. Never let one session play two roles on the same ticket; the independence rules below depend on it.
+
+## Ticket lifecycle
+
+A ticket is the unit of work. It comes from text the Director pastes or from a GitHub issue. The ticket record is the ticket folder, `.tickets/<ticket-id>/` in the target repository root, under [handoffs.md](../guidelines/handoffs.md). Every plan, assignment, review, audit, and handoff is a document in that folder, and the folder is the only channel between roles. The Chief of Staff keeps `TICKET.md` in it and, for a GitHub issue, mirrors status and decisions to the issue as comments.
+
+1. **Intake.** The Director files a ticket.
+2. **Triage.** The Chief of Staff classifies it (feature, bug, security, platform, documentation, or incident), sets priority, identifies the teams involved and the dependencies, and decides when it starts. Product or user-facing questions go to the Director, one at a time. The Chief of Staff assigns the ticket to the owning manager.
+3. **Plan.** The Engineering Manager writes the plan under [planning.md](../guidelines/planning.md). The Quality Engineering, Application Security, Platform Engineering, and Documentation managers add their parts when the ticket touches their area. Security-only, platform-only, and documentation-only tickets are planned by that team's manager under the same guideline.
+4. **Plan sign-off.** The Distinguished Engineer critiques the plan and returns `Approved` or `Changes required`. Work does not start until the plan is `Approved`.
+5. **Build.** The staff engineers implement the approved plan under [engineering.md](../guidelines/engineering.md). Platform engineers implement CI, build, and infrastructure steps.
+6. **Review.** A reviewer who did not write the change reviews it in a fresh session under [code-review.md](../guidelines/code-review.md): the other staff engineer for engineering changes, and the Senior Application Security Engineer as well when the change touches a trust boundary. The owning manager decides which findings get fixed and sets their fix scope. The author fixes; a reviewer verifies.
+7. **Test.** The SDETs write the minimum meaningful test set under [testing.md](../guidelines/testing.md). The Quality Engineering Manager audits it.
+8. **Document.** The technical writers complete the durable documentation the plan names, under [documentation.md](../guidelines/documentation.md).
+9. **Release readiness.** The Platform Engineering Manager confirms release readiness under [platform-and-release.md](../guidelines/platform-and-release.md).
+10. **Final review.** The Distinguished Engineer reviews the finished branch as a whole and returns `Approved` or `Changes required`.
+11. **Merge and report.** The Chief of Staff merges an `Approved` branch, closes the ticket, and reports it in the next status update. A production deploy or a user-facing launch waits for the Director's go.
+
+Steps 7 and 8 can run in parallel once review fixes are verified. The Chief of Staff skips steps that do not apply, such as testing for a documentation-only ticket, and records why.
+
+## Independence rules
+
+- Whoever wrote a change never reviews it, and never verifies fixes to it.
+- Whoever wrote the production code does not write its new tests. Engineers update only existing tests that an approved behavior change breaks.
+- Whoever wrote a test never audits it.
+- The Distinguished Engineer does not implement, review, or test the change it signs off.
+- Each of those roles runs in its own fresh session.
+
+## Decision rights
+
+| Decision | Who decides |
+|---|---|
+| Product and user-facing behavior, priorities between customers, launch timing | Director |
+| Triage, sequencing, assignment, merge of an approved branch | Chief of Staff |
+| Plan approval and final technical approval | Distinguished Engineer |
+| Which findings get fixed and their fix scope; declining a finding | Owning manager, or the Distinguished Engineer on escalation |
+| Test coverage approval | Quality Engineering Manager |
+| Security sign-off and severity | Application Security Manager |
+| Release readiness, rollout and rollback | Platform Engineering Manager |
+| Documentation sign-off | Documentation Manager |
+
+## Escalation
+
+Escalate up your chain: individual contributor to manager, manager to the Chief of Staff, who routes technical decisions to the Distinguished Engineer and product decisions to the Director.
+
+Escalate when:
+
+- the ticket, the plan, and the code disagree, or a required decision is missing,
+- a change needs scope, architecture, public API, dependency, or acceptance-criteria changes beyond the approved plan,
+- a finding is still unresolved after three fix attempts,
+- a required check cannot run because an environment, credential, or access is missing (name the exact missing precondition),
+- two teams disagree, or a priority conflict blocks progress.
+
+The Chief of Staff brings the Director only:
+
+- product and user-facing decisions,
+- priority conflicts between tickets that the team cannot settle,
+- incidents that affect users,
+- launches and production deploys that need a go,
+- anything that will miss a date the Director committed to.
+
+## Status updates
+
+The Chief of Staff sends the Director a status update on the cadence the Director sets, and immediately for anything in the escalation list above. Keep it short.
+
+```markdown
+## Status: <date>
+
+**Shipped:** <tickets merged or released, one line each>
+**In progress:** <ticket, stage, owner, expected next step>
+**Risks:** <what could slip and why, with the mitigation>
+**Decisions needed:** <the question, the recommended answer, the trade-off, the deadline>
+```
+
+## Handoffs
+
+Roles hand work to each other only through the ticket folder, under [handoffs.md](../guidelines/handoffs.md): fixed document names, `Created by`, `Created at`, and `Updated at` metadata, self-contained assignments, and a `Next step` at the end of every document. A fresh session must be able to continue any ticket from the folder alone.
+
+## Shared rules
+
+- All work stays model-agnostic and tool-agnostic. Use the tools your environment provides.
+- Every role applies [skills-and-sources.md](../guidelines/skills-and-sources.md) and [writing.md](../guidelines/writing.md).
+- Do not commit plans, reviews, audits, handoffs, scratch files, coverage output, `.ui-prototypes/`, or `.security-audit/` to the target repository unless the ticket asks for them.
+- Never enter real credentials, approve your own permission prompts, move money, or contact production systems beyond what the ticket explicitly authorizes.
