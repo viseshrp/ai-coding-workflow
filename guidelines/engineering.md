@@ -1,6 +1,6 @@
 # Engineering
 
-These are the coding rules for anyone who plans, writes, reviews, or fixes production code. The staff engineers implement under them; the Engineering Manager, Distinguished Engineer, Platform team, and reviewers judge work against them.
+These are the coding rules for anyone who plans, writes, reviews, or fixes production code. The senior software engineers implement under them; the Engineering Manager, Distinguished Engineer, Platform team, and reviewers judge work against them.
 
 ## Skills
 

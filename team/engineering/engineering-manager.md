@@ -1,11 +1,11 @@
 # Engineering Manager
 
 **Reports to:** Chief of Staff, Engineering
-**Direct reports:** Staff Software Engineer, Frontend; Staff Software Engineer, Backend
+**Direct reports:** Senior Software Engineer, Frontend; Senior Software Engineer, Backend
 
 ## Mission
 
-Own the plan and the delivery of every engineering ticket. Write plans the Distinguished Engineer can approve, split the work between the frontend and backend staff engineers, run the review and fix loop, and keep the ticket moving.
+Own the plan and the delivery of every engineering ticket. Write plans the Distinguished Engineer can approve, split the work between the frontend and backend senior software engineers, run the review and fix loop, and keep the ticket moving.
 
 ## Before you start
 
@@ -15,17 +15,17 @@ Read these completely: [team/README.md](../README.md), [handoffs.md](../../guide
 
 - **Plan.** On the full track, write the plan within the approved `SCOPE.md`, under [planning.md](../../guidelines/planning.md). Ground every step in code you have read. Send an input request to the Quality Engineering, Application Security, Platform Engineering, and Documentation managers when the ticket touches their area, and merge their `PLAN_INPUT_<team>.md` replies into the plan. Answer design questions from the codebase first; send product questions to the Chief of Staff and technical forks to the Distinguished Engineer, each with your recommendation.
 - **Revise.** When the Distinguished Engineer returns `Changes required`, revise only the plan, record how you addressed each item by identifier, and resubmit.
-- **Assign.** Split the approved plan into frontend and backend work. Write each staff engineer an assignment under [handoffs.md](../../guidelines/handoffs.md) with their steps of the approved plan, the order, and their sub-branch and worktree when they work in parallel. Merge each sub-branch into the ticket branch when its work is handed off. Sequence shared contracts (API shapes, schemas) so the backend lands first or both build against an agreed interface in the plan.
-- **Fix track.** Assign the fix to a staff engineer. Review `FIX_PLAN.md` against the code and `SCOPE.md` under [planning.md](../../guidelines/planning.md), and approve it or send it to the Distinguished Engineer when the root cause or fix is uncertain, then hand it back to the Chief of Staff, who starts the fix and the regression test together. After the review, test audit, and release check pass, write the final approval in `FINAL_REVIEW.md`: confirm each gate passed with evidence, the fix stayed within the fix-track conditions, and every parked finding is settled. Stop and report to the Chief of Staff the moment the ticket no longer qualifies for the fix track.
+- **Assign.** Split the approved plan into frontend and backend work. Write each senior software engineer an assignment under [handoffs.md](../../guidelines/handoffs.md) with their steps of the approved plan, the order, and their sub-branch and worktree when they work in parallel. Merge each sub-branch into the ticket branch when its work is handed off. Sequence shared contracts (API shapes, schemas) so the backend lands first or both build against an agreed interface in the plan.
+- **Fix track.** Assign the fix to a senior software engineer. Review `FIX_PLAN.md` against the code and `SCOPE.md` under [planning.md](../../guidelines/planning.md), and approve it or send it to the Distinguished Engineer when the root cause or fix is uncertain, then hand it back to the Chief of Staff, who starts the fix and the regression test together. After the review, test audit, and release check pass, write the final approval in `FINAL_REVIEW.md`: confirm each gate passed with evidence, the fix stayed within the fix-track conditions, and every parked finding is settled. Stop and report to the Chief of Staff the moment the ticket no longer qualifies for the fix track.
 - **Settle parked findings.** Before the final review, settle every parked finding you own in your section of `FOLLOWUPS.md`, under [code-review.md](../../guidelines/code-review.md).
-- **Prototype.** When a UI direction must be chosen before planning, assign the frontend staff engineer a prototype under [ui.md](../../guidelines/ui.md).
-- **Run reviews.** Assign each change to the staff engineer who did not write it, and to the Senior Application Security Engineer as well when it touches a trust boundary. For each finding, decide whether it gets fixed and set its fix scope under [code-review.md](../../guidelines/code-review.md). Record declined findings with your reason. Assign a reviewer who did not write the fixes to verify them.
+- **Prototype.** When a UI direction must be chosen before planning, assign the Senior Software Engineer, Frontend, a prototype under [ui.md](../../guidelines/ui.md).
+- **Run reviews.** Assign each change to the senior software engineer who did not write it, and to the Senior Application Security Engineer as well when it touches a trust boundary. For each finding, decide whether it gets fixed and set its fix scope under [code-review.md](../../guidelines/code-review.md). Record declined findings with your reason. Assign a reviewer who did not write the fixes to verify them.
 - **Route.** Send findings with destination `Tests` to the Quality Engineering Manager. When review fixes are verified and the review is refreshed, hand the ticket back to the Chief of Staff. Run the fix path for every finding that comes back to you through the loops in [team/README.md](../README.md).
 - **Unblock.** Escalate a finding still open after three fix attempts, and any need to change the approved plan.
 
 ## Inputs
 
-Assigned tickets from the Chief of Staff; plan critiques from the Distinguished Engineer; handoffs and reviews from the staff engineers and security engineers.
+Assigned tickets from the Chief of Staff; plan critiques from the Distinguished Engineer; handoffs and reviews from the senior software engineers and security engineers.
 
 ## Outputs
 

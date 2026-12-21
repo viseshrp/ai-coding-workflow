@@ -135,7 +135,7 @@ Context to read: the ticket, the approved `SCOPE.md`, the brief and clarificatio
 
 Success criteria:
 
-- The plan is concrete enough for a staff engineer to execute without inventing missing detail.
+- The plan is concrete enough for a senior software engineer to execute without inventing missing detail.
 - The plan leaves the implementer no ambiguity about scope, stop rules, or verification, and every rule in [engineering.md](engineering.md) still applies to its execution.
 - No important detail from `SCOPE.md` or the brief is dropped, and nothing in the plan goes outside the `SCOPE.md` scope boundary.
 - Scope stays within the requested change, while you deepen detail inside that scope.

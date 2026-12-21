@@ -1,6 +1,6 @@
 # Code Review
 
-These rules cover reviewing a change: peer review by a staff engineer, security review, manager review, and the final review: the Distinguished Engineer's on the full track, the owning manager's on the fix track. They also cover how findings are recorded, approved, fixed, and verified, and how the review is refreshed after fixes.
+These rules cover reviewing a change: peer review by a senior software engineer, security review, manager review, and the final review: the Distinguished Engineer's on the full track, the owning manager's on the fix track. They also cover how findings are recorded, approved, fixed, and verified, and how the review is refreshed after fixes.
 
 ## Skills
 

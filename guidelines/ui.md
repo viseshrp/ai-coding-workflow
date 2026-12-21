@@ -2,7 +2,7 @@
 
 These rules apply only when a ticket includes UI behavior, layout, presentation, or interaction. A backend service having UI consumers does not by itself make it UI work. For backend-only work, skip this whole guideline and its skill downloads, questions, checks, and reporting.
 
-The frontend staff engineer, frontend SDET, and frontend technical writer read this guideline. Planners and reviewers read it whenever a ticket includes UI work.
+The Senior Software Engineer, Frontend; the frontend SDET; and the frontend technical writer read this guideline. Planners and reviewers read it whenever a ticket includes UI work.
 
 ## Activation and reading
 

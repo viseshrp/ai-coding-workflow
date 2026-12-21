@@ -11,8 +11,8 @@ Director of Software Engineering (person)
 └── Chief of Staff, Engineering
     ├── Distinguished Engineer
     ├── Engineering Manager
-    │   ├── Staff Software Engineer, Frontend
-    │   └── Staff Software Engineer, Backend
+    │   ├── Senior Software Engineer, Frontend
+    │   └── Senior Software Engineer, Backend
     ├── Quality Engineering Manager
     │   ├── Senior SDET, Frontend
     │   └── Senior SDET, Backend
@@ -32,8 +32,8 @@ Director of Software Engineering (person)
 | Chief of Staff, Engineering | [chief-of-staff.md](chief-of-staff.md) |
 | Distinguished Engineer | [distinguished-engineer.md](distinguished-engineer.md) |
 | Engineering Manager | [engineering/engineering-manager.md](engineering/engineering-manager.md) |
-| Staff Software Engineer, Frontend | [engineering/staff-software-engineer-frontend.md](engineering/staff-software-engineer-frontend.md) |
-| Staff Software Engineer, Backend | [engineering/staff-software-engineer-backend.md](engineering/staff-software-engineer-backend.md) |
+| Senior Software Engineer, Frontend | [engineering/senior-software-engineer-frontend.md](engineering/senior-software-engineer-frontend.md) |
+| Senior Software Engineer, Backend | [engineering/senior-software-engineer-backend.md](engineering/senior-software-engineer-backend.md) |
 | Quality Engineering Manager | [quality/quality-engineering-manager.md](quality/quality-engineering-manager.md) |
 | Senior SDET, Frontend | [quality/senior-sdet-frontend.md](quality/senior-sdet-frontend.md) |
 | Senior SDET, Backend | [quality/senior-sdet-backend.md](quality/senior-sdet-backend.md) |
@@ -91,8 +91,8 @@ An incident hotfix may start before the Director approves `SCOPE.md` when users 
 
 4. **Plan.** The Engineering Manager writes the plan within `SCOPE.md` under [planning.md](../guidelines/planning.md). It sends an input request to each manager whose area the ticket touches, and merges their `PLAN_INPUT_<team>.md` replies into the plan. Security-only, platform-only, and documentation-only tickets are planned by that team's manager under the same guideline.
 5. **Plan sign-off.** The Distinguished Engineer critiques the plan, including its fit with `SCOPE.md`, and returns `Approved` or `Changes required`. Work does not start until the plan is `Approved`.
-6. **Build.** The staff engineers implement the approved plan under [engineering.md](../guidelines/engineering.md). The technical writers update the durable documentation the plan names, at the same time and on the same ticket branch, under [documentation.md](../guidelines/documentation.md). Platform engineers implement CI, build, and infrastructure steps. Each manager merges its team's sub-branches into the ticket branch when the work is handed off.
-7. **Review.** Reviewers who did not write the change review it in a fresh session under [code-review.md](../guidelines/code-review.md): the other staff engineer for engineering changes, the other technical writer for documentation changes, and the Senior Application Security Engineer as well when the change touches a trust boundary. The owning manager decides which findings get fixed and sets their fix scope. The author fixes; a reviewer verifies; the reviewer refreshes the review. The Documentation Manager gives documentation sign-off.
+6. **Build.** The senior software engineers implement the approved plan under [engineering.md](../guidelines/engineering.md). The technical writers update the durable documentation the plan names, at the same time and on the same ticket branch, under [documentation.md](../guidelines/documentation.md). Platform engineers implement CI, build, and infrastructure steps. Each manager merges its team's sub-branches into the ticket branch when the work is handed off.
+7. **Review.** Reviewers who did not write the change review it in a fresh session under [code-review.md](../guidelines/code-review.md): the other senior software engineer for engineering changes, the other technical writer for documentation changes, and the Senior Application Security Engineer as well when the change touches a trust boundary. The owning manager decides which findings get fixed and sets their fix scope. The author fixes; a reviewer verifies; the reviewer refreshes the review. The Documentation Manager gives documentation sign-off.
 8. **Test.** The SDETs write the minimum meaningful test set under [testing.md](../guidelines/testing.md). The Quality Engineering Manager audits it.
 9. **Release readiness.** The Platform Engineering Manager confirms release readiness under [platform-and-release.md](../guidelines/platform-and-release.md).
 10. **Final review.** The Distinguished Engineer reviews the finished branch as a whole and returns `Approved` or `Changes required`. Each owning manager settles its parked findings first, under [code-review.md](../guidelines/code-review.md).
@@ -102,7 +102,7 @@ An incident hotfix may start before the Director approves `SCOPE.md` when users 
 
 The fix track is for a bug fix or small change that stays contained. A ticket qualifies only when the fix changes no public interface, schema, persisted data format, or migration; adds no dependency; touches no trust boundary; makes no architecture decision; and changes behavior only to restore what the ticket, documentation, or an existing contract already promises, or to make a small change `SCOPE.md` names. When the Chief of Staff cannot show that from the code, the ticket takes the full track.
 
-4. **Fix plan.** The owning manager assigns the fix to an engineer on its team, such as a staff engineer, or a platform engineer for a platform fix, who reproduces the defect, finds the root cause, and writes `FIX_PLAN.md` under [planning.md](../guidelines/planning.md). The owning manager approves it, or sends it to the Distinguished Engineer when the root cause or the fix is uncertain.
+4. **Fix plan.** The owning manager assigns the fix to an engineer on its team, such as a senior software engineer, or a platform engineer for a platform fix, who reproduces the defect, finds the root cause, and writes `FIX_PLAN.md` under [planning.md](../guidelines/planning.md). The owning manager approves it, or sends it to the Distinguished Engineer when the root cause or the fix is uncertain.
 5. **Fix and regression test.** The Chief of Staff starts this stage once `FIX_PLAN.md` is approved, with assignments to the owning manager for the fix, the Quality Engineering Manager for the regression test, and the Documentation Manager when the fix plan names a documentation change. The engineer fixes the root cause on the ticket branch under [engineering.md](../guidelines/engineering.md). At the same time, an SDET writes the regression test from the reproduction in `FIX_PLAN.md`, not from the fix, under [testing.md](../guidelines/testing.md). The owning writer updates documentation when the fix plan names a change; otherwise the fix plan records `Not applicable`.
 6. **Review.** An engineer who did not write the fix, from the same discipline where possible, reviews the fix and the regression test together in a fresh session, under [code-review.md](../guidelines/code-review.md), and verifies any fixes.
 7. **Test audit.** The Quality Engineering Manager audits the regression test and the changed-line coverage.
