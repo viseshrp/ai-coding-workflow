@@ -19,6 +19,8 @@ jobs:
         with:
           python-version: "3.x"
       - name: Check team, guidelines, and prompt sync
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           if [ "${{ github.event_name }}" = "pull_request" ]; then
             base="${{ github.event.pull_request.base.sha }}"

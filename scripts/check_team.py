@@ -8,7 +8,11 @@ Checks:
 2. Every role file has the required fields and sections, and each role's "Reports to"
    matches its manager's "Direct reports".
 3. team/ and guidelines/ name no model, vendor, or agent tool.
-4. Against --base (default origin/main), counting uncommitted changes too:
+4. Every link into the skills archive (viseshrp/ai-skills-archive) in prompts/,
+   team/, guidelines/, README.md, and AGENTS.md names a path that exists on
+   the archive's main branch. Skip with --offline. Set GITHUB_TOKEN to avoid
+   the unauthenticated API rate limit.
+5. Against --base (default origin/main), counting uncommitted changes too:
    - nothing under sources/ changed;
    - every changed phase prompt has a changed guideline that copies from it,
      unless a commit message in the range carries a
@@ -18,10 +22,12 @@ Keep PROMPT_GUIDELINES in step with the synchronization table in AGENTS.md.
 """
 import argparse
 import glob
+import json
 import os
 import re
 import subprocess
 import sys
+import urllib.request
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
@@ -125,6 +131,38 @@ def check_vendors():
                 fail(f"vendor or model name in {os.path.relpath(f, ROOT)}:{i}")
 
 
+ARCHIVE = "viseshrp/ai-skills-archive"
+ARCHIVE_LINK = re.compile(r"https://github\.com/" + re.escape(ARCHIVE) + r"/(?:blob|tree)/main/([^)\s>`\"'#]+)")
+
+
+def check_archive_links():
+    files = glob.glob(os.path.join(ROOT, "prompts", "*.md")) + md_files()
+    files += [os.path.join(ROOT, "README.md"), os.path.join(ROOT, "AGENTS.md")]
+    links = {}
+    for f in files:
+        for m in ARCHIVE_LINK.finditer(open(f, encoding="utf-8").read()):
+            links.setdefault(m.group(1).rstrip("/.,"), os.path.relpath(f, ROOT))
+    request = urllib.request.Request(
+        f"https://api.github.com/repos/{ARCHIVE}/git/trees/main?recursive=1",
+        headers={"Accept": "application/vnd.github+json", "User-Agent": "check-team"})
+    token = os.environ.get("GITHUB_TOKEN") or os.environ.get("GH_TOKEN")
+    if token:
+        request.add_header("Authorization", f"Bearer {token}")
+    try:
+        with urllib.request.urlopen(request, timeout=60) as response:
+            tree = json.load(response)
+    except Exception as exc:  # network or API failure is an error, not a silent skip
+        fail(f"could not read the {ARCHIVE} tree to check archive links: {exc}")
+        return
+    if tree.get("truncated"):
+        fail(f"the {ARCHIVE} tree listing is truncated; archive links were not fully checked")
+    paths = {entry["path"] for entry in tree.get("tree", [])}
+    for path, where in sorted(links.items()):
+        if path not in paths:
+            fail(f"archive link to a missing path in {where}: {path}")
+    print(f"checked {len(links)} archive paths")
+
+
 def git(*args):
     return subprocess.run(["git", "-C", ROOT, *args], capture_output=True, text=True)
 
@@ -156,10 +194,13 @@ def check_sync(base):
 def main():
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--base", default="origin/main", help="git ref to compare against")
+    parser.add_argument("--offline", action="store_true", help="skip the archive link check")
     args = parser.parse_args()
     check_links()
     check_roles()
     check_vendors()
+    if not args.offline:
+        check_archive_links()
     check_sync(args.base)
     for e in errors:
         print(f"error: {e}")
