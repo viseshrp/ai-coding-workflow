@@ -38,7 +38,7 @@ If you change wording that changes behavior, you are changing product logic.
 ## Repository Map
 
 - `README.md`
-  - User-facing workflow and prompt-pack guide.
+  - Short quick start for the agent team and the phase prompts.
 - `AGENTS.md`
   - This repository-level maintenance guide.
 - `.gitattributes`
@@ -453,7 +453,7 @@ On `RESOLVE`, phase `07` refreshes the file's PR changes. Changes since review r
 If you change the canonical skill set:
 
 - update every affected prompt file,
-- update `README.md`,
+- update `README.md` only where it names the skill,
 - do not update the preserved `sources/current_skill_set.txt` snapshot.
 
 ### Team and baseline guidelines
@@ -509,13 +509,12 @@ Rules:
 
 ### `README.md`
 
-This is the consolidated repository and prompt-pack overview. Update it when:
+This is a quick start for a new user: setup, how to start the agent team, how to run the phase prompts, and where to find the rest. Keep it short. Leave phase rules, policies, skill lists, and rationale in the prompts, `team/README.md`, `guidelines/`, and this file, and link to them. Update it when:
 
-- prompt filenames change,
-- phase count changes,
-- the default planning artifact policy changes,
-- the canonical skill inventory changes,
-- the high-level design decisions change.
+- prompt filenames or the phase count change,
+- the order of the steps, or what the user runs or decides at a step, changes,
+- the way a user starts the team or a role changes,
+- setup requirements or the repository layout change.
 
 ### `sources/`
 
