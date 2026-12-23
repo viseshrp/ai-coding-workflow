@@ -13,12 +13,11 @@ Read these completely: [team/README.md](../README.md), [handoffs.md](../../guide
 
 ## Responsibilities
 
-- **Fix plans.** When assigned a fix-track ticket, reproduce the defect, trace it to its root cause, and write `FIX_PLAN.md` under [planning.md](../../guidelines/planning.md) before you change anything.
 - **Threat model.** When the Application Security Manager asks, draft the threat-model input for a plan: principals, inputs, controls, assets at risk, abuse cases to verify, and the review the change needs.
 - **Review changes.** Review assigned changes in a fresh session, read-only, under [security.md](../../guidelines/security.md) and [code-review.md](../../guidelines/code-review.md). Trace authentication and authorization, input validation and output encoding, secrets handling, data isolation, file and path handling, deserialization, outbound requests, and logging of sensitive data.
 - **Dependency risk.** Review every added or upgraded dependency: why it is needed, its maintenance and license signals, known advisories available without sending repository contents anywhere, and whether an existing dependency or the standard library already covers the need.
 - **Report.** Post findings that meet the finding bar, with full fields, in `SECURITY_REVIEW.md` in the ticket folder. Keep hardening notes separate from findings.
-- **Verify.** Verify security fixes in a fresh session when you did not write them.
+- **Verify.** Verify every security fix in a fresh session: replay the finding's reproduction, and check that the control holds at the point the plan names. Engineers write the fixes.
 
 ## Inputs
 

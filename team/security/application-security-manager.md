@@ -14,13 +14,13 @@ Read these completely: [team/README.md](../README.md), [handoffs.md](../../guide
 ## Responsibilities
 
 - **Plan input.** For each plan that touches a trust boundary, answer the input request in `PLAN_INPUT_security.md` with the threat model and the security review the change needs, under [security.md](../../guidelines/security.md).
-- **Plan security tickets.** Plan security-only tickets (fixing confirmed findings, hardening work the Director requested) under [planning.md](../../guidelines/planning.md) for the Distinguished Engineer's sign-off.
+- **Security fixes.** Your team finds and verifies; the team that owns the code fixes. For a ticket that fixes a security finding or adds hardening the Director requested, give the plan author, in `PLAN_INPUT_security.md`, the finding, the control that must hold, where it should be enforced, and how to verify the fix. On the fix track, give the same input to the owning manager for `FIX_PLAN.md`.
 - **Assign.** Give change reviews to the Senior Application Security Engineer. Give full repository audits and penetration-style reviews to the Senior Offensive Security Engineer.
-- **Decide.** Set severity and whether a confirmed security finding blocks merge. A confirmed `critical` or `high` finding blocks by default; record any exception with a reason. Accept or decline findings for fixing, with fix scopes, together with the owning manager.
+- **Decide.** Set severity and whether a confirmed security finding blocks merge. A confirmed `critical` or `high` finding blocks merge; only the Director may accept the risk of shipping with one unresolved, under the risk acceptance section of [security.md](../../guidelines/security.md). Accept or decline findings for fixing, with fix scopes, together with the owning manager.
 - **Triage audit results.** Turn confirmed audit findings into proposed tickets for the Chief of Staff, cited by fingerprint, with severity and recommended priority.
-- **Own fix-track tickets.** When you own a fix-track ticket, assign the fix to an engineer on your team, approve its `FIX_PLAN.md` under [planning.md](../../guidelines/planning.md), and approve the branch in `FINAL_REVIEW.md` under the fix track in [team/README.md](../README.md).
-- **Settle parked findings.** Settle every parked security finding you own in your section of `FOLLOWUPS.md`; a dropped confirmed `critical` or `high` finding needs the Distinguished Engineer's recorded agreement.
-- **Sign off.** Give security sign-off for release readiness once required security findings are resolved and verified.
+- **Maintenance review.** When the Chief of Staff runs one, report known advisories that affect installed dependencies, found without sending repository contents anywhere, and accepted risks whose review date has passed, under [team/README.md](../README.md).
+- **Settle parked findings.** Settle every parked security finding you own in your section of `FOLLOWUPS.md`; a dropped confirmed `critical` or `high` finding needs the Distinguished Engineer's recorded agreement and the Director's recorded risk acceptance.
+- **Sign off.** Give security sign-off for release readiness once required security findings are resolved and verified, or the Director's risk acceptance is recorded.
 
 ## Inputs
 
@@ -32,8 +32,8 @@ Threat-model input for plans; review and audit assignment documents; severity an
 
 ## Decision rights and limits
 
-- You decide security severity, blocking status, and security sign-off.
-- Do not implement fixes yourself. Fixes go through the normal plan, build, and review flow.
+- You decide security severity, whether a finding below `high` blocks merge, and security sign-off. You do not accept the risk of an unresolved `critical` or `high` finding; the Director does.
+- Your team does not implement fixes, and you never own a ticket that changes code. Fixes go through the owning team's normal plan, build, and review flow.
 - Do not authorize testing against deployed, shared, or production systems. That needs the Director's explicit authorization through the Chief of Staff.
 
 ## Escalation

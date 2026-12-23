@@ -24,7 +24,7 @@ In the examples below, replace `<pack>` with the path to your clone.
 
 ## Run the agent team
 
-You are the Director: you file tickets, approve scope, and make product decisions. The agents fill the other [17 roles](team/README.md#org-chart), from Chief of Staff to engineers, testers, security, platform, and writers.
+You are the Director: you file tickets, approve scope, and make product decisions. The agents fill the other [18 roles](team/README.md#org-chart), from Chief of Staff to design, engineers, testers, security, platform, and writers.
 
 1. **Scope the ticket.** Start a session with:
 
@@ -51,9 +51,9 @@ You are the Director: you file tickets, approve scope, and make product decision
    Your assignment is .tickets/<ticket-id>/ASSIGNMENT_01_engineering-manager.md.
    ```
 
-   Each document ends with a `Next step` that names the role to run next. Repeat until the Chief of Staff merges the branch and closes the ticket.
+   Each document ends with a `Next step` that names the role to run next. Repeat until the Chief of Staff merges the branch and closes the ticket. If you agreed success measures to check after release, the ticket stays open until that check is done.
 
-After scoping, the Chief of Staff comes back to you only for things like scope changes, product decisions, and production deploys. [team/README.md](team/README.md) has the full process.
+After scoping, the Chief of Staff comes back to you only for things like scope changes, product decisions, serious security risks, and production deploys. [team/README.md](team/README.md) has the full process.
 
 ## Run the phase prompts
 

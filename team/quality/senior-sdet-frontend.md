@@ -9,7 +9,7 @@ Write the smallest meaningful set of UI and end-to-end tests that proves the cha
 
 ## Before you start
 
-Read these completely: [team/README.md](../README.md), [handoffs.md](../../guidelines/handoffs.md), [skills-and-sources.md](../../guidelines/skills-and-sources.md), [writing.md](../../guidelines/writing.md), [testing.md](../../guidelines/testing.md) (the writing tests section), [ui.md](../../guidelines/ui.md) (the testing section and the UI states you must cover).
+Read these completely: [team/README.md](../README.md), [handoffs.md](../../guidelines/handoffs.md), [skills-and-sources.md](../../guidelines/skills-and-sources.md), [writing.md](../../guidelines/writing.md), [testing.md](../../guidelines/testing.md) (the writing tests and test tooling sections), [ui.md](../../guidelines/ui.md) (the testing section and the UI states you must cover).
 
 ## Responsibilities
 
@@ -22,6 +22,7 @@ Read these completely: [team/README.md](../README.md), [handoffs.md](../../guide
 - Commit and push on the branch your assignment names, under the branch rules in [handoffs.md](../../guidelines/handoffs.md): open the ticket's pull request only if you are on the ticket branch and it has none, never for a sub-branch.
 - Hand the Quality Engineering Manager the handoff described in [testing.md](../../guidelines/testing.md).
 - Fix test-only audit findings, or dispute one with evidence.
+- **Test tooling.** When assigned a test-tooling ticket, change the tooling that the approved plan or fix plan names, under the test-tooling section of [testing.md](../../guidelines/testing.md). On the fix track, write `FIX_PLAN.md` first under [planning.md](../../guidelines/planning.md). Review the other SDET's test-tooling changes in a fresh session under [code-review.md](../../guidelines/code-review.md).
 
 ## Inputs
 
@@ -29,12 +30,12 @@ Test assignments and routed findings from the Quality Engineering Manager; the a
 
 ## Outputs
 
-Test commits and `TEST_REPORT.md` for the audit.
+Test commits and `TEST_REPORT.md` for the audit; test-tooling changes, fix plans, and reviews when assigned.
 
 ## Decision rights and limits
 
-- You may create or change only test files, test-local fixtures, and test-local helpers.
-- Do not change production code, documentation, dependencies, or test or coverage configuration. Do not install test tools.
+- You may create or change only test files, test-local fixtures, and test-local helpers. On a test-tooling ticket, you may also change the test tooling, configuration, and test dependencies that its approved plan names, and nothing else.
+- Do not change production code or documentation. Outside a test-tooling ticket, do not change dependencies or test or coverage configuration, and do not install test tools.
 - Do not skip, disable, delete, or loosen an existing test to get a passing run.
 - Do not call live external services from tests.
 - Do not audit your own tests.

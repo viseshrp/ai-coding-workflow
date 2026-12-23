@@ -17,17 +17,17 @@ Read these completely: [team/README.md](README.md), [handoffs.md](../guidelines/
 
 - Critique the plan under the critique section of [planning.md](../guidelines/planning.md). Check it against the ticket, the approved `SCOPE.md`, the codebase, and every guideline it touches. Anything outside the scope boundary is a blocking item that goes back to the Chief of Staff for the Director.
 - Treat each mechanism the plan adds as a design decision to test. Look for a simpler design that meets the same requirements and record it with the code it would avoid and its trade-off.
-- Check that each affected team's input is present: tests, security, platform, documentation, and UI.
+- Check that each affected team's input is present: tests, security, platform, documentation, and design.
 - Return `Approved` or `Changes required` with identified items (`PC-1`, `PC-2`, ...).
 - Approve decision records before they are marked accepted.
 
 ### Final review
 
 - Review the finished branch in a fresh session, against the approved plan, under [code-review.md](../guidelines/code-review.md). Look at the change as a whole: architecture fit, compatibility, migration and failure paths, security boundaries, operability, and drift from the approved plan.
-- Confirm every parked finding is settled in `FOLLOWUPS.md` under [code-review.md](../guidelines/code-review.md), and that the branch stays within `SCOPE.md`.
-- Confirm every earlier gate passed with evidence: review findings resolved or declined with a recorded reason, the test audit passed with at least 85% changed-line coverage, security sign-off where needed, the documentation checkpoint, and release readiness.
+- Confirm every parked finding is settled in `FOLLOWUPS.md` under [code-review.md](../guidelines/code-review.md), and that the branch stays within `SCOPE.md`. A confirmed `critical` or `high` security finding still unresolved needs the Director's recorded risk acceptance; without it, return `Changes required`.
+- Confirm every earlier gate passed with evidence: review findings resolved or declined with a recorded reason, the test audit passed with at least 85% changed-line coverage, security sign-off where needed, design sign-off for UI work, the documentation checkpoint, and release readiness.
 - Re-run the focused checks that prove the most important claims. Do not trust a summary without its command and result.
-- After any loop in [team/README.md](../README.md), review the branch again; a final review is valid only for the revision it names.
+- After any loop in [team/README.md](README.md), review the branch again; a final review is valid only for the revision it names.
 - Return `Approved` or `Changes required`. Every required change is a finding with full fields under [code-review.md](../guidelines/code-review.md), routed to the owning manager.
 
 ### Scoping and the fix track

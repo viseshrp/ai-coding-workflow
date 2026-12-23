@@ -46,8 +46,9 @@ Read [skills-and-sources.md](skills-and-sources.md) for how to fetch these skill
 Before a change ships, the Platform Engineering Manager confirms, with evidence:
 
 - Code quality: all gates pass, the change is reviewed and signed off, no debugging statements or unresolved launch-blocking TODOs remain, and expected failure modes are handled.
-- Security: no secrets in code or history, the dependency audit shows no unresolved critical or high vulnerabilities, and the Application Security team has signed off on changed trust boundaries.
-- Performance: no unmeasured regression claims; measured regressions have an owner and a decision.
+- Security: no secrets in code or history, the dependency audit shows no unresolved critical or high vulnerabilities, and the Application Security team has signed off on changed trust boundaries and security fixes. An unresolved confirmed `critical` or `high` finding has the Director's recorded risk acceptance under [security.md](security.md).
+- Performance: any load or performance target in the approved plan was met in a load test under [testing.md](testing.md); no unmeasured regression claims; measured regressions have an owner and a decision.
+- Design, for user-facing UI: design sign-off in `DESIGN_REVIEW.md` is `Approved`.
 - Accessibility, for user-facing UI: the checks in [ui.md](ui.md) passed or are recorded as pending with a decision.
 - Infrastructure: environment variables and configuration are in place, migrations are ready with a verified rollback, health checks respond, and logging and error reporting are configured.
 - Documentation: the documentation checkpoint passed.
@@ -60,6 +61,7 @@ Before a change ships, the Platform Engineering Manager confirms, with evidence:
 - At each step, compare error rate, latency, client errors, and business metrics with the baseline, using the service's thresholds. Advance, hold, or roll back on evidence, not on schedule.
 - Roll back without debate when the rollback triggers fire: a large error-rate or latency increase, a spike in user reports, data integrity issues, or a security vulnerability. Rolling back is the expected response, not a failure.
 - In the first hour after a deploy, confirm health checks, error rates, latency, the critical user flow, log flow, and that rollback is ready.
+- After release, the outcome check in [team/README.md](../team/README.md) measures the ticket's success measures on the date `SCOPE.md` names. Do not count the first-hour check as that evidence.
 - Every feature flag has an owner and a removal date. Remove the flag and the dead path after full rollout.
 
 ## Observability

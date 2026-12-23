@@ -32,9 +32,9 @@ Updated at: <ISO 8601 date and time with offset>
 
 <Priority and any date>
 
-## Success measures
+## Success measures and outcome check
 
-<How the Director will judge the result>
+<Per measure: baseline, target, authorized read-only source, and date to check. Or Outcome check: Not needed, with the reason>
 
 ## Launch and deploy expectations
 

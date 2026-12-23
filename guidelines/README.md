@@ -12,9 +12,9 @@ The rules are copied from the phase prompts in [`prompts/`](../prompts/). The ph
 | [engineering.md](engineering.md) | Scope, performance, dependencies, public APIs, code quality, simplicity and reuse, types, Python, comments, cross-platform rules, Git and verification | Engineering Contract in `01` (downstream copy) |
 | [planning.md](planning.md) | Clarifying a ticket, writing the plan, plan critique, revision, and sign-off | `01`, `02`, `03` |
 | [code-review.md](code-review.md) | Review dimensions, independent verification, incident diagnostics, finding format, statuses, findings approval, fixes, fix verification, attempt limit, refresh | `04`, `05`, `06` |
-| [testing.md](testing.md) | Writing the minimum meaningful test set, and auditing tests | `09`, `10` |
-| [security.md](security.md) | Secure review, security audit execution safety, finding bar | `04`, `13` |
-| [ui.md](ui.md) | UI work activation, UI skills, frontend design gate, UI skill limits, prototypes | `UI work only` in `01`, `04`; `12` |
+| [testing.md](testing.md) | Writing the minimum meaningful test set, test tooling, load tests, and auditing tests | `09`, `10`; the test tooling and load test sections are the team's own |
+| [security.md](security.md) | Secure review, who fixes security findings, risk acceptance, security audit execution safety, finding bar | `04`, `13`; the fixing and risk acceptance sections are the team's own |
+| [ui.md](ui.md) | UI work activation, UI skills, frontend design gate, UI skill limits, design review, prototypes | `UI work only` in `01`, `04`; `12`; the design review section is the team's own |
 | [documentation.md](documentation.md) | Comments, durable documentation, documentation checkpoint, decision records | Engineering Contract in `01`; `documentation-and-adrs` skill |
 | [platform-and-release.md](platform-and-release.md) | CI quality gates, release readiness, rollout and rollback, observability, versioning | Git and verification and incident rules in `01`; `ci-cd-and-automation`, `shipping-and-launch`, `observability-and-instrumentation`, `git-workflow-and-versioning` skills |
 

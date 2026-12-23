@@ -32,6 +32,14 @@ Updated at: <ISO 8601 date and time with offset>
 
 <Each decision, who made it, the date, and the document that records it>
 
+## Risk acceptances
+
+<Each finding identifier, Accepted by the Director on <date> or Not accepted, the reason, and the review date. Or None.>
+
+## Outcome check
+
+<Per measure: Met, Not met, or Not measured, with the evidence document. Or Not needed>
+
 ## Status
 
 <Current stage, owner, and blocker, if any>

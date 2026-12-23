@@ -20,6 +20,10 @@ Updated at: <ISO 8601 date and time with offset>
 
 <Evidence, or unmeasured>
 
+## Design
+
+<Design sign-off for user-facing UI, or Not applicable>
+
 ## Accessibility
 
 <Evidence for user-facing UI, or Not applicable>

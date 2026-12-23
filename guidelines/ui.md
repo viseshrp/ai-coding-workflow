@@ -2,7 +2,7 @@
 
 These rules apply only when a ticket includes UI behavior, layout, presentation, or interaction. A backend service having UI consumers does not by itself make it UI work. For backend-only work, skip this whole guideline and its skill downloads, questions, checks, and reporting.
 
-The Senior Software Engineer, Frontend; the frontend SDET; and the frontend technical writer read this guideline. Planners and reviewers read it whenever a ticket includes UI work.
+The Senior Product Designer; the Senior Software Engineer, Frontend; the frontend SDET; and the frontend technical writer read this guideline. The Senior Product Designer owns the design decisions a plan needs, builds prototypes, and reviews the built result. Planners and reviewers read it whenever a ticket includes UI work.
 
 ## Activation and reading
 
@@ -69,12 +69,24 @@ For ineligible UI work, skip this skill and record `Frontend design: Not applica
 ## When reviewing
 
 - Inspect the changed UI and relevant existing behavior against approved requirements or, when no plan exists, repository contracts and the branch diff.
-- Do not create fixtures, toggles, prototypes, or a separate UI report, and do not change production code or tests. Record UI evidence, pending browser or device checks, and documentation results inside the review.
+- Do not create fixtures, toggles, prototypes, or a separate UI report, and do not change production code or tests. Record UI evidence, pending browser or device checks, and documentation results inside the review. The Senior Product Designer's `DESIGN_REVIEW.md`, described below, is the only separate UI document.
 - Treat unsupported aesthetic preferences as optional suggestions, never as blocking or non-blocking findings that require fixes.
 - For an eligible surface, establish the baseline from the locked `Frontend Design Contract`. If none exists, use the ticket, repository contracts, existing brand and design system, and branch evidence; do not invent a contract or block review merely because it is absent.
 - Inspect the rendered UI at representative desktop and mobile viewports with existing tooling when available. Record the baseline, viewports, tooling, responsive and accessibility evidence, protected SEO, routes, forms, and analytics behavior, objective failures, and pending checks. Require measured evidence for performance regressions; keep uncontracted aesthetic alternatives as suggestions.
 - Check applicable data and state cases, container widths, zoom, keyboard and focus, touch access, reduced motion, and mobile-web behavior.
 - Review changed motion for purpose, frequency, interruption, exit, token reuse, and supported accessibility behavior. Reproduce material issues with existing tooling; cite the location, triggering case, expected behavior, and evidence. Treat unsupported aesthetic preferences as suggestions, not defects.
+
+## Design review
+
+The Senior Product Designer reviews the built UI in the review stage, in a fresh session, read-only. The rules under When reviewing apply, and [code-review.md](code-review.md) governs findings, statuses, and fix scopes.
+
+- Compare the rendered UI with the approved plan's design decisions, any `Frontend Design Contract`, and the selected prototype. Walk each changed flow as a user would, including its loading, error, empty, and permission states.
+- On the fix track, compare the result with the expected behavior in `FIX_PLAN.md` and the surrounding UI.
+- Report a finding only for a difference from an approved decision, an accessibility failure, or a break in existing product behavior, with the viewport, steps, and evidence. When the approved design itself proves wrong in use, report it as a plan conflict to the Chief of Staff, not as a build defect.
+- Do not review code quality; the peer reviewer does.
+- When the UI cannot be rendered, record the checks as pending and withhold design sign-off. Do not sign off from code or static images alone.
+
+Write `DESIGN_REVIEW.md` in the ticket folder with these sections: `Revision and Environment`, `Design Baseline`, `Flows and States Checked`, `Findings`, `Suggestions`, `Pending Checks`, `Design Sign-off` (`Approved`, `Changes required`, or `Pending`), and `Next step`. Update it in place after fixes.
 
 ## When testing
 
@@ -83,7 +95,7 @@ For ineligible UI work, skip this skill and record `Frontend design: Not applica
 
 ## Prototypes
 
-Build a prototype only when the Engineering Manager assigns one before planning, to explore distinct UI directions in an isolated preview so a choice can be made before the plan locks.
+The Senior Product Designer builds a prototype only when the Chief of Staff assigns one before planning, to explore distinct UI directions in an isolated preview so a choice can be made before the plan locks.
 
 ### Scope and isolation
 
@@ -120,7 +132,7 @@ Build a prototype only when the Engineering Manager assigns one before planning,
 6. Present the variants with their tradeoffs and a working preview URL or file path, and wait for the choice or a revision request. Keep the prototype available while selection is pending; do not promote or delete it automatically. If another round is requested, revise only the owned preview files and update the comparison and verification evidence.
 7. After selection, record the exact choice and any constraints, and hand the record and the selected prototype path to the plan author. Do not write the plan, change an approved plan, or implement the selected design in production. Plan production integration and later cleanup explicitly; remove only this prototype's files when cleanup is authorized.
 
-The person who requested the prototype chooses. For a product or user-facing choice, the Chief of Staff takes the variants to the Director.
+The Director chooses. The Chief of Staff takes the variants to the Director, with the designer's recommendation, and records the choice in `SCOPE.md`.
 
 ### The prototype record
 

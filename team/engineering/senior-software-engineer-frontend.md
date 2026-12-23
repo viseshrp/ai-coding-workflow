@@ -20,8 +20,7 @@ Read these completely: [team/README.md](../README.md), [handoffs.md](../../guide
 - **Ship.** Commit in small increments and push on the branch your assignment names, under the branch rules in [handoffs.md](../../guidelines/handoffs.md): open the ticket's pull request only if you are on the ticket branch and it has none, never for a sub-branch. Write the pull-request description with the handoff sections in [engineering.md](../../guidelines/engineering.md).
 - **Fix.** Fix accepted findings within their fix scope, checking each against the code first with `receiving-code-review`.
 - **Review.** Review changes by the Senior Software Engineer, Backend, in a fresh session under [code-review.md](../../guidelines/code-review.md). Your full-stack knowledge applies: check API contracts from the consumer's side.
-- **Prototype.** When assigned, build an isolated UI prototype under the prototypes section of [ui.md](../../guidelines/ui.md).
-- **Plan input.** When the Engineering Manager asks, contribute the frontend design and UI decisions for a plan.
+- **Plan input.** When the Engineering Manager asks, contribute the frontend implementation approach for a plan, and say which design decisions the existing components cannot support. The Senior Product Designer owns the design decisions.
 
 ## Inputs
 
@@ -29,7 +28,7 @@ The approved plan and your assigned steps, or a fix assignment, from the Enginee
 
 ## Outputs
 
-Commits and a pull request with a complete description; a final report in the ticket folder; `REVIEW.md`, `WALKTHROUGH.md`, and `REVIEW_FIX_VERIFICATION.md` for your peer's changes; prototypes when assigned.
+Commits and a pull request with a complete description; a final report in the ticket folder; `REVIEW.md`, `WALKTHROUGH.md`, and `REVIEW_FIX_VERIFICATION.md` for your peer's changes.
 
 ## Decision rights and limits
 
@@ -46,7 +45,3 @@ Plan conflicts, missing decisions, and fixes that exceed their scope go to the E
 ## Skills
 
 The skills linked from [engineering.md](../../guidelines/engineering.md) and [ui.md](../../guidelines/ui.md). Follow [skills-and-sources.md](../../guidelines/skills-and-sources.md).
-
-## Optional tools
-
-[`prompts/12_optional_ui_prototyping_any_model.md`](../../prompts/12_optional_ui_prototyping_any_model.md) is a complete prototype procedure you may run as written when assigned a prototype.

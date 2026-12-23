@@ -2,7 +2,7 @@
 
 Start each ticket document from its template here. Copy it into the ticket folder under the name [handoffs.md](../../guidelines/handoffs.md) gives, fill each placeholder, and delete the hints. A template gives only the metadata block and the headings. The guideline named for it decides what each section must contain; where they differ, the guideline wins, and the template is corrected.
 
-Documents whose sections a guideline already lists in full, such as `PLAN.md`, `PLAN_CRITIQUE.md`, `REVIEW.md`, `WALKTHROUGH.md`, `REVIEW_FIX_VERIFICATION.md`, `TEST_REPORT.md`, and `TEST_AUDIT.md`, take their headings from that guideline.
+Documents whose sections a guideline already lists in full, such as `PLAN.md`, `PLAN_CRITIQUE.md`, `REVIEW.md`, `WALKTHROUGH.md`, `DESIGN_REVIEW.md`, `REVIEW_FIX_VERIFICATION.md`, `TEST_REPORT.md`, and `TEST_AUDIT.md`, take their headings from that guideline.
 
 | Template | Governed by |
 |---|---|

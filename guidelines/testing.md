@@ -1,6 +1,6 @@
 # Testing
 
-These rules cover writing tests and auditing them. The SDETs write tests. The Quality Engineering Manager audits them. Whoever wrote a test never audits it, and whoever wrote the production code does not write its new tests.
+These rules cover writing tests and auditing them. The SDETs write tests. The Quality Engineering Manager audits them. The Quality Engineering team also owns test tooling and load tests. Whoever wrote a test never audits it, and whoever wrote the production code does not write its new tests.
 
 ## Skills
 
@@ -46,6 +46,7 @@ When auditing, these also apply:
 - Treat product requirements, the approved plan, and public contracts as the acceptance baseline. Inspect actual code to identify paths and implementation behavior, not to redefine expected results. Stop on an unresolved conflict rather than choosing whichever makes a test pass.
 - Do not change production code, public APIs, documentation, dependency files, build files, test configuration, or coverage configuration.
 - Do not add or upgrade a dependency, plugin, or test framework.
+- The only exception to these three rules is a test-tooling ticket, under Test tooling below.
 - Do not retain, stage, or commit coverage output.
 - Preserve backwards compatibility. Do not make assumptions to force a test to pass.
 
@@ -160,6 +161,28 @@ When tests pass but a real API check fails, investigate the disagreement against
 
 Write `TEST_REPORT.md` in the ticket folder for the Quality Engineering Manager, with: the behaviors covered and why each test is necessary, each test's acceptance criterion and source, the exact commands and outputs, measured coverage and its scope, the disposition of every finding routed to tests, the documentation-checkpoint status, and any requirement you disputed with evidence.
 
+## Test tooling
+
+Test tooling is the test framework and its configuration, shared fixtures and helpers, coverage tooling, and the load-test setup. It changes only on its own ticket, or in a step that the approved plan assigns to an SDET, never as a side effect of writing tests. CI configuration belongs to the Platform Engineering team.
+
+- Follow [engineering.md](engineering.md) for the change, including dependency approval, documentation grounding, and cross-platform rules. A new or upgraded dependency takes the full track.
+- Change only the tooling the approved plan or fix plan names. Do not change production code to suit the tooling.
+- Do not lower a coverage threshold, widen an exclusion, or drop, skip, or loosen a test. Show that the same tests are collected and run before and after the change, and explain every difference.
+- For a flaky test, find the cause: shared state, ordering, timing, or a real race in the product. A production cause is an engineering finding, not a test fix. Do not add a retry, a sleep, or a skip.
+- Prove a flaky-test fix with the failure reproduced before the change and repeated passing runs after it, under the same conditions, with the commands and run counts. That evidence replaces a new regression test on the fix track.
+- The other SDET reviews the change under [code-review.md](code-review.md). The Quality Engineering Manager then audits it.
+
+## Load and performance tests
+
+Write a load or performance test only when `SCOPE.md` or the approved plan sets a target for it. The Senior SDET, Backend, writes and runs it.
+
+- Take the scenario, load, and pass threshold from the approved plan, before the run. Do not derive the target from the result.
+- Use the repository's existing load-test tooling. When there is none, adding it is test-tooling work that the plan must include.
+- Run it only against a local or test environment the plan authorizes. Never run load against production, a shared environment, or a third-party service.
+- Keep load tests out of the default test run, so that the regular suite stays fast and deterministic.
+- Record in `TEST_REPORT.md` the revision, environment, data size, load, command, latency percentiles, error rate, and throughput, and the baseline measured the same way when the claim is an improvement. A target that could not be measured is `unmeasured` and stays pending.
+- A missed target is a production finding for the owning manager.
+
 ## Auditing tests
 
 The audit is read-only. The auditor may write only the audit report, `TEST_AUDIT.md` in the ticket folder. Do not edit code, tests, documentation, configuration, dependencies, Git state, or pull-request state.
@@ -174,11 +197,12 @@ The audit is read-only. The auditor may write only the audit report, `TEST_AUDIT
 - Expected values, mocks, fakes, fixtures, and snapshots must not implement or precompute the behavior under test.
 - Tests must remain deterministic, isolated, readable, and independent of execution order.
 - A property-based test must state a property derived from a requirement or public contract, generate inputs that reach the changed behavior, reproduce a failure deterministically, and not recompute the expected value with the production logic. A differential test must compare through public entry points against a previous or reference implementation that does not share the changed code, and each excluded difference or normalization must trace to an approved change or to a detail the contract declares irrelevant. Do not require either form where example tests already prove the contract.
-- The test diff must not weaken verification. Flag an existing test or assertion that the test diff skipped, disabled, deleted, or loosened to get a passing run, an added retry or sleep, and any change to test, coverage, lint, or CI configuration. A change is supported when a cited requirement or accepted finding explicitly replaces the asserted behavior, or when it removes or consolidates a test whose contract retained coverage still proves. Record an unsupported one as a Blocking Issue.
+- The test diff must not weaken verification. Flag an existing test or assertion that the test diff skipped, disabled, deleted, or loosened to get a passing run, an added retry or sleep, and any change to test, coverage, lint, or CI configuration. A change is supported when the approved plan or fix plan of a test-tooling ticket names it and it meets the Test tooling section, when a cited requirement or accepted finding explicitly replaces the asserted behavior, or when it removes or consolidates a test whose contract retained coverage still proves. Record an unsupported one as a Blocking Issue.
 - Assertions must prove the named scenario through the exercised path, including negative controls.
 - Tests must not exist only to preserve production exports, flags, wrappers, reset hooks, or dead paths that no production caller needs.
 - The measured coverage claim must match the command and scope actually reported. Broader file or package coverage is not changed-line coverage.
 - At least 85% coverage for new or changed lines remains required. Do not weaken configuration or add coverage-only proof.
+- When the approved plan sets a load or performance target, the load-test evidence must meet the Load and performance tests section and apply to the current revision.
 
 ### Finding classes
 

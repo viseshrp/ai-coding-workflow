@@ -53,6 +53,21 @@ When a ticket changes a trust boundary, contribute to the plan: the principals i
 - Ground a claim that depends on a third-party library, framework, or platform in the documentation of the installed or pinned version. When that behavior is decisive and cannot be established from source, local checks, or that documentation, use `needs_validation`.
 - Only a record that a fresh, independent verifier has checked counts as confirmed. Severity cannot exceed demonstrated impact. A clean review may confirm nothing; say so and state the coverage limits without inventing low-severity findings.
 
+## Fixing security findings
+
+- The team that owns the code fixes it: Engineering for application code, Platform Engineering for CI, build, infrastructure, and deployment code. Application Security never implements a fix, so whoever verifies a fix did not write it.
+- Application Security gives the fix's plan the finding, the control that must hold, where to enforce it, and how to verify it.
+- The Senior Application Security Engineer reviews the fix and verifies it by replaying the finding's reproduction under Execution safety below.
+
+## Risk acceptance
+
+Only the Director may accept the risk of shipping with a confirmed `critical` or `high` security finding unresolved. No manager's decline, scope decision, or parked-finding settlement replaces that decision.
+
+- The Application Security Manager writes the request in its section of `FOLLOWUPS.md`, in plain language: the finding identifier, who could do what to whom, the evidence, any control that limits the harm, what fixing it now would cost, a recommendation, and a date to review the risk again.
+- The Chief of Staff takes it to the Director and records the answer in `TICKET.md`: `Accepted by the Director on <date>`, with the finding identifier, reason, and review date, or `Not accepted`.
+- Until the Director accepts it, the finding blocks merge. If the Director does not accept it, the finding returns to the fix loop.
+- An acceptance covers only the named finding, in the state described. A follow-up ticket for the fix is proposed in the same settlement. Never reproduce a secret or a working exploit in the request.
+
 ## Execution safety
 
 These rules apply to any review or audit that runs target code.
@@ -117,4 +132,4 @@ Select `CLIENT-SIDE.md`, and the webview parts of `DESKTOP-MOBILE-AND-LOCAL-IPC.
 ## Limits
 
 - Security findings are evidence for a decision. They do not authorize anyone to implement a fix outside the normal plan and review flow.
-- Severities (`critical`, `high`, `medium`, `low`, `informational`) and verdicts (`confirmed`, `needs_validation`, `rejected`) describe security impact. Whether a finding blocks merge follows [code-review.md](code-review.md): a confirmed `critical` or `high` finding is blocking by default unless the Application Security Manager records otherwise with a reason.
+- Severities (`critical`, `high`, `medium`, `low`, `informational`) and verdicts (`confirmed`, `needs_validation`, `rejected`) describe security impact. Whether a finding blocks merge follows [code-review.md](code-review.md): a confirmed `critical` or `high` finding is blocking unless the Director accepts its risk under Risk acceptance above.

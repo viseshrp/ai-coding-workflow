@@ -1,6 +1,6 @@
 # Code Review
 
-These rules cover reviewing a change: peer review by a senior software engineer, security review, manager review, and the final review: the Distinguished Engineer's on the full track, the owning manager's on the fix track. They also cover how findings are recorded, approved, fixed, and verified, and how the review is refreshed after fixes.
+These rules cover reviewing a change: peer review by a senior software engineer, security review, design review, manager review, and the final review: the Distinguished Engineer's on the full track, the owning manager's on the fix track. They also cover how findings are recorded, approved, fixed, and verified, and how the review is refreshed after fixes.
 
 ## Skills
 
@@ -172,7 +172,7 @@ Never repost the same finding. Match against existing findings by failure patter
 
 ## Review report
 
-Write the review as `REVIEW.md` in the ticket folder under [handoffs.md](handoffs.md); a security reviewer writes `SECURITY_REVIEW.md`. Use these sections:
+Write the review as `REVIEW.md` in the ticket folder under [handoffs.md](handoffs.md); a security reviewer writes `SECURITY_REVIEW.md`, and the Senior Product Designer writes `DESIGN_REVIEW.md` with the sections [ui.md](ui.md) gives. Use these sections:
 
 - `Verdict`: whether every valid blocking and non-blocking finding is resolved, kept at `No` while any valid finding is deferred, declined, or unresolved; and, separately, whether the change is ready for the next stage, without implying final completion or that `Deferred to tests` work is complete. A `Declined` or `Deferred to manager` finding does not block that readiness; list its identifier. After the findings approval gate, state the next step: fixes when an approved finding is `Open` or `Partially Resolved`; otherwise the refresh below.
 - `Review Basis`: the first comparison against `main`; exact base and head revisions; the previous reviewed or verified state and the current reviewed revision; any uncommitted changes included, with enough evidence to identify the reviewed working-tree state later, since a commit SHA alone does not identify uncommitted content; the scope of this review; the repository evidence inspected and every plan or earlier review that was available, or a statement that the review was performed standalone from the branch diff and repository evidence; the architecture and high-impact changes that warranted deeper scrutiny, their affected consumers and failure consequences, and the additional evidence gathered or still required; and the checklist items matched.
@@ -237,7 +237,7 @@ The engineer who fixes findings follows [engineering.md](engineering.md), plus t
 
 ## Verifying fixes
 
-A different engineer from the one who fixed the findings verifies them in a fresh session, read-only. Do not assume a finding is fixed because the fixer said so; check the actual code and diff.
+A different engineer from the one who fixed the findings verifies them in a fresh session, read-only. Do not assume a finding is fixed because the fixer said so; check the actual code and diff. The Senior Application Security Engineer verifies fixes to security findings, and the Senior Product Designer verifies fixes to design findings in the rendered UI, each in its own section of `REVIEW_FIX_VERIFICATION.md`.
 
 - Verify every finding approved for fixes, check each fix against its approved fix scope, confirm that test-only findings remain `Deferred to tests`, and confirm that `Declined` and `Deferred to manager` findings stay out of the fix loop. Treat every approved finding, blocking or not, as required. Carry `Declined` and `Deferred to manager` findings forward unchanged, without adding to their fix attempts.
 - Use the last independently reviewed or verified state as the baseline, including previously reviewed uncommitted changes. Review only later changes and the paths they affect, including newly affected integration paths when `main`, requirements, or contracts changed; do not repeat the full branch review. Reuse completed verification only when the relevant behavior, contracts, dependencies, configuration, and environment are unchanged. Record the baseline state and where it was recorded, exact base and head revisions, the comparison, and enough evidence to identify included uncommitted content. If the baseline cannot be recovered, verify identifiable new changes and keep the remaining scope pending.
@@ -285,7 +285,7 @@ When the fix loop is done, the reviewer refreshes the review and the change walk
 A parked finding is a review finding marked `Declined` or `Deferred to manager`, or a test-audit finding marked `Declined`. Parked findings leave the fix loop, but none is left open when the ticket closes. Before the final review, each owning manager settles every parked finding it owns in its own section of `FOLLOWUPS.md`, under [handoffs.md](handoffs.md):
 
 - **Follow-up ticket proposed:** the finding identifier, a one-line title, the defect and its impact, the evidence (file and line), what the correction needs, whether it would need the full track, and a recommended priority. The Chief of Staff triages it and brings it to the Director for scoping like any new ticket.
-- **Dropped:** the finding identifier and the reason, such as accepted risk with its bound, superseded by another ticket (named), or no longer reachable (with evidence). A dropped blocking finding needs the Distinguished Engineer's recorded agreement.
+- **Dropped:** the finding identifier and the reason, such as accepted risk with its bound, superseded by another ticket (named), or no longer reachable (with evidence). A dropped blocking finding needs the Distinguished Engineer's recorded agreement. A confirmed `critical` or `high` security finding also needs the Director's recorded risk acceptance under [security.md](security.md), whether it is dropped or moved to a follow-up ticket.
 
 The owning manager may also propose follow-up tickets for `Pre-existing` defects, out-of-scope occurrences found by a repeated-defect search, and supported simpler designs recorded as suggestions. Write `None.` in your section when you own no parked finding.
 

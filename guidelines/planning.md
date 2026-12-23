@@ -1,6 +1,6 @@
 # Planning
 
-These rules cover scoping a ticket with the Director, clarifying it, writing the plan or fix plan, critiquing the plan, and signing it off. The Chief of Staff uses the scoping and clarification rules. The Engineering Manager writes plans, and the engineer assigned a fix writes its fix plan on the fix track. The Distinguished Engineer critiques and signs off plans; the owning manager approves fix plans. Every other manager contributes the part of the plan their team owns.
+These rules cover scoping a ticket with the Director, clarifying it, writing the plan or fix plan, critiquing the plan, and signing it off. The Chief of Staff uses the scoping and clarification rules. The Engineering Manager writes plans; the Platform, Quality, and Documentation managers write plans for their own team's tickets; and the engineer assigned a fix writes its fix plan on the fix track. The Distinguished Engineer critiques and signs off plans; the owning manager approves fix plans. Every other manager, and the Senior Product Designer for UI work, contributes the part of the plan they own.
 
 ## Skills
 
@@ -25,6 +25,7 @@ The Chief of Staff and the Director set each ticket's high-level plan and scope 
 - Ask the Director only product, user-facing, and scope questions, one at a time, each with your recommended answer, the trade-offs, and what depends on the answer. Follow the question rules under Clarifying a ticket.
 - Keep `SCOPE.md` at the level of outcomes and boundaries. It names the high-level approach, not files, functions, or implementation steps; those belong to the plan.
 - When the approach is uncertain, ask the Distinguished Engineer for a short feasibility note before you propose it, and cite it.
+- For UI work, ask the Senior Product Designer for the user flow and design options before you draft the outcome and approach. When the Director needs to choose between directions, assign the designer a prototype under [ui.md](ui.md) and record the choice in `SCOPE.md`.
 - Propose the track with the evidence for it. Propose the fix track only when the code shows the ticket meets every fix-track condition in [team/README.md](../team/README.md); otherwise propose the full track.
 
 `SCOPE.md` contains:
@@ -36,7 +37,7 @@ The Chief of Staff and the Director set each ticket's high-level plan and scope 
 5. Scope boundary: what is in, what is out, and the user-visible behavior that must not change.
 6. Constraints: compatibility, platforms, dates, dependencies on other tickets, and anything the Director has ruled out.
 7. Priority and timing.
-8. Success measures: how the Director will judge the result.
+8. Success measures and outcome check: how the Director will judge the result. For each measure, give its baseline when known, its target, the read-only source that shows it and authorization to read it, and the date to check it. A fix can use the reported defect no longer occurring. Agree which measures can really be observed; do not add tracking to the change unless the scope includes it. When no check after release is useful, record `Outcome check: Not needed` with the reason.
 9. Launch and deploy expectations: whether the change needs a launch, a staged rollout, or customer communication, and whether the Director pre-approves deploying a fix-track change.
 10. Track: `Full` or `Fix`, with the evidence.
 11. Open questions deferred to planning, each with who answers it.
@@ -197,12 +198,12 @@ Required planning depth: files, classes, functions, methods, variables, constant
    - when no durable documentation change is needed, the evidence-based reason it is `Not applicable`,
    - the owning technical writer, who updates the documentation during the build, on the ticket branch,
    - a reminder that documentation is completed in the same change set, and that the changelog is written only as [documentation.md](documentation.md) allows.
-7. Team inputs. Send an input request to each manager whose area the ticket touches, under [handoffs.md](handoffs.md), and merge each `PLAN_INPUT_<team>.md` reply into this section, citing it. Do not submit the plan for critique while a requested input is missing. The inputs cover:
-   - Quality Engineering: test scope, integration proof, and the 85% changed-line coverage gate,
-   - Application Security: threat model for changed trust boundaries and the security review needed,
+7. Team inputs. Send an input request to each manager whose area the ticket touches, and to the Senior Product Designer when the ticket includes UI work, under [handoffs.md](handoffs.md), and merge each `PLAN_INPUT_<team>.md` reply into this section, citing it. Do not submit the plan for critique while a requested input is missing. The inputs cover:
+   - Quality Engineering: test scope, integration proof, the 85% changed-line coverage gate, and, when the ticket sets a load or performance target, the load-test scenario, target, and authorized environment,
+   - Application Security: threat model for changed trust boundaries and the security review needed; for a security fix, the finding, the control that must hold, where to enforce it, and how to verify it,
    - Platform Engineering: CI, build, deploy, rollout, rollback, and observability needs,
    - Documentation: affected documents and owners,
-   - UI: the decisions [ui.md](ui.md) requires, including a `Frontend Design Contract` for an eligible surface.
+   - Design, from the Senior Product Designer: the decisions [ui.md](ui.md) requires, including a `Frontend Design Contract` for an eligible surface.
 8. Deliberate simplifications: for each one with a material limit, why it meets current requirements, its known limit, and the evidence that would trigger revisiting it.
 
 ## Writing a fix plan
@@ -221,7 +222,7 @@ On the fix track, the engineer assigned the fix writes `FIX_PLAN.md` in place of
 4. Fix: the exact files and symbols to change and the change to make, the smallest change that fixes the root cause.
 5. Other occurrences: the repeated-defect search, its scope, confirmed occurrences, and which of them this fix covers; occurrences outside `SCOPE.md` are reported, not fixed.
 6. Regression risk: callers and behavior the fix could affect, and how each is checked.
-7. Regression test: the scenario the SDET should test, taken from the reproduction and the expected behavior, with its requirement source.
+7. Regression test: the scenario the SDET should test, taken from the reproduction and the expected behavior, with its requirement source. For a fix that changes only tests or test tooling, give instead the check that proves it, under the test-tooling section of [testing.md](testing.md).
 8. Verification: the focused build, lint, static, and existing-test commands, and the runtime check that proves the fix.
 9. Documentation checkpoint: the durable documentation to update and its owning writer, or an evidence-based `Not applicable`.
 10. Fix-track check: each condition and the evidence that the ticket still meets it.
