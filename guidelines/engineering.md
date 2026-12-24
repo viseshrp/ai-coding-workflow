@@ -220,7 +220,7 @@ If a missing credential, external dependency, or environment precondition blocks
 
 ## Tests
 
-- Engineers do not author new tests. New tests belong to the SDETs under [testing.md](testing.md), so the person who wrote the code does not write the tests that judge it.
+- Engineers do not author new tests. New tests, unit tests included, belong to the SDETs under [testing.md](testing.md), so the person who wrote the code does not write the tests that judge it.
 - The one exception is an existing test that fails only because it asserts behavior that a cited requirement in the approved plan or an accepted finding explicitly replaces. Update that test in the same change set (the same commit when you work item by item) so it asserts the new behavior. Change only the assertions, inputs, expected errors, and test data that the replaced behavior requires, and keep everything else the test checks. Remove a test or test case only when the behavior it checks no longer exists and no updated input can still exercise its intent. Do not add new tests or test cases. Report the test name, the failure output before the update, the cause, the cited requirement or finding, and what you changed, in your handoff, in the pull-request description, and in the item's evidence when you work item by item.
 - If no approved requirement replaces the behavior a failing test asserts, treat the failure as a backwards-compatibility problem and stop and ask. If the failure shows a regression or an incorrect change, correct the change instead.
 - When accepted work includes test-authoring items, leave them open and report them as deferred to Quality Engineering in your handoff.

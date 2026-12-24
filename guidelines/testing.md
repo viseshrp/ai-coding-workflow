@@ -1,6 +1,6 @@
 # Testing
 
-These rules cover writing tests and auditing them. The SDETs write tests, and each audits the other's. They also own test tooling and load tests. Whoever wrote a test never audits it, and whoever wrote the production code does not write its new tests.
+These rules cover writing tests and auditing them. The SDETs write all new tests, unit tests included, and each audits the other's. They also own test tooling and load tests. Whoever wrote a test never audits it, and whoever wrote the production code does not write its new tests.
 
 ## Skills
 
