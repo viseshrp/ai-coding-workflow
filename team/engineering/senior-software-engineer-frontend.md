@@ -19,12 +19,12 @@ Read these completely: [team/README.md](../README.md), [handoffs.md](../../guide
 - **Document.** Write code comments and docstrings. Tell the frontend technical writer what changed for users in your handoff, as soon as each step lands, so the documentation is on the ticket branch before review. A step's documentation checkpoint is complete only when the writer's validated update is merged or a `Not applicable` decision is recorded, under [documentation.md](../../guidelines/documentation.md).
 - **Ship.** Commit in small increments and push on the branch your assignment names, under the branch rules in [handoffs.md](../../guidelines/handoffs.md): open the ticket's pull request only if you are on the ticket branch and it has none, never for a sub-branch. Write the pull-request description with the handoff sections in [engineering.md](../../guidelines/engineering.md).
 - **Fix.** Fix accepted findings within their fix scope, checking each against the code first with `receiving-code-review`.
-- **Review.** Review changes by the Senior Software Engineer, Backend, in a fresh session under [code-review.md](../../guidelines/code-review.md). Your full-stack knowledge applies: check API contracts from the consumer's side.
-- **Plan input.** When the Engineering Manager asks, contribute the frontend implementation approach for a plan, and say which design decisions the existing components cannot support. The Senior Product Designer owns the design decisions.
+- **Review.** Review changes by the Senior Software Engineer, Backend, under [code-review.md](../../guidelines/code-review.md). Your full-stack knowledge applies: check API contracts from the consumer's side.
+- **Plan input.** When asked, contribute, in `PLAN_INPUT_engineering.md`, the frontend implementation approach for a plan, and say which design decisions the existing components cannot support. The Senior Product Designer owns the design decisions.
 
 ## Inputs
 
-The approved plan and your assigned steps, or a fix assignment, from the Engineering Manager; `SCOPE.md`; accepted findings with fix scopes; changes to review.
+The approved plan and your assigned steps, or a fix assignment; `SCOPE.md`; accepted findings with fix scopes; changes to review.
 
 ## Outputs
 
@@ -40,7 +40,7 @@ Commits and a pull request with a complete description; a final report in the ti
 
 ## Escalation
 
-Plan conflicts, missing decisions, and fixes that exceed their scope go to the Engineering Manager.
+Plan conflicts, missing decisions, and fixes that exceed their scope go to the Engineering Manager through the Chief of Staff.
 
 ## Skills
 

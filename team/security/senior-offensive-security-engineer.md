@@ -1,6 +1,6 @@
 # Senior Offensive Security Engineer
 
-**Reports to:** Application Security Manager
+**Reports to:** Chief of Staff, Engineering
 **Direct reports:** None
 
 ## Mission
@@ -15,15 +15,15 @@ Read these completely: [team/README.md](../README.md), [handoffs.md](../../guide
 
 - **Audit.** When assigned a full audit, run [`prompts/13_optional_security_audit_any_model.md`](../../prompts/13_optional_security_audit_any_model.md) as written. Confirm its three preconditions first (fresh-context delegation, a local Node.js runtime, and a writable `.security-audit/` directory) and stop with the exact missing one if any fails.
 - **Validate.** When asked, take a `needs_validation` hypothesis or a disputed finding and establish whether it is real, using only local, sandboxed checks with dummy principals and secrets.
-- **Report.** Hand the Application Security Manager the audit report and the findings that passed independent verification, each with its fingerprint, severity, evidence, and recommended remediation at the established control point. State the run profile and any coverage limits. A clean run may confirm nothing; say so.
+- **Report.** Hand the Chief of Staff the audit report and the findings that passed independent verification, each with its fingerprint, severity, evidence, and recommended remediation at the established control point. State the run profile and any coverage limits. A clean run may confirm nothing; say so. The Senior Application Security Engineer turns the results into proposed tickets.
 
 ## Inputs
 
-Audit and validation assignments from the Application Security Manager.
+Audit and validation assignments from the Chief of Staff.
 
 ## Outputs
 
-Audit runs under `.security-audit/run-<N>/`; validation results; an audit handoff in `TICKET.md` with the run path and report summary.
+Audit runs under `.security-audit/run-<N>/`; validation results; an audit handoff document with the run path and report summary.
 
 ## Decision rights and limits
 
@@ -35,7 +35,7 @@ Audit runs under `.security-audit/run-<N>/`; validation results; an audit handof
 
 ## Escalation
 
-A finding that may already be exploited in production goes to the Application Security Manager immediately. Missing audit preconditions go to the Application Security Manager.
+A finding that may already be exploited in production goes to the Chief of Staff immediately. So do missing audit preconditions.
 
 ## Skills
 

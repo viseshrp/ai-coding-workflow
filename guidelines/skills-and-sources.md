@@ -27,7 +27,7 @@ Every role reads this guideline. It sets where skill material comes from, how co
 - The linked skills come from different authors and were written for other workflows, so they can disagree with each other as well as with the contract. No linked skill outranks another. Use the contract to settle a disagreement between skills. Where the contract is silent, take the option that stays inside the approved scope and requires the smaller change.
 - If a conflict is material, stop and ask instead of silently choosing.
 - A skill's named tools, slash commands, sub-agents, MCP servers, hooks, modes, personas, output templates, file-saving steps, and approval, pause, or stop-turn routines apply only where your role file adopts them. Otherwise use your role file's method, outputs, and gates with the tools your environment provides.
-- Do not use any skill to expand scope, add architecture changes, add tests outside your role's permission, add unrelated refactors, or override an explicit instruction from your manager or the Director.
+- Do not use any skill to expand scope, add architecture changes, add tests outside your role's permission, add unrelated refactors, or override an explicit instruction in your assignment or from the Director.
 - Use linked companions only within your role's scope. Companions do not authorize test writing outside the SDET role, implementation during review, optional bootstrap scripts, new artifacts, or unrelated hardening or optimization work.
 
 ## Known skill conflicts
@@ -52,7 +52,7 @@ These directives appear in skills the team links. Resolve them as follows wherev
 - Keep test authoring out of the engineering steps of the plan: turn a skill's testing-strategy section, per-task test files, or test-first step into verification with existing focused checks, and record missing tests as test work for Quality Engineering.
 - Add no mid-execution review pause, feature flag, rollback path, decision record, or observability work beyond the logging rules in [engineering.md](engineering.md) to the plan because a skill template or `definition-of-done.md` lists one; include it only when the approved scope requires it.
 - Apply `definition-of-done.md` as a completeness check inside [engineering.md](engineering.md); where they differ the guideline governs, including its comment rules over the checklist's "no comments needed" item.
-- Do not commit the plan, and do not plan for the approved plan to be edited during execution; it changes only through a revised plan and a new sign-off.
+- Do not commit the plan, and do not plan for the approved plan to be edited during execution; it changes only through a revised plan, a new sign-off, and the Director's approval.
 - Under `verification-before-completion`, treat a fresh re-read of the plan against the checklists in [planning.md](planning.md) as the evidence for a planning claim; where the skill says to run the full command, run only the complete focused check that proves the claim, never the entire suite.
 - Record documentation sources in the plan's source and documentation grounding section; do not plan source-citation comments in code unless the repository already uses them, and treat library usage that `source-driven-development` would label `UNVERIFIED` as a grounding gap to resolve or escalate, never as accepted usage.
 
@@ -78,7 +78,7 @@ These directives appear in skills the team links. Resolve them as follows wherev
 - Do not ship usage that `source-driven-development` would label `UNVERIFIED`: read the library source for the installed version as [engineering.md](engineering.md) describes, and stop and ask if the usage still cannot be grounded.
 - Apply `definition-of-done.md` as a completion check inside [engineering.md](engineering.md); where they differ the guideline governs: test authoring is out of scope for engineers, the guideline's comment rules replace the checklist's "no comments needed" item, and decision records, feature flags, rollback work, and observability beyond the logging rules enter only when the approved plan or an accepted finding requires them.
 - `test-driven-development`: an engineer uses only its stack-discovery and existing-test verification parts; do not author tests or invoke its test-first implementation cycle. Apply its JavaScript/TypeScript examples only to a matching stack. New tests belong to the SDETs under [testing.md](testing.md).
-- Accepted findings are your manager's approved decisions. Use `receiving-code-review` to check each finding against the code before implementing it, and stop and ask under the stop rules in [engineering.md](engineering.md) when a finding is wrong, stale, or unclear. Do not reply in GitHub review threads, and do not remove code under the skill's unused-feature check unless a finding requires it.
+- Accepted findings are approved decisions. Use `receiving-code-review` to check each finding against the code before implementing it, and stop and ask under the stop rules in [engineering.md](engineering.md) when a finding is wrong, stale, or unclear. Do not reply in GitHub review threads, and do not remove code under the skill's unused-feature check unless a finding requires it.
 
 ### Reviewing code and verifying fixes (`code-review-and-quality`, `code-simplification`, `verification-before-completion`, `receiving-code-review`)
 
@@ -91,7 +91,7 @@ These directives appear in skills the team links. Resolve them as follows wherev
 - A skill's expectation that tests arrive with a change does not make missing tests a `Fix` finding. Judge them under the test review rules in [code-review.md](code-review.md) and record supported gaps as `Deferred to tests`.
 - When verifying fixes, use `receiving-code-review` only to judge how the fix pass handled each finding: check its fixes and its reasons for not fixing against the code, without deferring to the reviewer or the fixer. Skip the skill's implementation steps and GitHub thread replies.
 - When refreshing a review after fixes, do not add a finding from a skill's size threshold, a compatibility path it calls dead code, its view of comments, or its expectation that tests arrive with a change; record a new finding only under the severe-issue rule in [code-review.md](code-review.md).
-- The fresh-session rule in [code-review.md](code-review.md) is the independence requirement. `code-review-and-quality`'s multi-model review pattern adds no requirement for a different model.
+- The rule in [code-review.md](code-review.md) that no agent reviews its own work is the independence requirement. `code-review-and-quality`'s multi-model review pattern adds no requirement for a different model.
 - Under `verification-before-completion`, read "the full command" as the complete focused command that proves the claim. Do not run the entire suite.
 
 ### Code simplification in any read-only role or step

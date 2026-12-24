@@ -78,7 +78,7 @@ For ineligible UI work, skip this skill and record `Frontend design: Not applica
 
 ## Design review
 
-The Senior Product Designer reviews the built UI in the review stage, in a fresh session, read-only. The rules under When reviewing apply, and [code-review.md](code-review.md) governs findings, statuses, and fix scopes.
+The Senior Product Designer reviews the built UI in the review stage, read-only. The rules under When reviewing apply, and [code-review.md](code-review.md) governs findings, statuses, and fix scopes.
 
 - Compare the rendered UI with the approved plan's design decisions, any `Frontend Design Contract`, and the selected prototype. Walk each changed flow as a user would, including its loading, error, empty, and permission states.
 - On the fix track, compare the result with the expected behavior in `FIX_PLAN.md` and the surrounding UI.

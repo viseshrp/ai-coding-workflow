@@ -1,6 +1,6 @@
 # Security
 
-These rules cover security review of a change, threat modeling during planning, and a full security audit or penetration-style review of a repository. The Application Security team owns them; engineers and the Distinguished Engineer apply the review parts.
+These rules cover security review of a change, threat modeling during planning, and a full security audit or penetration-style review of a repository. The two security engineers own them; engineers and the Distinguished Engineer apply the review parts.
 
 ## Skills
 
@@ -33,7 +33,7 @@ When a ticket changes a trust boundary, contribute to the plan: the principals i
 
 ## Security review of a change
 
-- Review in a fresh session, read-only, under the independence and finding rules in [code-review.md](code-review.md). Security findings use the same identifiers, statuses, and fields.
+- Review read-only, under the independence and finding rules in [code-review.md](code-review.md). Security findings use the same identifiers, statuses, and fields.
 - Trace each changed trust boundary: authentication and authorization, input validation and output encoding, secrets handling, data isolation between tenants or users, file and path handling, deserialization, outbound requests, dependency additions, and logging of sensitive data.
 - Recommend the fix at the established control point, such as the existing authorization layer or validator, not a parallel flow, duplicate infrastructure, or a path that bypasses an existing layer. Name the established path the fix should use.
 - Report duplicated, unreachable, or bypassed security controls only when they support a finding.
@@ -55,15 +55,15 @@ When a ticket changes a trust boundary, contribute to the plan: the principals i
 
 ## Fixing security findings
 
-- The team that owns the code fixes it: Engineering for application code, Platform Engineering for CI, build, infrastructure, and deployment code. Application Security never implements a fix, so whoever verifies a fix did not write it.
-- Application Security gives the fix's plan the finding, the control that must hold, where to enforce it, and how to verify it.
+- The engineer who owns the code fixes it: a senior software engineer for application code, a platform engineer for CI, build, infrastructure, and deployment code. The security engineers never implement a fix, so whoever verifies a fix did not write it.
+- The Senior Application Security Engineer gives the fix's plan the finding, the control that must hold, where to enforce it, and how to verify it.
 - The Senior Application Security Engineer reviews the fix and verifies it by replaying the finding's reproduction under Execution safety below.
 
 ## Risk acceptance
 
-Only the Director may accept the risk of shipping with a confirmed `critical` or `high` security finding unresolved. No manager's decline, scope decision, or parked-finding settlement replaces that decision.
+Only the Director may accept the risk of shipping with a confirmed `critical` or `high` security finding unresolved. No other role's decline, default, scope decision, or parked-finding settlement replaces that decision.
 
-- The Application Security Manager writes the request in its section of `FOLLOWUPS.md`, in plain language: the finding identifier, who could do what to whom, the evidence, any control that limits the harm, what fixing it now would cost, a recommendation, and a date to review the risk again.
+- The Senior Application Security Engineer writes the request in its section of `FOLLOWUPS.md`, in plain language: the finding identifier, who could do what to whom, the evidence, any control that limits the harm, what fixing it now would cost, a recommendation, and a date to review the risk again.
 - The Chief of Staff takes it to the Director and records the answer in `TICKET.md`: `Accepted by the Director on <date>`, with the finding identifier, reason, and review date, or `Not accepted`.
 - Until the Director accepts it, the finding blocks merge. If the Director does not accept it, the finding returns to the fix loop.
 - An acceptance covers only the named finding, in the state described. A follow-up ticket for the fix is proposed in the same settlement. Never reproduce a secret or a working exploit in the request.
@@ -80,7 +80,7 @@ These rules apply to any review or audit that runs target code.
 
 ## Full security audit
 
-Run a full audit only when the Application Security Manager assigns one. A full audit uses `security-audit` in its full audit mode, with its delegated hunters, critics, and verifiers, its report schema, and its two validators. The checked-in [`prompts/13_optional_security_audit_any_model.md`](../prompts/13_optional_security_audit_any_model.md) holds the complete skill handling for that mode and may be used as written; the rules below are the same audit contract.
+Run a full audit only when the Chief of Staff assigns one, at the Director's request or with the Director's agreement. A full audit uses `security-audit` in its full audit mode, with its delegated hunters, critics, and verifiers, its report schema, and its two validators. The checked-in [`prompts/13_optional_security_audit_any_model.md`](../prompts/13_optional_security_audit_any_model.md) holds the complete skill handling for that mode and may be used as written; the rules below are the same audit contract.
 
 Goal: find vulnerabilities in the requested repository that violate a real trust boundary, verify each one independently, and give the source evidence, bounded reproduction, priority, and smallest effective fix, without changing the repository.
 
@@ -90,7 +90,7 @@ Goal: find vulnerabilities in the requested repository that violate a real trust
 - Outside `.security-audit/`, keep the target repository read-only. Do not create, edit, delete, format, or regenerate any other file in it, including a report, plan, prompt, test, fixture, ignore rule, or code comment. Do not stage, commit, push, switch branches, create or update a pull request, resolve review threads, or merge.
 - Write only inside the output directory: `.security-audit/run-<N>/` in the target repository root, with the next unused `<N>`. Do not write anywhere else, including `/tmp` and the home directory. Earlier `.security-audit/run-<N>/` directories are prior-run input; read them and do not modify them. `.security-audit/` is audit output, not target source: leave it out of the audited scope, the coverage ledger, and the record of uncommitted changes, and never expose it to target code except an agent's own `scratch/` directory.
 - Before reconnaissance, confirm three preconditions and stop with the exact missing one if any fails: a delegation mechanism that starts an agent with a fresh context, which independent verification needs; a locally available Node.js runtime for the validators; and a writable `.security-audit/` directory in the target repository root. Do not install anything to satisfy a precondition.
-- Audit security only. Do not turn the audit into a correctness, complexity, performance, test, or visual audit. Report an incidentally discovered material issue of another kind separately in the final report with its evidence and route it to its owning manager; do not fix it.
+- Audit security only. Do not turn the audit into a correctness, complexity, performance, test, or visual audit. Report an incidentally discovered material issue of another kind separately in the final report with its evidence and route it to the Chief of Staff; do not fix it.
 - Findings are evidence for a decision. Do not infer authorization to implement a fix or to overwrite an approved plan.
 - Apply the remediation rules under Security review of a change to every remediation the audit recommends, without implementing it. Justify a recommended abstraction or dependency by the invariant it enforces. Whenever a remediation removes code, name the code, tests, comments, and documentation that depend on it. Keep simplification limits in the finding's remediation text; do not create planning documents, comments, or a debt ledger. Preserve existing tests and validation requirements; do not author tests or introduce production assertion demos, one-test quotas, persistent modes, debt markers, or new ledgers beyond the skill's coverage ledger in the output directory.
 - Report existing security-relevant documentation gaps that support a finding. Do not edit documentation or require a plan or earlier review to run the audit.
@@ -114,7 +114,7 @@ Record `Created by` and `Created at` for the run in `run-metadata.json`. `findin
 
 ### Audit report
 
-Report to the Application Security Manager with:
+Report to the Chief of Staff, for the Senior Application Security Engineer to triage, with:
 
 - Run basis: revision, uncommitted changes present, profile, scope, budget and agents spent, prior runs used, and the output directory path.
 - Run status: `complete` or `incomplete` with the exact reason, the result of both validators, and whether target code ran in a sandbox or the audit stayed source-only.

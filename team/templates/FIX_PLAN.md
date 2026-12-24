@@ -46,7 +46,7 @@ Updated at: <ISO 8601 date and time with offset>
 
 ## Approval
 
-<The owning manager's Approved or Changes required, with the date>
+<The Engineering Manager's Approved or Changes required, with the date>
 
 ## Next step
 

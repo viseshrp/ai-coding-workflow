@@ -18,7 +18,7 @@ Updated at: <ISO 8601 date and time with offset>
 
 ## Triage
 
-<Type; priority and reason; owning manager; other teams; dependencies; start decision and reason>
+<Type; priority and reason; roles to start, and roles skipped with the reason; dependencies; start decision and reason>
 
 ## Stage log
 

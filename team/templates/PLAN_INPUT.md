@@ -6,7 +6,7 @@ Updated at: <ISO 8601 date and time with offset>
 
 ## Request answered
 
-<The input request this replies to>
+<The assignment this replies to>
 
 ## Team input
 

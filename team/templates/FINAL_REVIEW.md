@@ -12,13 +12,21 @@ Updated at: <ISO 8601 date and time with offset>
 
 <Each earlier gate, its document, and its result>
 
+## Serious fixes rechecked
+
+<Per blocking finding marked Resolved: identifier, check and result, Holds or Does not hold. Or None.>
+
+## Release check
+
+<RELEASE_READINESS.md and its result, or the checklist confirmed here with evidence>
+
 ## Scope
 
 <Whether the branch stays within SCOPE.md, with evidence>
 
 ## Parked findings
 
-<Whether every parked finding has one settlement in FOLLOWUPS.md>
+<Whether every parked finding has one settlement in FOLLOWUPS.md, or None parked>
 
 ## Required changes
 
@@ -27,6 +35,18 @@ Updated at: <ISO 8601 date and time with offset>
 ## Verdict
 
 <Approved or Changes required>
+
+## Director Summary
+
+<The decision summary for the Director, about one page, or Not ready while the verdict is Changes required>
+
+## Director Approval
+
+<Approved by the Director on <date> for <revision>, or Changes required, or Pending>
+
+<Documentation: Approved by the Director on <date> for <revision>, Changes required, Pending, or Not applicable>
+
+<Production deploy: Go, Not yet, or Not applicable>
 
 ## Next step
 

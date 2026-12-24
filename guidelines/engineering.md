@@ -1,6 +1,6 @@
 # Engineering
 
-These are the coding rules for anyone who plans, writes, reviews, or fixes production code. The senior software engineers implement under them; the Engineering Manager, Distinguished Engineer, Platform team, and reviewers judge work against them.
+These are the coding rules for anyone who plans, writes, reviews, or fixes production code. The senior software engineers implement under them; the Engineering Manager, Distinguished Engineer, platform engineers, and reviewers judge work against them.
 
 ## Skills
 
@@ -203,7 +203,7 @@ If a missing credential, external dependency, or environment precondition blocks
 - Before adding new behavior, trace how the repository already handles comparable behavior and build on those established components, shared services, and extension points. Do not create a parallel flow, duplicate infrastructure, or a path that bypasses an existing layer. If the approved work appears to require one, or the established path cannot support it without an architecture change, stop and ask.
 - Derive verification scenarios from the approved acceptance criteria and their requirement sources; keep expected results independent of the implementation and its tests. For runtime changes, exercise the running application and relevant real APIs in an authorized environment using existing tools, with remote requests read-only unless their side effects are authorized. Record the plan step or finding, the requirement or claim, the scenario, the exact command or interaction, the revision, the environment, expected and observed results, and any blocked or pending checks. Author-written tests alone do not establish runtime completion; explain `Not applicable` when there is no runnable behavior.
 - For each accepted finding or work item you complete, record directly under it in your final report in the ticket folder: the commit SHA, the verified revision, the environment, the exact command or interaction, expected and observed results, pending checks, and the audit finding identifier when the item cites one.
-- When a defect is found, search throughout the codebase for the same failure pattern, including sibling implementations and other callers, and inspect candidate matches. Record search scope, confirmed occurrences, false positives, and unexamined areas. Fix only occurrences within the approved work, report broader occurrences without changing them for your manager to decide, and verify incident diagnostics for the affected failure paths.
+- When a defect is found, search throughout the codebase for the same failure pattern, including sibling implementations and other callers, and inspect candidate matches. Record search scope, confirmed occurrences, false positives, and unexamined areas. Fix only occurrences within the approved work, report broader occurrences without changing them for the Engineering Manager to decide, and verify incident diagnostics for the affected failure paths.
 - Work in small increments. Run each `incremental-implementation` increment as: implement, run the focused existing checks, verify, complete the step's documentation checkpoint, then commit.
 - Commit often in small increments when committing is allowed. Split large commits into sensible smaller focused parts. Use detailed commit messages and descriptions. When you work from a list of accepted findings or work items, each commit maps to exactly one item: do not bundle several items, partial work for unrelated items, or unrelated cleanup into the same commit.
 - Keep every change as limited in scope as possible and minimize its blast radius. Do not change surrounding code unless absolutely necessary to implement the approved work, and explain why any such change is necessary. Do not make unrelated refactors.
@@ -216,7 +216,7 @@ If a missing credential, external dependency, or environment precondition blocks
 - Before marking each plan step or item complete, complete its documentation checkpoint: update the exact durable documentation and run its focused validation, or record an evidence-based `Not applicable` decision. Do not substitute code comments, commit messages, or handoffs for durable documentation. Do not write the changelog; [documentation.md](documentation.md) sets who writes it.
 - Before pushing, run the existing build, linter, type or static checks, and focused existing tests, as the Git and verification section above requires.
 - After verification, stage the intended files with `git add`, create focused commits with detailed messages, push the current branch, check whether the branch already has a pull request, and create one if and only if it does not. If unsure how to check, use GitHub CLI (`gh`). Do not create a duplicate pull request for the same branch.
-- Do not run or restart a review of your own work, and do not write a review request for it; your manager assigns an independent reviewer.
+- Do not run or restart a review of your own work, and do not write a review request for it; the Chief of Staff starts an independent reviewer.
 
 ## Tests
 
@@ -229,7 +229,7 @@ If a missing credential, external dependency, or environment precondition blocks
 
 ## Handoff
 
-End each implementation or fix with these sections in the pull-request description or your handoff to your manager:
+End each implementation or fix with these sections in the pull-request description or your handoff document:
 
 - What changed
 - Files changed

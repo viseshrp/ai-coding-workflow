@@ -1,6 +1,6 @@
 # Planning
 
-These rules cover scoping a ticket with the Director, clarifying it, writing the plan or fix plan, critiquing the plan, and signing it off. The Chief of Staff uses the scoping and clarification rules. The Engineering Manager writes plans; the Platform, Quality, and Documentation managers write plans for their own team's tickets; and the engineer assigned a fix writes its fix plan on the fix track. The Distinguished Engineer critiques and signs off plans; the owning manager approves fix plans. Every other manager, and the Senior Product Designer for UI work, contributes the part of the plan they own.
+These rules cover scoping a ticket with the Director, clarifying it, writing the plan or fix plan, critiquing the plan, and signing it off. The Chief of Staff uses the scoping and clarification rules. The Engineering Manager writes every plan, and the role assigned a fix writes its fix plan on the fix track. The Distinguished Engineer critiques and signs off plans, and the Director approves them; the Engineering Manager approves fix plans. The specialists a ticket needs give input to the plan.
 
 ## Skills
 
@@ -16,6 +16,17 @@ These rules cover scoping a ticket with the Director, clarifying it, writing the
 - For performance checks: [performance-optimization](https://github.com/viseshrp/ai-skills-archive/blob/main/archives/addyosmani__agent-skills/snapshot/skills/performance-optimization/SKILL.md), with [optimization-patterns.md](https://github.com/viseshrp/ai-skills-archive/blob/main/archives/addyosmani__agent-skills/snapshot/skills/performance-optimization/references/optimization-patterns.md) and [performance-checklist.md](https://github.com/viseshrp/ai-skills-archive/blob/main/archives/addyosmani__agent-skills/snapshot/skills/performance-optimization/references/shared/performance-checklist.md). Do not impose example thresholds or create `PERF.md`.
 
 Read [skills-and-sources.md](skills-and-sources.md) for how to fetch these skills and resolve their known conflicts.
+
+## Technical direction
+
+The Director and the Distinguished Engineer set the direction that applies across teams and tickets. The Distinguished Engineer writes it in `.tickets/DIRECTION.md` in the shared checkout; the Director approves it. Keep it to about one page, with these sections: `Goals`, `Principles`, `Architecture Direction`, `Decisions` (each with its reason and date), `Avoid`, `Open Questions`, and `Approval` (`Approved by the Director on <date>`, or `Pending`).
+
+- Ground it in the codebase, past tickets, and the Director's goals. Name the evidence for each direction, and the alternatives rejected.
+- Discuss one decision at a time, with options, trade-offs, and a recommendation.
+- The Chief of Staff follows it when scoping, and plan authors follow it when planning. A conflict between a ticket and the direction goes to the Distinguished Engineer, who takes it to the Director.
+- It guides choices; it does not authorize work. A change it calls for still needs a ticket, a `SCOPE.md`, and a plan.
+- When no approved direction exists, continue under the ticket's `SCOPE.md` and the existing architecture. Do not infer a direction or block a ticket on it.
+- A decision that must outlive the ticket folders also gets a decision record under [documentation.md](documentation.md).
 
 ## Scoping with the Director
 
@@ -47,7 +58,7 @@ Every later plan, fix plan, and review treats `SCOPE.md` as the boundary. A need
 
 ## Clarifying a ticket
 
-The Chief of Staff clarifies product, user-facing, and scope questions with the Director during scoping. The Engineering Manager, or the manager planning a team-only ticket, clarifies everything else within the approved `SCOPE.md` before writing the plan.
+The Chief of Staff clarifies product, user-facing, and scope questions with the Director during scoping. The Engineering Manager clarifies everything else within the approved `SCOPE.md` before writing the plan.
 
 Goal:
 
@@ -70,7 +81,7 @@ Working method:
 - Work interactively first. Keep collaboration practical and outcome-first, and explain decisions in enough depth.
 - Ask only when the answer would materially change the plan.
 - If a question can be answered by exploring the codebase or the provided context, explore first instead of asking. When your environment supports it, gather the most relevant repository context in parallel before asking questions the repository could answer.
-- Ask the Director only product and user-facing questions: who the user is, what they should see, what success means, and what is out of scope. Engineering questions go to the Engineering Manager or the Distinguished Engineer.
+- Ask the Director only product and user-facing questions while clarifying a ticket: who the user is, what they should see, what success means, and what is out of scope. Engineering questions go to the Engineering Manager or the Distinguished Engineer; the Director sees the resulting technical decisions at plan approval.
 - When clarification is needed, ask one question at a time and do not move on until that question is fully resolved.
 - Keep grilling until every material scope, UX, behavior, technical, constraint, rollout, edge-case, backwards-compatibility, and documentation decision is either answered or explicitly marked as intentionally deferred.
 - For each question, include:
@@ -183,7 +194,7 @@ Required planning depth: files, classes, functions, methods, variables, constant
    - acceptance criteria grounded in the ticket and approved clarifications, with concrete inputs, expected outcomes, failure cases, and the source of each criterion. Derive these before choosing implementation details or test expectations,
    - public API behavior, backwards compatibility requirements, constraints, design decisions, edge cases, error handling, performance and complexity expectations,
    - dependency and library documentation findings, source-code references, risks, non-goals, and unresolved questions, if any.
-3. Implementation steps, in order. Each step names the exact files, the exact symbols, and the exact change to make; why it is needed; a link to the relevant reference anchor in the same document; which earlier steps it depends on; the verification relevant to that step; and its documentation checkpoint: the exact durable documentation file and section, the required update, and the validation, or an evidence-based `Not applicable` decision.
+3. Implementation steps, in order. Each step names the role that does it, whether it can run at the same time as another step, the exact files, the exact symbols, and the exact change to make; why it is needed; a link to the relevant reference anchor in the same document; which earlier steps it depends on; the verification relevant to that step; and its documentation checkpoint: the exact durable documentation file and section, the required update, and the validation, or an evidence-based `Not applicable` decision.
 4. Source and documentation grounding: the library version where possible, the official documentation or source consulted, the pattern chosen and why, anything unverified, outdated APIs, and where source code was read because the documentation was poor.
 5. Verification plan:
    - focused lint, smoke, and build commands, if available, the exact checks to run, what successful output means, and which failures must be pasted back without paraphrasing,
@@ -198,19 +209,20 @@ Required planning depth: files, classes, functions, methods, variables, constant
    - when no durable documentation change is needed, the evidence-based reason it is `Not applicable`,
    - the owning technical writer, who updates the documentation during the build, on the ticket branch,
    - a reminder that documentation is completed in the same change set, and that the changelog is written only as [documentation.md](documentation.md) allows.
-7. Team inputs. Send an input request to each manager whose area the ticket touches, and to the Senior Product Designer when the ticket includes UI work, under [handoffs.md](handoffs.md), and merge each `PLAN_INPUT_<team>.md` reply into this section, citing it. Do not submit the plan for critique while a requested input is missing. The inputs cover:
-   - Quality Engineering: test scope, integration proof, the 85% changed-line coverage gate, and, when the ticket sets a load or performance target, the load-test scenario, target, and authorized environment,
-   - Application Security: threat model for changed trust boundaries and the security review needed; for a security fix, the finding, the control that must hold, where to enforce it, and how to verify it,
-   - Platform Engineering: CI, build, deploy, rollout, rollback, and observability needs,
-   - Documentation: affected documents and owners,
-   - Design, from the Senior Product Designer: the decisions [ui.md](ui.md) requires, including a `Frontend Design Contract` for an eligible surface.
+7. Specialist inputs. The Chief of Staff asks for the inputs a ticket needs before planning starts, under [handoffs.md](handoffs.md). Merge each `PLAN_INPUT_<team>.md` reply into this section, citing it. When an input is missing that a condition below requires, ask the Chief of Staff for it, and do not submit the plan for critique without it.
+   - Always, written by the plan author unless a specialist gave it: test scope, integration proof, and the 85% changed-line coverage gate; affected documents and their owning writer; the rollback plan.
+   - Quality, from an SDET, when the ticket sets a load or performance target or changes test tooling: the load-test scenario, target, and authorized environment, or the tooling change and its risks.
+   - Security, from the Senior Application Security Engineer, when the change touches a trust boundary, adds or upgrades a dependency, or fixes a security finding: the threat model for changed trust boundaries and the security review needed; for a security fix, the finding, the control that must hold, where to enforce it, and how to verify it.
+   - Platform, from the Senior Platform Engineer or the Senior Site Reliability Engineer, when the change affects CI, the build, configuration, infrastructure, a migration, deployment, or observability: CI, build, deploy, rollout, rollback, and observability needs.
+   - Documentation, from a technical writer, for a documentation-only ticket: affected documents and owners.
+   - Design, from the Senior Product Designer, when the ticket changes the UI: the decisions [ui.md](ui.md) requires, including a `Frontend Design Contract` for an eligible surface.
 8. Deliberate simplifications: for each one with a material limit, why it meets current requirements, its known limit, and the evidence that would trigger revisiting it.
 
 ## Writing a fix plan
 
-On the fix track, the engineer assigned the fix writes `FIX_PLAN.md` in place of a full plan. Keep it short, and keep every field.
+On the fix track, the role assigned the fix writes `FIX_PLAN.md` in place of a full plan. Keep it short, and keep every field.
 
-- Reproduce the defect before you plan the fix. Use the running application or the smallest existing check that shows it, in an authorized environment. If you cannot reproduce it, say so, record what you tried, and stop and report to the owning manager; do not plan a fix for a defect you have not seen or traced.
+- Reproduce the defect before you plan the fix. Use the running application or the smallest existing check that shows it, in an authorized environment. If you cannot reproduce it, say so, record what you tried, and stop and report to the Engineering Manager; do not plan a fix for a defect you have not seen or traced.
 - Trace callers, data flow, and error flow to the root cause. Prefer a repair that removes or simplifies the faulty path when it preserves behavior and contracts. Search for the same failure pattern elsewhere, under the repeated-defect rules in [code-review.md](code-review.md).
 - Check every fix-track condition in [team/README.md](../team/README.md) against the code. If the fix needs anything those conditions rule out, stop and report to the Chief of Staff; the ticket moves to the full track.
 
@@ -226,13 +238,13 @@ On the fix track, the engineer assigned the fix writes `FIX_PLAN.md` in place of
 8. Verification: the focused build, lint, static, and existing-test commands, and the runtime check that proves the fix.
 9. Documentation checkpoint: the durable documentation to update and its owning writer, or an evidence-based `Not applicable`.
 10. Fix-track check: each condition and the evidence that the ticket still meets it.
-11. Approval: the owning manager's `Approved` or `Changes required`, with the date.
+11. Approval: the Engineering Manager's `Approved` or `Changes required`, with the date.
 
-The owning manager reviews `FIX_PLAN.md` against the code and `SCOPE.md`, and sends it to the Distinguished Engineer when the root cause or the fix is uncertain. Approve it only when the reproduction or trace shows the defect, the root cause is grounded in code, and every fix-track condition holds.
+The Engineering Manager reviews `FIX_PLAN.md` against the code and `SCOPE.md`, and sends it to the Distinguished Engineer when the root cause or the fix is uncertain. Approve it only when the reproduction or trace shows the defect, the root cause is grounded in code, and every fix-track condition holds.
 
 ## Critiquing a plan
 
-The Distinguished Engineer critiques every plan before work starts, in a fresh session, read-only.
+The Distinguished Engineer critiques every plan before work starts, read-only.
 
 Goal: decide whether the plan is ready to lock for implementation.
 
@@ -322,11 +334,15 @@ Critique structure:
 ## Simplification Opportunities
 
 ## Final Recommendation
+
+## Director Summary
+
+## Director Approval
 ```
 
 ## Revising a plan
 
-When the critique returns `Changes required`, or returns `Approved` and the plan author's manager asks to address non-blocking issues, the plan author revises the plan.
+When the critique returns `Changes required`, or returns `Approved` and the plan author chooses to address non-blocking issues, the plan author revises the plan.
 
 - Be explicit about which critique items are valid, which are rejected, and which still require a decision. Read before answering; do not speculate about code or files you have not inspected.
 - Update the plan so it is ready for locked implementation. Apply valid critique items without expanding scope.
@@ -343,7 +359,7 @@ Record a revision summary on the ticket with these sections: `Critique Items Add
 
 ## Verifying a revision
 
-When a revised plan comes back, the Distinguished Engineer verifies the revision in a fresh session before the new verdict. If no revision summary exists, stop and report that no revision ran.
+When a revised plan comes back, the Distinguished Engineer verifies the revision against the current documents before the new verdict. If no revision summary exists, stop and report that no revision ran.
 
 - Check each earlier concern against the revised plan, linked to concrete evidence. For each one, cite its identifier, quote or summarize it, identify where it was addressed, classify it as `Resolved`, `Partially Resolved`, `Not Resolved`, or `Invalid Concern`, and explain your reasoning.
 - Compare the revised execution instructions with the previous and revised wording in the revision summary and with the critique items. Treat a changed or removed instruction without recorded previous wording as a blocking gap.
@@ -358,9 +374,21 @@ When a revised plan comes back, the Distinguished Engineer verifies the revision
 
 The critique ends with a verdict:
 
-- `Approved`: no blocking issue and no missing decision remains, and every carried-forward item from an earlier pass is resolved or recorded with evidence as invalid. The plan is now the approved plan and locks for implementation. State in `Final Recommendation` that the plan is locked and the next step is implementation, and that any earlier revision request is superseded.
+- `Approved`: no blocking issue and no missing decision remains, and every carried-forward item from an earlier pass is resolved or recorded with evidence as invalid. The plan is ready for the Director. State in `Final Recommendation` that the next step is the Director's plan approval, and that any earlier revision request is superseded. The plan becomes the approved plan and locks for implementation when the Director approves it.
 - `Changes required`: list the blocking issues and missing decisions by identifier, and state that the next step is a revision by the plan author.
 
-Non-blocking issues do not hold sign-off. List them; the plan author's manager decides whether to address them before implementation starts.
+Non-blocking issues do not hold sign-off. List them; the plan author decides whether to address them before implementation starts, and the Director's summary names the ones left open.
 
-After sign-off, any change to scope, architecture, public API, dependencies, or acceptance criteria needs a revised plan and a new sign-off. The approved plan is never edited during execution.
+After the Director approves the plan, any change to scope, architecture, public API, dependencies, or acceptance criteria needs a revised plan, a new sign-off, and the Director's approval. The approved plan is never edited during execution.
+
+### The Director's plan approval
+
+The Director approves every full-track plan before any code is written. The Distinguished Engineer writes the summary under `## Director Summary` in `PLAN_CRITIQUE.md`, after its own verdict is `Approved`. The Chief of Staff shows it to the Director word for word. Present decisions, not the plan's full text; link `PLAN.md` for detail. Use plain language and keep the summary to about one page:
+
+- what will change for users, and what will stay the same,
+- each decision that matters: architecture, data, public interfaces, dependencies, and any mechanism the plan adds, with the choice, the alternatives, the reason, and your recommendation,
+- the files and areas the change will touch, and its expected size,
+- the main risks, and how the plan handles them,
+- non-blocking critique items that stay open, and anything the plan leaves out.
+
+The Chief of Staff takes the Director's questions back to the Distinguished Engineer, who answers from the code and the plan. The Director can also open a session with the Distinguished Engineer. The Chief of Staff then records the decision under `## Director Approval` in `PLAN_CRITIQUE.md`: `Approved by the Director on <date>`, or `Changes required` with each requested change as a critique item. Silence or a question is not approval. Changes go to the plan author under Revising a plan; on the next pass, present only what changed. Fix plans skip this step, because the Director already approved the scope and will approve the finished fix.

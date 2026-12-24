@@ -24,7 +24,7 @@ In the examples below, replace `<pack>` with the path to your clone.
 
 ## Run the agent team
 
-You are the Director: you file tickets, approve scope, and make product decisions. The agents fill the other [18 roles](team/README.md#org-chart), from Chief of Staff to design, engineers, testers, security, platform, and writers.
+You are the Director: you file tickets, approve scope and plans, make product decisions, and approve each finished change. The agents fill the other [14 roles](team/README.md#org-chart). You talk to one of them, the Chief of Staff, in one session, and it starts the others for you.
 
 1. **Scope the ticket.** Start a session with:
 
@@ -35,25 +35,27 @@ You are the Director: you file tickets, approve scope, and make product decision
 
    The Chief of Staff asks you questions and drafts `SCOPE.md`. Edit it or approve it. A feature takes the full track, and a small contained bug fix takes the shorter fix track.
 
-2. **Hand it off.** Start a new session for the Chief of Staff:
+2. **Let it run.** Once you approve the scope, the Chief of Staff starts each role the ticket needs, at most one agent per role, and comes back when it needs a decision from you.
 
-   ```text
-   Read <pack>/team/chief-of-staff.md and take that role.
-   Continue the ticket in .tickets/<ticket-id>/.
-   ```
+If you close the session, start a new one and it picks up where it stopped:
 
-   It writes an assignment for the next role.
+```text
+Read <pack>/team/chief-of-staff.md and take that role.
+Continue the ticket in .tickets/<ticket-id>/.
+```
 
-3. **Run each role.** Start a new session for each assignment:
+This works best with an agent tool that can start other agents. In one that cannot, the Chief of Staff gives you the text to paste into a new session for each role.
 
-   ```text
-   Read <pack>/team/engineering/engineering-manager.md and take that role.
-   Your assignment is .tickets/<ticket-id>/ASSIGNMENT_01_engineering-manager.md.
-   ```
+You approve a feature twice after scoping. You see the Distinguished Engineer's summary of the plan's main decisions before any code is written, then its summary of the finished, tested change before it merges. You review any changed documentation at that same final stop. A small bug fix needs only the final approval. The build, review, fix, and test loops run without you.
 
-   Each document ends with a `Next step` that names the role to run next. Repeat until the Chief of Staff merges the branch and closes the ticket. If you agreed success measures to check after release, the ticket stays open until that check is done.
+To set technical direction across all your tickets, start a session with the Distinguished Engineer at any time:
 
-After scoping, the Chief of Staff comes back to you only for things like scope changes, product decisions, serious security risks, and production deploys. [team/README.md](team/README.md) has the full process.
+```text
+Read <pack>/team/distinguished-engineer.md and take that role.
+Help me set the technical direction for this project.
+```
+
+[team/README.md](team/README.md) has the full process.
 
 ## Run the phase prompts
 
@@ -98,9 +100,9 @@ Run these on their own at any time. They are not part of the sequence above.
 
 ## Good to know
 
-- Start a new session for each step or role. The agent that wrote the code must not review it.
+- When you run the phase prompts, start a new session for each step. The agent that wrote the code must not review it.
 - The working files, such as `REVIEW.md` and `.tickets/`, stay in your project but out of your commits.
-- When an agent is missing a decision, it stops and asks you or its manager.
+- When an agent is missing a decision, it stops and asks instead of guessing. On the team, the Chief of Staff brings you the questions only you can answer.
 - Agents fetch the skills they need from [ai-skills-archive](https://github.com/viseshrp/ai-skills-archive).
 
 ## What is in this repository

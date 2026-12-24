@@ -1,6 +1,6 @@
 # Platform and Release
 
-These rules cover CI quality gates, build and release, deployment and rollback, observability, incident response, and versioning. The Platform Engineering team owns them. Engineers apply the verification and observability parts to their own changes.
+These rules cover CI quality gates, build and release, deployment and rollback, observability, incident response, and versioning. The Senior Platform Engineer and the Senior Site Reliability Engineer own them. Engineers apply the verification and observability parts to their own changes.
 
 ## Skills
 
@@ -17,7 +17,7 @@ Read [skills-and-sources.md](skills-and-sources.md) for how to fetch these skill
 ## How to read the platform skills on this team
 
 - The skills' examples use specific CI providers, package managers, hosting platforms, and thresholds. Apply the principle to the repository's actual stack and existing configuration. Do not switch CI provider, package manager, hosting, or tooling because an example uses a different one.
-- The skills' thresholds (pipeline under 10 minutes, rollout error-rate and latency limits, error-budget percentages, monitoring windows, flag cleanup within two weeks) are defaults. A service's own SLOs, runbooks, and existing policy decide. Where none exist, propose values in the plan for the Platform Engineering Manager to approve; do not enforce a skill's number as a finding on its own.
+- The skills' thresholds (pipeline under 10 minutes, rollout error-rate and latency limits, error-budget percentages, monitoring windows, flag cleanup within two weeks) are defaults. A service's own SLOs, runbooks, and existing policy decide. Where none exist, propose values in the plan, where they are approved with it; do not enforce a skill's number as a finding on its own.
 - Feature flags, staged rollouts, decision records, changelogs, and new alerts enter a change only when the approved plan includes them. Recommend them during planning when the risk warrants it.
 - Do not enable auto-merge, change branch protection, or change required checks unless the approved plan includes that exact change.
 - A skill's "Build Cop" role belongs to the Senior Platform Engineer on this team.
@@ -43,10 +43,10 @@ Read [skills-and-sources.md](skills-and-sources.md) for how to fetch these skill
 
 ## Release readiness
 
-Before a change ships, the Platform Engineering Manager confirms, with evidence:
+Every change passes this checklist before it ships. When the change affects CI, the build, configuration, infrastructure, a migration, or how it is deployed, the Senior Platform Engineer confirms it in `RELEASE_READINESS.md`, or the Senior Site Reliability Engineer does when the Senior Platform Engineer wrote those steps. When both wrote some, the Distinguished Engineer does. For any other full-track change, the Distinguished Engineer confirms it in `FINAL_REVIEW.md`. On the fix track, the Engineering Manager confirms the release check that [team/README.md](../team/README.md) names. Confirm, with evidence:
 
 - Code quality: all gates pass, the change is reviewed and signed off, no debugging statements or unresolved launch-blocking TODOs remain, and expected failure modes are handled.
-- Security: no secrets in code or history, the dependency audit shows no unresolved critical or high vulnerabilities, and the Application Security team has signed off on changed trust boundaries and security fixes. An unresolved confirmed `critical` or `high` finding has the Director's recorded risk acceptance under [security.md](security.md).
+- Security: no secrets in code or history, the dependency audit shows no unresolved critical or high vulnerabilities, and the Senior Application Security Engineer has signed off on changed trust boundaries and security fixes. An unresolved confirmed `critical` or `high` finding has the Director's recorded risk acceptance under [security.md](security.md).
 - Performance: any load or performance target in the approved plan was met in a load test under [testing.md](testing.md); no unmeasured regression claims; measured regressions have an owner and a decision.
 - Design, for user-facing UI: design sign-off in `DESIGN_REVIEW.md` is `Approved`.
 - Accessibility, for user-facing UI: the checks in [ui.md](ui.md) passed or are recorded as pending with a decision.

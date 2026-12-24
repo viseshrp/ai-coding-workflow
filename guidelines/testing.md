@@ -1,6 +1,6 @@
 # Testing
 
-These rules cover writing tests and auditing them. The SDETs write tests. The Quality Engineering Manager audits them. The Quality Engineering team also owns test tooling and load tests. Whoever wrote a test never audits it, and whoever wrote the production code does not write its new tests.
+These rules cover writing tests and auditing them. The SDETs write tests, and each audits the other's. They also own test tooling and load tests. Whoever wrote a test never audits it, and whoever wrote the production code does not write its new tests.
 
 ## Skills
 
@@ -53,7 +53,7 @@ When auditing, these also apply:
 ### Documentation checkpoint
 
 - Before test work, verify that every material changed behavior already has a documentation-checkpoint result: exact durable documentation updated and validated, or an evidence-based `Not applicable` decision.
-- SDETs may not edit documentation. If a required update is missing, inaccurate, or unvalidated, stop and escalate it before continuing, unless the owning manager or the Distinguished Engineer has recorded a decision to decline it. Report a declined gap in the handoff.
+- SDETs may not edit documentation. If a required update is missing, inaccurate, or unvalidated, stop and escalate it before continuing, unless the Engineering Manager or the Distinguished Engineer has recorded a decision to decline it. Report a declined gap in the handoff.
 
 ### Minimum test set
 
@@ -159,29 +159,29 @@ When tests pass but a real API check fails, investigate the disagreement against
 
 ### Handoff to the audit
 
-Write `TEST_REPORT.md` in the ticket folder for the Quality Engineering Manager, with: the behaviors covered and why each test is necessary, each test's acceptance criterion and source, the exact commands and outputs, measured coverage and its scope, the disposition of every finding routed to tests, the documentation-checkpoint status, and any requirement you disputed with evidence.
+Write `TEST_REPORT.md` in the ticket folder for the auditing SDET, with: the behaviors covered and why each test is necessary, each test's acceptance criterion and source, the exact commands and outputs, measured coverage and its scope, the disposition of every finding routed to tests, the documentation-checkpoint status, and any requirement you disputed with evidence.
 
 ## Test tooling
 
-Test tooling is the test framework and its configuration, shared fixtures and helpers, coverage tooling, and the load-test setup. It changes only on its own ticket, or in a step that the approved plan assigns to an SDET, never as a side effect of writing tests. CI configuration belongs to the Platform Engineering team.
+Test tooling is the test framework and its configuration, shared fixtures and helpers, coverage tooling, and the load-test setup. It changes only on its own ticket, or in a step that the approved plan assigns to an SDET, never as a side effect of writing tests. CI configuration belongs to the Senior Platform Engineer.
 
 - Follow [engineering.md](engineering.md) for the change, including dependency approval, documentation grounding, and cross-platform rules. A new or upgraded dependency takes the full track.
 - Change only the tooling the approved plan or fix plan names. Do not change production code to suit the tooling.
 - Do not lower a coverage threshold, widen an exclusion, or drop, skip, or loosen a test. Show that the same tests are collected and run before and after the change, and explain every difference.
 - For a flaky test, find the cause: shared state, ordering, timing, or a real race in the product. A production cause is an engineering finding, not a test fix. Do not add a retry, a sleep, or a skip.
 - Prove a flaky-test fix with the failure reproduced before the change and repeated passing runs after it, under the same conditions, with the commands and run counts. That evidence replaces a new regression test on the fix track.
-- The other SDET reviews the change under [code-review.md](code-review.md). The Quality Engineering Manager then audits it.
+- The other SDET reviews the change under [code-review.md](code-review.md) and audits it under Auditing tests below, in one pass.
 
 ## Load and performance tests
 
-Write a load or performance test only when `SCOPE.md` or the approved plan sets a target for it. The Senior SDET, Backend, writes and runs it.
+Write a load or performance test only when `SCOPE.md` or the approved plan sets a target for it. The Senior SDET, Backend, writes and runs it, and the Senior SDET, Frontend, audits it.
 
 - Take the scenario, load, and pass threshold from the approved plan, before the run. Do not derive the target from the result.
 - Use the repository's existing load-test tooling. When there is none, adding it is test-tooling work that the plan must include.
 - Run it only against a local or test environment the plan authorizes. Never run load against production, a shared environment, or a third-party service.
 - Keep load tests out of the default test run, so that the regular suite stays fast and deterministic.
 - Record in `TEST_REPORT.md` the revision, environment, data size, load, command, latency percentiles, error rate, and throughput, and the baseline measured the same way when the claim is an improvement. A target that could not be measured is `unmeasured` and stays pending.
-- A missed target is a production finding for the owning manager.
+- A missed target is a production finding for the Engineering Manager.
 
 ## Auditing tests
 
@@ -224,7 +224,7 @@ Do not report style preferences, speculative edge cases, or deletion ideas witho
 ### Routing
 
 - Test-only findings go back to the SDET who wrote the tests.
-- Production, documentation, dependency, build, configuration, and environment findings go to the owning manager.
-- A test-only finding the SDET disputed with evidence, and that the audit still holds, goes to the Distinguished Engineer for a decision.
+- Production, documentation, dependency, build, configuration, and environment findings go through the findings approval gate in [code-review.md](code-review.md).
+- A test-only finding the SDET disputed with evidence, and that the audit still holds, goes to the Distinguished Engineer, through the Chief of Staff, for a decision.
 - A test-only finding still `Open` after three correction attempts goes to the Distinguished Engineer through the Chief of Staff.
 - A passing audit hands the ticket on to its next lifecycle step.
